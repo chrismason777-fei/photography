@@ -32,12 +32,12 @@ def option(value, current, label=None):
 
 
 CSS = """
-:root{--ink:#292823;--muted:#68665e;--line:#d9d5ca;--paper:#f7f5ef;--card:#fff;--green:#315f4b;--red:#8a3e36;--gold:#806425}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-header{background:#252b28;color:#fff}header .wrap{display:flex;gap:24px;align-items:center;min-height:62px}header a{color:#ecebe5;text-decoration:none}header strong{font-size:17px;margin-right:auto}
-.wrap{max-width:1120px;margin:auto;padding:0 24px}nav{display:flex;gap:15px;flex-wrap:wrap;font-size:13px}main{padding:28px 24px 60px}h1{font:600 30px/1.2 Georgia,serif;margin:0 0 8px}h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:18px 0 8px}.sub{color:var(--muted);margin:0 0 22px}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.panel{grid-column:span 6;background:var(--card);border:1px solid var(--line);border-radius:7px;padding:18px}.wide{grid-column:1/-1}.third{grid-column:span 4}.blackout{background:#2e2929;color:#fff;border-color:#2e2929}.blackout p{color:#ddd}.status{display:inline-block;padding:2px 8px;border-radius:999px;background:#e7e3d8;font-size:12px;font-weight:650}.ready{background:#dcebe2;color:#244c3a}.not-ready{background:#f0dfdc;color:#74322d}.warning{border-left:4px solid var(--gold)}.error{background:#f3dfdb;color:#6d2b27;padding:12px;border-radius:5px;margin-bottom:16px}.success{background:#deebe1;color:#244c3a;padding:12px;border-radius:5px;margin-bottom:16px}
-ul{padding-left:20px;margin:8px 0}.clean{list-style:none;padding:0}.clean li{border-top:1px solid var(--line);padding:9px 0}.clean li:first-child{border-top:0}.facts{display:grid;grid-template-columns:minmax(130px,1fr) 2fr;gap:5px 14px}.facts dt{color:var(--muted)}.facts dd{margin:0}.muted{color:var(--muted)}.blocker{color:var(--red)}a{color:#285547}table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:8px 6px}th{font-size:12px;color:var(--muted)}
-form{margin:10px 0}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}.full{grid-column:1/-1}label{display:block;font-size:12px;font-weight:650;color:var(--muted)}input,select,textarea{width:100%;padding:8px;border:1px solid #bbb6aa;border-radius:4px;background:#fff;color:var(--ink);font:inherit}textarea{min-height:76px;resize:vertical}button{border:0;border-radius:4px;background:#315f4b;color:#fff;padding:8px 13px;font-weight:650;cursor:pointer}.secondary{background:#67665f}.inline{display:flex;gap:8px;align-items:end}.inline>*{flex:1}.compact{font-size:13px}.metric{font:600 26px Georgia,serif;margin:3px 0}.phase{border-left:3px solid #a7a191;padding-left:12px;margin:16px 0}.activity{font-size:13px}.footer{color:var(--muted);font-size:12px;margin-top:30px}
+:root{--ink:#1d2922;--muted:#647269;--line:#dce3dd;--panel:#f7f9f7;--accent:#226a43;--shadow:0 8px 24px #17251a12;--red:#8a3e36;--gold:#b88427}
+*{box-sizing:border-box}body{margin:0;background:#fbfcfb;color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line)}header .wrap{display:flex;gap:24px;align-items:center;min-height:62px}header a{color:var(--accent);font-weight:650;text-decoration:none}header strong{font-size:17px;margin-right:auto;color:var(--ink)}
+.wrap{max-width:1120px;margin:auto;padding:0 24px}nav{display:flex;gap:15px;flex-wrap:wrap;font-size:13px}main{padding:28px 24px 60px}h1{font-size:30px;line-height:1.2;margin:0 0 8px}h2{font-size:18px;margin:0 0 12px}h3{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px}.sub{color:var(--muted);margin:0 0 22px}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.panel{grid-column:span 6;background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px;box-shadow:var(--shadow)}.wide{grid-column:1/-1}.third{grid-column:span 4}.blackout{background:var(--panel);color:var(--ink);border-left:5px solid var(--gold)}.blackout p{color:var(--muted)}.status{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--panel);font-size:12px;font-weight:700;color:var(--muted)}.ready{background:#f2f8f3;color:var(--accent)}.not-ready{background:#f8f2ef;color:#74322d}.warning{border-left:5px solid var(--gold)}.error{background:#f8f2ef;color:#6d2b27;padding:12px;border-radius:7px;margin-bottom:16px}.success{background:#f2f8f3;color:var(--accent);padding:12px;border-radius:7px;margin-bottom:16px}
+ul{padding-left:20px;margin:8px 0}.clean{list-style:none;padding:0}.clean li{border-top:1px solid var(--line);padding:9px 0}.clean li:first-child{border-top:0}.facts{display:grid;grid-template-columns:minmax(130px,1fr) 2fr;gap:5px 14px}.facts dt{color:var(--muted)}.facts dd{margin:0}.muted{color:var(--muted)}.blocker{color:var(--red)}a{color:var(--accent)}table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:8px 6px}th{font-size:12px;color:var(--muted)}
+form{margin:10px 0}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}.full{grid-column:1/-1}label{display:block;font-size:12px;font-weight:650;color:var(--muted)}input,select,textarea{width:100%;padding:8px;border:1px solid #b9c6bb;border-radius:7px;background:#fff;color:var(--ink);font:inherit}input[type=checkbox]{width:auto;accent-color:var(--accent)}textarea{min-height:76px;resize:vertical}button{border:1px solid var(--accent);border-radius:7px;background:var(--accent);color:#fff;padding:8px 13px;font-weight:650;cursor:pointer}.secondary{background:#fff;color:var(--ink);border-color:var(--line)}.inline{display:flex;gap:8px;align-items:end}.inline>*{flex:1}.task{display:flex;align-items:flex-start;gap:10px;color:var(--ink);font-size:15px}.task input{margin-top:4px;flex:0 0 auto}.task.done span{text-decoration:line-through;color:var(--muted)}.task-form{margin:0}.compact{font-size:13px}.metric{font-size:26px;font-weight:700;margin:3px 0}.phase{border-left:3px solid #d7dfd8;padding-left:12px;margin:16px 0}.activity{font-size:13px}.footer{color:var(--muted);font-size:12px;margin-top:30px}
 @media(max-width:780px){.panel,.third{grid-column:1/-1}.wrap{padding:0 15px}header .wrap{align-items:flex-start;padding-top:14px;padding-bottom:14px;flex-direction:column;gap:9px}main{padding:22px 15px}.form-grid{grid-template-columns:1fr}.facts{grid-template-columns:1fr}.facts dd{margin-bottom:7px}}
 """
 
@@ -64,6 +64,20 @@ def readiness_box(label, result):
     return '<div class="panel third"><h2>%s</h2><span class="status %s">%s</span>%s</div>' % (esc(label), state, "Ready" if result["ready"] else "Not ready", missing)
 
 
+def action_task_form(state, item, include_blocker=False):
+    blocker = ('<label>Blocker<input name="blocker" placeholder="Why is this blocked?" value="%s"></label>' % esc(item["blocker"])) if include_blocker else '<input type="hidden" name="blocker" value="%s">' % esc(item["blocker"])
+    return """<form class="task-form" method="post" action="/action/update">%s<input type="hidden" name="actionId" value="%s"><input type="hidden" name="complete" value="0"><label class="task%s"><input type="checkbox" name="complete" value="1"%s><span>%s</span></label>%s<button class="secondary">Save</button></form>""" % (
+        revision(state), esc(item["id"]), " done" if item["status"] == "DONE" else "", checked(item["status"] == "DONE"), esc(item["text"]), blocker)
+
+
+def readiness_task_forms(state, section, key):
+    rows = []
+    for item in state[key]:
+        rows.append("""<form method="post" action="/readiness"><input type="hidden" name="section" value="%s"><input type="hidden" name="itemId" value="%s">%s<input type="hidden" name="complete" value="0"><div class="inline"><label class="task%s"><input type="checkbox" name="complete" value="1"%s><span>%s</span></label><label>Note<input name="note" value="%s"></label><button class="secondary">Save</button></div></form>""" %
+                    (esc(section), esc(item["id"]), revision(state), " done" if item["complete"] else "", checked(item["complete"]), esc(item["label"]), esc(item["note"])))
+    return "".join(rows)
+
+
 def dashboard(state, today):
     phase = engine.phase_for(today)
     ready = engine.readiness(state, today)
@@ -80,9 +94,9 @@ def dashboard(state, today):
     client_done = sum(item["complete"] for item in state["clientReadiness"])
     warnings = engine.planning_warnings(state)
     body = """<h1>Dashboard</h1><p class="sub">%s · Revision %s</p>
-<div class="grid"><section class="panel wide blackout"><h2>December blackout</h2><p>1–31 December 2026. Photography work is unavailable. This is a hard planning constraint, not a delay.</p></section>
-<section class="panel"><h2>Current phase</h2><div class="metric">%s</div><p>%s</p><dl class="facts"><dt>Preparation deadline</dt><dd>30 November 2026</dd><dt>January reactivation</dt><dd>2–8 January 2027</dd><dt>Client search</dt><dd>Starts 9 January 2027</dd></dl></section>
+<div class="grid"><section class="panel"><h2>Current phase</h2><div class="metric">%s</div><p>%s</p><dl class="facts"><dt>Preparation deadline</dt><dd>30 November 2026</dd><dt>January reactivation</dt><dd>2–8 January 2027</dd><dt>Client search</dt><dd>Starts 9 January 2027</dd></dl></section>
 <section class="panel"><h2>Next three actions</h2><ul class="clean">%s</ul></section>
+<section class="panel wide"><h2>Restore workflow tasks</h2>%s</section>
 %s%s%s%s%s%s
 <section class="panel"><h2>Required portfolio shoots</h2><table><tr><th>Shoot</th><th>Status</th></tr>%s</table><p class="muted">Completed shoots: %s</p></section>
 <section class="panel"><h2>Preparation facts</h2><dl class="facts"><dt>Portfolio images</dt><dd>%s of target 12–18</dd><dt>Testimonials</dt><dd>%s of target 2+</dd><dt>Client system</dt><dd>%s</dd></dl></section>
@@ -90,7 +104,8 @@ def dashboard(state, today):
 <section class="panel"><h2>Software workflow</h2><ul class="clean">%s</ul></section>
 %s<section class="panel wide"><h2>Recent activity</h2><ul class="clean activity">%s</ul></section></div>""" % (
         esc(today), state["revision"], esc(phase["name"]), esc(phase["outcome"]),
-        "".join("<li><strong>%s</strong><br><span class='muted'>Due %s · %s</span></li>" % (esc(x["text"]), esc(x["due"]), esc(x["status"].title())) for x in pending) or "<li>None</li>",
+        "".join("<li>%s<span class='muted'>Due %s%s</span></li>" % (action_task_form(state, x), esc(x["due"]), " · " + esc(x["status"].title()) if x["status"] == "BLOCKED" else "") for x in pending) or "<li>None</li>",
+        readiness_task_forms(state, "workflow", "workflowReadiness"),
         readiness_box("Workflow test", ready["workflowTestReady"]), readiness_box("Three required shoots", ready["threeShootsReady"]),
         readiness_box("Portfolio", ready["portfolioReady"]), readiness_box("Minimum client system", ready["clientSystemReady"]),
         readiness_box("Ready for January", ready["readyForJanuary"]), readiness_box("Client search", ready["clientSearchActive"]),
@@ -106,11 +121,10 @@ def plan_page(state):
     phases = "".join('<div class="phase"><h2>%s</h2><div class="muted">%s%s</div><p>%s</p></div>' %
                      (esc(item["name"]), esc(item["start"]), esc(" onward" if item["end"] is None else " to " + item["end"]), esc(item["outcome"]))
                      for item in state["programme"]["phases"])
-    action_rows = "".join("<tr><td>%s</td><td>%s</td><td>%s</td><td>%s<form method='post' action='/action/update'>%s<input type='hidden' name='actionId' value='%s'><select name='status'>%s</select><input name='blocker' placeholder='Blocker if blocked' value='%s'><button>Save</button></form></td></tr>" %
-                          (esc(x["text"]), esc(x["due"]), esc(x["status"]), "<span class='blocker'>%s</span>" % esc(x["blocker"]) if x["blocker"] else "", revision(state), esc(x["id"]),
-                           "".join(option(value, x["status"]) for value in sorted(engine.ACTION_STATUSES)), esc(x["blocker"])) for x in state["actions"])
+    action_rows = "".join("<tr><td>%s</td><td>%s</td><td>%s</td></tr>" %
+                          (action_task_form(state, x, True), esc(x["due"]), esc(x["status"].replace("_", " ").title())) for x in state["actions"])
     add_action = """<form method="post" action="/action/add"><div class="form-grid">%s<label>Action ID<input name="id" required placeholder="confirm-backup"></label><label>Due date<input type="date" name="due" required></label><label class="full">Concrete required action<input name="text" required></label><div class="full"><button>Add required action</button></div></div></form>""" % revision(state)
-    return "<h1>Plan and phases</h1><p class='sub'>The fixed preparation plan ends before the December blackout.</p><div class='grid'><section class='panel wide blackout'><h2>Hard blackout: 1–31 December 2026</h2><p>No shoots, delivery deadlines, or required-action due dates may be scheduled inside it.</p></section><section class='panel wide'>%s</section><section class='panel wide'><h2>Required actions</h2><table><tr><th>Action</th><th>Due</th><th>Status</th><th>Update</th></tr>%s</table><h3>Add a required action</h3>%s</section></div>" % (phases, action_rows, add_action)
+    return "<h1>Plan and phases</h1><p class='sub'>The fixed preparation plan ends before the December blackout.</p><div class='grid'><section class='panel wide blackout'><h2>Hard blackout: 1–31 December 2026</h2><p>No shoots, delivery deadlines, or required-action due dates may be scheduled inside it.</p></section><section class='panel wide'>%s</section><section class='panel wide'><h2>Required actions</h2><table><tr><th>Task</th><th>Due</th><th>Status</th></tr>%s</table><h3>Add a required action</h3>%s</section></div>" % (phases, action_rows, add_action)
 
 
 def shoots_page(state):
@@ -154,7 +168,7 @@ def shoot_page(state, shoot_id):
 <label class="full">Selection notes<textarea name="notes">%s</textarea></label><label class="full">Ambiguity or proposed selection-system change<textarea name="proposedChange">%s</textarea></label><div class="full"><button>Record culling results</button></div></div></form>""" % (
         revision(state), esc(shoot["id"]),
         "".join('<label>%s<input type="number" min="0" name="%s" value="%s"></label>' % (esc(label), key, c[key]) for key, label in (("total", "Total captures"), ("reject", "Rejects"), ("pick", "Picks"), ("stars2", "2 stars"), ("stars3", "3 stars"), ("stars4", "4 stars"), ("stars5", "5 stars"))),
-        "".join('<label>%s pass minutes<input type="number" min="0" name="%sMinutes" value="%s"></label><label>%s pass completed (UTC)<input name="%sCompleted" value="%s" placeholder="2026-10-10T10:00:00Z"></label>' % (label, key, c["passes"][key]["minutes"], label, key, esc(c["passes"][key]["completedAt"])) for key, label in (("technical", "Technical"), ("comparison", "Comparison"), ("story", "Story"))),
+        "".join('<label>%s pass minutes<input type="number" min="0" name="%sMinutes" value="%s"></label><label class="task%s"><input type="checkbox" name="%sDone" value="1"%s><span>%s pass complete</span></label><input type="hidden" name="%sCompletedExisting" value="%s">' % (label, key, c["passes"][key]["minutes"], " done" if c["passes"][key]["completedAt"] else "", key, checked(bool(c["passes"][key]["completedAt"])), label, key, esc(c["passes"][key]["completedAt"])) for key, label in (("technical", "Technical"), ("comparison", "Comparison"), ("story", "Story"))),
         esc(c["notes"]), esc(c["proposedChange"]))
     return "<h1>%s</h1><p class='sub'>%s</p><div class='grid'><section class='panel'><h2>Current record</h2><dl class='facts'>%s</dl></section><section class='panel'><h2>Workflow stage</h2>%s</section><section class='panel wide'><h2>Shoot details</h2>%s</section><section class='panel wide'><h2>Portrait Selection v1 results</h2>%s</section></div>" % (esc(shoot["title"]), esc(shoot["id"]), facts, transition, update, culling)
 
@@ -171,11 +185,7 @@ def selection_page(state):
 
 
 def checklist(state, section, key, title, intro):
-    rows = []
-    for item in state[key]:
-        rows.append("""<form method="post" action="/readiness"><input type="hidden" name="section" value="%s"><input type="hidden" name="itemId" value="%s">%s<div class="inline"><label><input style="width:auto" type="checkbox" name="complete" value="1"%s> %s</label><label>Note<input name="note" value="%s"></label><button>Save</button></div></form>""" %
-                    (esc(section), esc(item["id"]), revision(state), checked(item["complete"]), esc(item["label"]), esc(item["note"])))
-    return "<h1>%s</h1><p class='sub'>%s</p><div class='grid'><section class='panel wide'>%s</section></div>" % (esc(title), esc(intro), "".join(rows))
+    return "<h1>%s</h1><p class='sub'>%s</p><div class='grid'><section class='panel wide'>%s</section></div>" % (esc(title), esc(intro), readiness_task_forms(state, section, key))
 
 
 def portfolio_page(state):
@@ -199,7 +209,7 @@ def client_search_page(state):
     rows = "".join("<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>" % (esc(x["date"]), esc(x["kind"].replace("_", " ").title()), esc(x["contact"]), esc(x["source"]), esc(x["notes"])) for x in state["clientSearch"])
     form = """<form method="post" action="/client-search/add"><div class="form-grid">%s<label>Record ID<input name="id" required placeholder="lead-001"></label><label>Kind<select name="kind">%s</select></label><label>Date<input type="date" name="date" required></label><label>Contact / alias<input name="contact" required></label><label>Referral source<input name="source"></label><label>Evidence for offer/pricing change<input name="evidence"></label><label class="full">Notes<textarea name="notes"></textarea></label><div class="full"><button>Add client-search event</button></div></div></form>""" % (revision(state), "".join(option(x, "") for x in sorted(engine.CLIENT_KINDS)))
     summary = "".join("<dt>%s</dt><dd>%s</dd>" % (esc(key.replace("_", " ").title()), value) for key, value in sorted(counts.items()))
-    return "<h1>January client search</h1><p class='sub'>A narrow evidence log for enquiries, bookings, paid work and recommendations—not a general CRM.</p><div class='grid'><section class='panel'><h2>Counts</h2><dl class='facts'>%s</dl></section><section class='panel'><h2>Timing</h2><p>Reactivation: 2–8 January 2027<br>Client search starts: 9 January 2027</p></section><section class='panel wide'><table><tr><th>Date</th><th>Kind</th><th>Contact</th><th>Source</th><th>Notes</th></tr>%s</table></section><section class='panel wide'><h2>Add event</h2>%s</section></div>" % (summary, rows or "<tr><td colspan='5'>No client-search events.</td></tr>", form)
+    return "<h1>January client search</h1><p class='sub'>A narrow evidence log for enquiries, bookings, paid work and recommendations—not a general CRM.</p><div class='grid'><section class='panel'><h2>Counts</h2><dl class='facts'>%s</dl></section><section class='panel'><h2>Timing</h2><p>Reactivation: 2–8 January 2027<br>Client search starts: 9 January 2027</p></section><section class='panel wide'><h2>January reactivation tasks</h2>%s</section><section class='panel wide'><table><tr><th>Date</th><th>Kind</th><th>Contact</th><th>Source</th><th>Notes</th></tr>%s</table></section><section class='panel wide'><h2>Add event</h2>%s</section></div>" % (summary, readiness_task_forms(state, "january", "januaryReadiness"), rows or "<tr><td colspan='5'>No client-search events.</td></tr>", form)
 
 
 def history_page(state):
@@ -319,13 +329,17 @@ class App(BaseHTTPRequestHandler):
                 destination += "?id=" + quote(form["id"])
             elif parsed.path == "/shoot/culling":
                 counts = {key: int(form[key]) for key in ("total", "reject", "pick", "stars2", "stars3", "stars4", "stars5")}
-                passes = {key: {"minutes": int(form[key + "Minutes"]), "completedAt": form.get(key + "Completed", "")} for key in ("technical", "comparison", "story")}
+                passes = {key: {"minutes": int(form[key + "Minutes"]),
+                                "completedAt": (form.get(key + "CompletedExisting") or engine.timestamp()) if form.get(key + "Done") == "1" else ""}
+                          for key in ("technical", "comparison", "story")}
                 engine.record_culling(self.server.data_root, rev, form["id"], counts, passes, form.get("notes", ""), form.get("proposedChange", ""))
                 destination += "?id=" + quote(form["id"])
             elif parsed.path == "/action/add":
                 engine.add_action(self.server.data_root, rev, form["id"], form["text"], form["due"])
             elif parsed.path == "/action/update":
-                engine.update_action(self.server.data_root, rev, form["actionId"], form["status"], form.get("blocker", ""))
+                blocker = form.get("blocker", "").strip()
+                status = "DONE" if form.get("complete") == "1" else ("BLOCKED" if blocker else "TODO")
+                engine.update_action(self.server.data_root, rev, form["actionId"], status, blocker)
             elif parsed.path == "/readiness":
                 engine.update_readiness_item(self.server.data_root, rev, form["section"], form["itemId"], form.get("complete") == "1", form.get("note", ""))
                 destination = {"client": "/client-system", "portfolio": "/portfolio", "workflow": "/", "january": "/client-search"}.get(form["section"], "/")

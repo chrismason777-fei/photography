@@ -47,6 +47,27 @@ class HTTPTests(unittest.TestCase):
             self.assertEqual(200, status)
             self.assertIn(marker, body)
 
+    def test_dashboard_uses_reference_palette_without_top_blackout_banner(self):
+        _, body = self.get("/")
+        self.assertIn("--accent:#226a43", body)
+        self.assertIn("--line:#dce3dd", body)
+        self.assertNotIn("<h2>December blackout</h2>", body)
+        self.assertIn("Restore workflow tasks", body)
+        self.assertIn('type="checkbox"', body)
+
+    def test_action_checkbox_marks_task_done(self):
+        _, url, body = self.post("/action/update", {"revision": "1", "actionId": "backup-catalogue", "complete": "1", "blocker": ""})
+        self.assertIn("message=Saved", url)
+        action = next(item for item in engine.read(self.root)["actions"] if item["id"] == "backup-catalogue")
+        self.assertEqual("DONE", action["status"])
+        self.assertIn('class="task done"', body)
+
+    def test_culling_passes_render_as_checkboxes(self):
+        engine.add_shoot(self.root, 1, "selection-test", "Selection test", "WORKFLOW_TEST")
+        _, body = self.get("/shoot?id=selection-test")
+        for name in ("technicalDone", "comparisonDone", "storyDone"):
+            self.assertIn('name="%s"' % name, body)
+
     def test_html_escaping(self):
         engine.add_shoot(self.root, 1, "escape", "<script>alert(1)</script>", "OTHER")
         _, body = self.get("/shoots")
