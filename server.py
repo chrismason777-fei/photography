@@ -10,7 +10,7 @@ from urllib.parse import parse_qs, quote, urlparse
 
 import engine
 
-DEFAULT_ROOT = Path.home() / "Documents" / "PortraitPhotographyTracker"
+DEFAULT_ROOT = Path(__file__).resolve().parent / "data"
 DEFAULT_PORT = 8767
 MAX_BODY = 64 * 1024
 

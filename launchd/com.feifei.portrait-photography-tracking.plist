@@ -7,7 +7,7 @@
   <key>KeepAlive</key><dict><key>SuccessfulExit</key><false/></dict>
   <key>ProcessType</key><string>Interactive</string>
   <key>EnvironmentVariables</key><dict>
-    <key>PORTRAIT_TRACKER_ROOT</key><string>/Users/feifei/Library/Application Support/PortraitPhotographyTracker</string>
+    <key>PORTRAIT_TRACKER_ROOT</key><string>/Users/feifei/Development/photography/data</string>
   </dict>
   <key>StandardOutPath</key><string>/Users/feifei/Library/Logs/PortraitPhotographyTracking/server.log</string>
   <key>StandardErrorPath</key><string>/Users/feifei/Library/Logs/PortraitPhotographyTracking/server-error.log</string>

@@ -18,14 +18,13 @@ The application uses Python 3.9's standard library only:
 - `tests/` and `fixtures/`: temporary-copy tests and representative states.
 - `launchd/`: login launcher, plist and logs.
 
-The default operational root is
-`~/Documents/PortraitPhotographyTracker`; its only canonical state file is
-`tracker.json`. Actual RAW and finished images stay elsewhere. Optional references
-inside shoot records must be paths relative to the data root.
+The default operational root is the repository's `data/` directory; its only
+canonical state file is `tracker.json`. Actual RAW and finished images stay
+elsewhere. Optional references inside shoot records must be paths relative to
+the data root.
 
-The LaunchAgent uses `~/Library/Application Support/PortraitPhotographyTracker`
-instead, so the background service can run without macOS Files & Folders access
-to Documents.
+The LaunchAgent uses the same repository `data/` directory, so the background
+service and manual server always share one canonical state file.
 
 Every change reads and validates the current JSON, checks its revision, copies it,
 applies one semantic mutation, appends history, validates again, writes a

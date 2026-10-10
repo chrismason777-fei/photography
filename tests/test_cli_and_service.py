@@ -51,7 +51,7 @@ class CLIAndServiceTests(unittest.TestCase):
         self.assertFalse(plist["KeepAlive"]["SuccessfulExit"])
         text = (REPOSITORY / "launchd" / "portrait-tracking-launcher.sh").read_text()
         self.assertIn("--port 8769", text)
-        self.assertIn("$HOME/Documents/PortraitPhotographyTracker", text)
+        self.assertIn("$REPOSITORY_DIR/data", text)
         self.assertNotIn("/Users/dev", text)
 
 
