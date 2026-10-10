@@ -27,7 +27,7 @@ Representative canonical records live under `fixtures/`; tests live under
 ```sh
 python3 -m unittest discover -v
 python3 portrait_tracking.py validate --root fixtures/new-tracker
-python3 server.py --root fixtures/new-tracker --port 8769
+python3 server.py --root fixtures/new-tracker --port 8767
 git diff --check
 ```
 

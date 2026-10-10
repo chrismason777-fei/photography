@@ -45,7 +45,7 @@ class CLIAndServiceTests(unittest.TestCase):
         plist_path = REPOSITORY / "launchd" / "com.feifei.portrait-photography-tracking.plist"
         with plist_path.open("rb") as handle:
             plist = plistlib.load(handle)
-        launcher = "/Users/feifei/Development/portrait-photography-tracking/launchd/portrait-tracking-launcher.sh"
+        launcher = "/Users/feifei/Development/photography/launchd/portrait-tracking-launcher.sh"
         self.assertEqual([launcher], plist["ProgramArguments"])
         self.assertTrue(plist["RunAtLoad"])
         self.assertFalse(plist["KeepAlive"]["SuccessfulExit"])

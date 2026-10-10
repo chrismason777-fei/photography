@@ -23,6 +23,10 @@ The default operational root is
 `tracker.json`. Actual RAW and finished images stay elsewhere. Optional references
 inside shoot records must be paths relative to the data root.
 
+The LaunchAgent uses `~/Library/Application Support/PortraitPhotographyTracker`
+instead, so the background service can run without macOS Files & Folders access
+to Documents.
+
 Every change reads and validates the current JSON, checks its revision, copies it,
 applies one semantic mutation, appends history, validates again, writes a
 same-directory temporary file, flushes and fsyncs it, then atomically replaces the
@@ -33,7 +37,7 @@ canonical file. The HTTP layer never writes JSON.
 Initialisation refuses to overwrite existing canonical data:
 
 ```sh
-cd /Users/feifei/Development/portrait-photography-tracking
+cd /Users/feifei/Development/photography
 python3 portrait_tracking.py init --root ~/Documents/PortraitPhotographyTracker
 python3 server.py
 ```
@@ -42,7 +46,7 @@ Open <http://127.0.0.1:8769>. To inspect a fixture without touching operational
 data:
 
 ```sh
-python3 server.py --root fixtures/new-tracker --port 8769
+python3 server.py --root fixtures/new-tracker --port 8767
 ```
 
 ## Tests and CLI
@@ -84,8 +88,8 @@ failure and logs under `~/Library/Logs/PortraitPhotographyTracking/`.
 
 ```sh
 mkdir -p ~/Library/Logs/PortraitPhotographyTracking
-chmod 700 /Users/feifei/Development/portrait-photography-tracking/launchd/portrait-tracking-launcher.sh
-cp /Users/feifei/Development/portrait-photography-tracking/launchd/com.feifei.portrait-photography-tracking.plist ~/Library/LaunchAgents/
+chmod 700 /Users/feifei/Development/photography/launchd/portrait-tracking-launcher.sh
+cp /Users/feifei/Development/photography/launchd/com.feifei.portrait-photography-tracking.plist ~/Library/LaunchAgents/
 launchctl bootout gui/$(id -u)/com.feifei.portrait-photography-tracking 2>/dev/null || true
 launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.feifei.portrait-photography-tracking.plist
 ```

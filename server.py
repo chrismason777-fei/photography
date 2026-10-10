@@ -11,7 +11,7 @@ from urllib.parse import parse_qs, quote, urlparse
 import engine
 
 DEFAULT_ROOT = Path.home() / "Documents" / "PortraitPhotographyTracker"
-DEFAULT_PORT = 8769
+DEFAULT_PORT = 8767
 MAX_BODY = 64 * 1024
 
 

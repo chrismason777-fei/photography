@@ -2,10 +2,13 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
   <key>Label</key><string>com.feifei.portrait-photography-tracking</string>
-  <key>ProgramArguments</key><array><string>/Users/feifei/Development/portrait-photography-tracking/launchd/portrait-tracking-launcher.sh</string></array>
+  <key>ProgramArguments</key><array><string>/Users/feifei/Development/photography/launchd/portrait-tracking-launcher.sh</string></array>
   <key>RunAtLoad</key><true/>
   <key>KeepAlive</key><dict><key>SuccessfulExit</key><false/></dict>
   <key>ProcessType</key><string>Interactive</string>
+  <key>EnvironmentVariables</key><dict>
+    <key>PORTRAIT_TRACKER_ROOT</key><string>/Users/feifei/Library/Application Support/PortraitPhotographyTracker</string>
+  </dict>
   <key>StandardOutPath</key><string>/Users/feifei/Library/Logs/PortraitPhotographyTracking/server.log</string>
   <key>StandardErrorPath</key><string>/Users/feifei/Library/Logs/PortraitPhotographyTracking/server-error.log</string>
 </dict></plist>
