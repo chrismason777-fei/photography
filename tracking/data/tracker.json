@@ -1,0 +1,399 @@
+{
+  "actions": [
+    {
+      "blocker": "",
+      "due": "2026-10-11",
+      "id": "backup-catalogue",
+      "status": "TODO",
+      "text": "Back up Lightroom catalogue and original photographs"
+    },
+    {
+      "blocker": "",
+      "due": "2026-10-12",
+      "id": "choose-old-shoot",
+      "status": "TODO",
+      "text": "Choose the old portrait shoot for the workflow test"
+    },
+    {
+      "blocker": "",
+      "due": "2026-10-13",
+      "id": "install-affinity",
+      "status": "TODO",
+      "text": "Install and test Affinity"
+    }
+  ],
+  "clientReadiness": [
+    {
+      "complete": false,
+      "completedAt": "",
+      "id": "positioning",
+      "label": "Concise positioning statement",
+      "note": ""
+    },
+    {
+      "complete": false,
+      "completedAt": "",
+      "id": "offer",
+      "label": "One primary portrait offer",
+      "note": ""
+    },
+    {
+      "complete": false,
+      "completedAt": "",
+      "id": "packages",
+      "label": "Two simple packages",
+      "note": ""
+    },
+    {
+      "complete": false,
+      "completedAt": "",
+      "id": "pricing",
+      "label": "Provisional pricing",
+      "note": ""
+    },
+    {
+      "complete": false,
+      "completedAt": "",
+      "id": "questionnaire",
+      "label": "Enquiry questionnaire",
+      "note": ""
+    },
+    {
+      "complete": false,
+      "completedAt": "",
+      "id": "prep_guide",
+      "label": "Preparation guide",
+      "note": ""
+    },
+    {
+      "complete": false,
+      "completedAt": "",
+      "id": "contract",
+      "label": "Contract process",
+      "note": ""
+    },
+    {
+      "complete": false,
+      "completedAt": "",
+      "id": "model_release",
+      "label": "Model-release process",
+      "note": ""
+    },
+    {
+      "complete": false,
+      "completedAt": "",
+      "id": "payment",
+      "label": "Payment and invoice process",
+      "note": ""
+    },
+    {
+      "complete": false,
+      "completedAt": "",
+      "id": "cancellation",
+      "label": "Cancellation/rescheduling policy",
+      "note": ""
+    },
+    {
+      "complete": false,
+      "completedAt": "",
+      "id": "backup",
+      "label": "Backup procedure",
+      "note": ""
+    },
+    {
+      "complete": false,
+      "completedAt": "",
+      "id": "proofing",
+      "label": "Proofing and selection procedure",
+      "note": ""
+    },
+    {
+      "complete": false,
+      "completedAt": "",
+      "id": "delivery",
+      "label": "Delivery procedure",
+      "note": ""
+    },
+    {
+      "complete": false,
+      "completedAt": "",
+      "id": "messages",
+      "label": "Standard client messages",
+      "note": ""
+    },
+    {
+      "complete": false,
+      "completedAt": "",
+      "id": "shareable_portfolio",
+      "label": "Shareable portfolio",
+      "note": ""
+    },
+    {
+      "complete": false,
+      "completedAt": "",
+      "id": "contact_list",
+      "label": "January launch contact list",
+      "note": ""
+    },
+    {
+      "complete": false,
+      "completedAt": "",
+      "id": "outreach",
+      "label": "January announcement and outreach messages",
+      "note": ""
+    },
+    {
+      "complete": false,
+      "completedAt": "",
+      "id": "dry_run",
+      "label": "Complete pretend booking/dry run",
+      "note": ""
+    },
+    {
+      "complete": false,
+      "completedAt": "",
+      "id": "final_backup",
+      "label": "Final backup recorded",
+      "note": ""
+    }
+  ],
+  "clientSearch": [],
+  "history": [
+    {
+      "actor": "PHOTOGRAPHER",
+      "eventType": "TRACKER_INITIALISED",
+      "recordedAt": "2026-10-10T07:17:39Z",
+      "summary": "Seeded the fixed October 2026 to January 2027 relaunch plan."
+    },
+    {
+      "actor": "PHOTOGRAPHER",
+      "eventType": "READINESS_ITEM_UPDATED",
+      "itemId": "catalogue_backup",
+      "newState": "COMPLETE",
+      "recordedAt": "2026-10-11T13:23:51Z",
+      "section": "workflow"
+    },
+    {
+      "actor": "PHOTOGRAPHER",
+      "eventType": "READINESS_ITEM_UPDATED",
+      "itemId": "catalogue_backup",
+      "newState": "INCOMPLETE",
+      "recordedAt": "2026-10-11T13:24:01Z",
+      "section": "workflow"
+    }
+  ],
+  "januaryReadiness": [
+    {
+      "complete": false,
+      "completedAt": "",
+      "id": "portfolio_review",
+      "label": "Portfolio reviewed after the break",
+      "note": ""
+    },
+    {
+      "complete": false,
+      "completedAt": "",
+      "id": "culling_warmup",
+      "label": "Old-shoot culling warm-up completed",
+      "note": ""
+    },
+    {
+      "complete": false,
+      "completedAt": "",
+      "id": "editing_warmup",
+      "label": "One-photograph editing warm-up completed",
+      "note": ""
+    },
+    {
+      "complete": false,
+      "completedAt": "",
+      "id": "process_check",
+      "label": "Enquiry, payment and delivery processes checked",
+      "note": ""
+    },
+    {
+      "complete": false,
+      "completedAt": "",
+      "id": "portfolio_reactivated",
+      "label": "Portfolio published or reactivated",
+      "note": ""
+    },
+    {
+      "complete": false,
+      "completedAt": "",
+      "id": "five_contacts",
+      "label": "First five warm contacts or referral partners identified",
+      "note": ""
+    }
+  ],
+  "portfolioReadiness": [
+    {
+      "complete": false,
+      "completedAt": "",
+      "id": "consistency_review",
+      "label": "Colour, skin tone and retouching consistency reviewed",
+      "note": ""
+    },
+    {
+      "complete": false,
+      "completedAt": "",
+      "id": "weak_removed",
+      "label": "Weak and duplicate images removed",
+      "note": ""
+    },
+    {
+      "complete": false,
+      "completedAt": "",
+      "id": "lighting_one",
+      "label": "First repeatable lighting approach documented",
+      "note": ""
+    },
+    {
+      "complete": false,
+      "completedAt": "",
+      "id": "lighting_two",
+      "label": "Second repeatable lighting approach documented",
+      "note": ""
+    },
+    {
+      "complete": false,
+      "completedAt": "",
+      "id": "direction",
+      "label": "Initial portrait direction selected",
+      "note": ""
+    }
+  ],
+  "programme": {
+    "blackout": {
+      "end": "2026-12-31",
+      "reason": "Photography work is unavailable throughout December 2026.",
+      "start": "2026-12-01"
+    },
+    "clientSearchActivated": false,
+    "phases": [
+      {
+        "end": "2026-10-18",
+        "id": "restore",
+        "name": "Restore Workflow",
+        "outcome": "Back up the catalogue and originals, complete one old portrait shoot end to end, test Portrait Selection v1, retouch five images, record timings and friction, and confirm the operational stack.",
+        "start": "2026-10-10"
+      },
+      {
+        "end": "2026-11-16",
+        "id": "shoots",
+        "name": "Produce Portfolio Shoots",
+        "outcome": "Produce a clean headshot, an environmental or personal-brand portrait, and a character-led or editorial portrait.",
+        "start": "2026-10-19"
+      },
+      {
+        "end": "2026-11-23",
+        "id": "portfolio",
+        "name": "Finalise Portfolio",
+        "outcome": "Present 12–18 consistent, non-duplicative images, document two lighting approaches, select an initial direction, and record at least two testimonials.",
+        "start": "2026-11-17"
+      },
+      {
+        "end": "2026-11-30",
+        "id": "client_system",
+        "name": "Build Minimum Client System",
+        "outcome": "Complete the minimum offer, booking, payment, release, backup, proofing, delivery, contact and outreach system, then perform one dry run and final backup.",
+        "start": "2026-11-24"
+      },
+      {
+        "end": "2027-01-08",
+        "id": "reactivation",
+        "name": "January Reactivation",
+        "outcome": "Review the portfolio after the break, warm up culling and retouching, check the client processes, reactivate the portfolio and identify five warm contacts.",
+        "start": "2027-01-02"
+      },
+      {
+        "end": null,
+        "id": "client_search",
+        "name": "Client Search",
+        "outcome": "Test whether people enquire, book, pay and recommend without expanding into a general-purpose CRM.",
+        "start": "2027-01-09"
+      }
+    ],
+    "portfolioImageCount": 0,
+    "preparationDeadline": "2026-11-30",
+    "testimonialCount": 0,
+    "title": "Portrait Photography Relaunch Tracker"
+  },
+  "revision": 3,
+  "schemaVersion": 1,
+  "shoots": [],
+  "software": [
+    {
+      "application": "Lightroom Classic",
+      "constraint": "Develop, Map and Edit In are unavailable without the subscription.",
+      "evaluations": [],
+      "role": "Library, import, organisation and culling",
+      "status": "OPERATIONAL"
+    },
+    {
+      "application": "Affinity",
+      "constraint": "Install and test before making it operational.",
+      "evaluations": [],
+      "role": "RAW development and portrait retouching",
+      "status": "TO_TEST"
+    },
+    {
+      "application": "darktable",
+      "constraint": "Test only on a duplicate shoot; it must not become a prerequisite for the November plan.",
+      "evaluations": [],
+      "role": "Candidate long-term replacement for Lightroom library and RAW development",
+      "status": "EVALUATION_ONLY"
+    }
+  ],
+  "workflowReadiness": [
+    {
+      "complete": false,
+      "completedAt": "",
+      "id": "catalogue_backup",
+      "label": "Lightroom catalogue backed up",
+      "note": ""
+    },
+    {
+      "complete": false,
+      "completedAt": "",
+      "id": "originals_backup",
+      "label": "Original photographs backed up",
+      "note": ""
+    },
+    {
+      "complete": false,
+      "completedAt": "",
+      "id": "old_shoot",
+      "label": "One old portrait shoot completed end to end",
+      "note": ""
+    },
+    {
+      "complete": false,
+      "completedAt": "",
+      "id": "selection_test",
+      "label": "Portrait Selection v1 tested",
+      "note": ""
+    },
+    {
+      "complete": false,
+      "completedAt": "",
+      "id": "five_retouched",
+      "label": "Five images developed and retouched in Affinity",
+      "note": ""
+    },
+    {
+      "complete": false,
+      "completedAt": "",
+      "id": "timings",
+      "label": "Workflow timings and friction recorded",
+      "note": ""
+    },
+    {
+      "complete": false,
+      "completedAt": "",
+      "id": "stack",
+      "label": "Primary operational stack confirmed",
+      "note": ""
+    }
+  ]
+}
