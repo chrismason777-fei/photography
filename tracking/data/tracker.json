@@ -61,6 +61,21 @@
       "recordedAt": "2026-10-11T16:12:41Z",
       "shootId": "shoot-002",
       "style": "OTHER"
+    },
+    {
+      "actor": "PHOTOGRAPHER",
+      "eventType": "PROSPECT_ADDED",
+      "id": "history-009",
+      "name": "asd",
+      "recordedAt": "2026-10-11T16:31:05Z"
+    },
+    {
+      "actor": "PHOTOGRAPHER",
+      "eventType": "SHOOT_STAGE_CHANGED",
+      "id": "history-010",
+      "newState": "SHOT",
+      "recordedAt": "2026-10-11T16:57:29Z",
+      "shootId": "shoot-001"
     }
   ],
   "portfolio": {
@@ -100,8 +115,18 @@
     ],
     "title": "Portrait Photography Tracker"
   },
-  "prospects": [],
-  "revision": 8,
+  "prospects": [
+    {
+      "followUpDate": "",
+      "id": "prospect-001",
+      "name": "asd",
+      "notes": "",
+      "outcome": "",
+      "source": "",
+      "status": "NEW"
+    }
+  ],
+  "revision": 10,
   "schemaVersion": 3,
   "shoots": [
     {
@@ -149,7 +174,7 @@
       "promisedImages": 0,
       "purpose": "PRACTICE",
       "references": [],
-      "stage": "PLANNED",
+      "stage": "SHOT",
       "style": "HEADSHOT",
       "subject": "",
       "testimonialStatus": "NOT_REQUESTED",
@@ -703,6 +728,18 @@
       "status": "TODO",
       "title": "Run a first-client dry run",
       "workflowStep": ""
+    },
+    {
+      "blocker": "",
+      "completedAt": "",
+      "due": "",
+      "id": "select-images-shoot-001",
+      "notes": "",
+      "phase": "operations",
+      "shootId": "shoot-001",
+      "status": "TODO",
+      "title": "Select images: TEsts",
+      "workflowStep": "SELECT_IMAGES"
     }
   ]
 }

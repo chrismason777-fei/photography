@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild clean schema-v2 fixtures through the canonical engine."""
+"""Rebuild clean schema-v3 fixtures through the canonical engine."""
 from pathlib import Path
 import sys
 

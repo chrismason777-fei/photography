@@ -78,6 +78,32 @@ class EngineFoundationTests(unittest.TestCase):
         s = engine.add_prospect(self.root, s["revision"], "A", "Referral", "BOOKED", "2026-10-10")
         self.assertEqual("prospect-001", s["prospects"][0]["id"]); self.assertEqual(["A"], [x["name"] for x in engine.due_prospects(s, "2026-10-11")])
         before = copy.deepcopy(s); payload = engine.backup_json(s); self.assertEqual(before, s); self.assertEqual(s, json.loads(payload))
+    def test_checkpoint3_manual_records_validation_and_prospect_deletion(self):
+        s=self.state(); s=engine.update_portfolio_readiness(self.root,s["revision"],"NOT_READY","Needs more consistent colour")
+        self.assertEqual(("NOT_READY","Needs more consistent colour"),(s["portfolio"]["readiness"]["state"],s["portfolio"]["readiness"]["rationale"]))
+        with self.assertRaises(engine.EngineError):engine.update_portfolio_readiness(self.root,s["revision"],"AUTO_READY")
+        s=engine.update_skill(self.root,s["revision"],"image_assessment","image_assessment-1","PROFICIENT","Darktable","consistent selections","2026-10-11")
+        x=s["skills"]["areas"][0]["competencies"][0];self.assertEqual(("PROFICIENT","Darktable","2026-10-11"),(x["proficiency"],x["software"],x["lastPracticeDate"]))
+        with self.assertRaises(engine.EngineError):engine.update_skill(self.root,s["revision"],"image_assessment","image_assessment-1","INVALID")
+        with self.assertRaises(engine.EngineError):engine.update_skill(self.root,s["revision"],"image_assessment","image_assessment-1","PRACTISING","","","bad-date")
+        s=engine.update_portrait_editing(self.root,s["revision"],"PRACTISING","GIMP","full workflow","2026-10-11","90 minutes","masking")
+        self.assertEqual(("90 minutes","masking"),(s["skills"]["portraitEditing"]["timeTaken"],s["skills"]["portraitEditing"]["difficulties"]))
+        s=engine.add_prospect(self.root,s["revision"],"Ada","Referral","BOOKED","2026-10-10","Call","Booked")
+        with self.assertRaises(engine.StaleRevision):engine.delete_prospect(self.root,1,"prospect-001")
+        s=engine.delete_prospect(self.root,s["revision"],"prospect-001")
+        self.assertEqual([],s["prospects"]);self.assertEqual("Deleted prospect: Ada",s["history"][-1]["summary"])
+        with self.assertRaises(engine.EngineError):engine.delete_prospect(self.root,s["revision"],"prospect-001")
+    def test_portfolio_storage_location_is_optional_and_manual(self):
+        s=self.state();self.assertEqual("",s["portfolio"]["storageLocation"])
+        s=engine.update_portfolio_readiness(self.root,s["revision"],"READY","manual judgement")
+        readiness=copy.deepcopy(s["portfolio"]["readiness"]);counts=[x["portfolioSelections"] for x in s["shoots"]]
+        s=engine.update_portfolio_readiness(self.root,s["revision"],storage_location="External Drive / Photography / Portfolio")
+        s=engine.update_portfolio_readiness(self.root,s["revision"],storage_location="/Users/dev/Pictures/Portrait Portfolio")
+        self.assertEqual("/Users/dev/Pictures/Portrait Portfolio",engine.read(self.root)["portfolio"]["storageLocation"]);self.assertEqual(readiness,s["portfolio"]["readiness"]);self.assertEqual(counts,[x["portfolioSelections"] for x in s["shoots"]])
+        with self.assertRaises(engine.EngineError):engine.update_portfolio_readiness(self.root,s["revision"],storage_location="x"*1001)
+        legacy=self.state();del legacy["portfolio"]["storageLocation"];engine._atomic_write(self.root/"tracker.json",legacy)
+        self.assertEqual("",engine.read(self.root)["portfolio"].get("storageLocation",""))
+        with self.assertRaises(engine.StaleRevision):engine.update_portfolio_readiness(self.root,1,storage_location="Elsewhere")
     def test_relaunch_guidance_is_idempotent_and_preserves_user_notes(self):
         s=self.state(); task=next(x for x in s["tasks"] if x["id"]=="offer"); task["notes"]="personal wording"; engine._atomic_write(self.root / "tracker.json", s)
         s=engine.seed_relaunch_guidance(self.root,s["revision"]); self.assertEqual(25,len(s["tasks"])); self.assertEqual("personal wording",next(x for x in s["tasks"] if x["id"]=="offer")["notes"])
@@ -125,16 +151,75 @@ class HTTPAndCLITests(unittest.TestCase):
         s=engine.add_prospect(self.root,s["revision"],"Follow up","Referral","CONTACTED","2026-10-01")
         with urlopen(self.base+"/?date=2026-10-11") as r:body=r.read().decode()
         self.assertLess(body.index("Earlier"),body.index("Later"));self.assertIn("Attention required",body);self.assertIn("Follow up",body);self.assertIn("Relaunch progress",body)
+    def test_checkpoint3_routes_forms_and_manual_booking(self):
+        with urlopen(self.base+"/portfolio") as r:body=r.read().decode()
+        self.assertIn("Portfolio candidates by shoot",body);self.assertIn("Not yet assessed",body)
+        self.assertIn("Portfolio storage location",body)
+        req=Request(self.base+"/portfolio/save",data=urlencode({"revision":"1","state":"READY","rationale":"<b>Manual assessment</b>","storageLocation":"<b>External drive</b>"}).encode(),method="POST",headers={"Content-Type":"application/x-www-form-urlencoded"})
+        with urlopen(req):pass
+        s=engine.read(self.root);self.assertEqual("READY",s["portfolio"]["readiness"]["state"]);self.assertEqual("<b>Manual assessment</b>",s["portfolio"]["readiness"]["rationale"]);self.assertEqual("<b>External drive</b>",s["portfolio"]["storageLocation"])
+        with urlopen(self.base+"/portfolio") as r:self.assertIn("&lt;b&gt;External drive&lt;/b&gt;",r.read().decode())
+        s=engine.create_shoot(self.root,s["revision"],"Zero candidates","CLIENT","HEADSHOT")
+        with urlopen(self.base+"/portfolio") as r:self.assertIn("0 candidates",r.read().decode())
+        with urlopen(self.base+"/skills") as r:body=r.read().decode()
+        self.assertEqual(8,body.count("class='panel wide skill-area'><details>"));self.assertIn("Image assessment",body);self.assertIn("3 competencies · 3 need practice",body);self.assertIn("<details class=competency><summary class=competency-row>",body);self.assertIn("Select strongest images",body);self.assertNotIn("End-to-end portrait editing",body);self.assertNotIn("portrait-editing",body)
+        req=Request(self.base+"/skills/save",data=urlencode({"revision":s["revision"],"areaId":"image_assessment","competencyId":"image_assessment-1","proficiency":"PRACTISING","software":"GIMP","notes":"<i>notes</i>","lastPracticeDate":"2026-10-11"}).encode(),method="POST",headers={"Content-Type":"application/x-www-form-urlencoded"})
+        with urlopen(req):pass
+        s=engine.read(self.root);self.assertEqual("GIMP",s["skills"]["areas"][0]["competencies"][0]["software"])
+        s=engine.update_portrait_editing(self.root,s["revision"],"PROFICIENT","Darktable","done","2026-10-11","1 hour","none");self.assertEqual("1 hour",s["skills"]["portraitEditing"]["timeTaken"])
+        with urlopen(self.base+"/skills") as r:body=r.read().decode()
+        self.assertIn("1 practising · 2 need practice",body);self.assertNotIn("End-to-end portrait editing",body)
+        req=Request(self.base+"/clients/add",data=urlencode({"revision":s["revision"],"name":"<b>Ada</b>","source":"Referral","status":"BOOKED","followUpDate":"2026-10-01","notes":"note","outcome":"Booked"}).encode(),method="POST",headers={"Content-Type":"application/x-www-form-urlencoded"})
+        with urlopen(req):pass
+        s=engine.read(self.root);self.assertEqual(1,len(s["prospects"]));self.assertEqual(1,len(s["shoots"]))
+        with urlopen(self.base+"/clients?prospect=prospect-001") as r:body=r.read().decode()
+        self.assertIn("&lt;b&gt;Ada&lt;/b&gt;",body);self.assertIn("Create Client Shoot",body);self.assertIn("class=record open",body);self.assertIn("method=post action=/clients/save",body);self.assertNotIn("<details class=edit><summary>Edit</summary>",body)
+        with urlopen(self.base+"/shoots?purpose=CLIENT&title=Ada") as r:self.assertIn("option value='CLIENT' selected",r.read().decode())
+        req=Request(self.base+"/shoot/add",data=urlencode({"revision":s["revision"],"title":"Ada portrait","purpose":"CLIENT","style":"HEADSHOT","plannedDate":"","notes":""}).encode(),method="POST",headers={"Content-Type":"application/x-www-form-urlencoded"})
+        with urlopen(req):pass
+        s=engine.read(self.root);self.assertEqual("CLIENT",s["shoots"][-1]["purpose"]);self.assertNotIn("prospectId",s["shoots"][-1])
+        with urlopen(self.base+"/?date=2026-10-11") as r:body=r.read().decode()
+        self.assertIn("/clients?prospect=prospect-001#prospect-prospect-001",body)
+        with urlopen(self.base+"/clients/delete?id=prospect-001") as r:self.assertIn("Delete prospect?",r.read().decode())
+        req=Request(self.base+"/clients/delete",data=urlencode({"revision":s["revision"],"id":"prospect-001"}).encode(),method="POST",headers={"Content-Type":"application/x-www-form-urlencoded"})
+        with urlopen(req):pass
+        self.assertEqual([],engine.read(self.root)["prospects"])
+    def test_closed_prospects_stay_visible_but_do_not_need_attention(self):
+        s=engine.add_prospect(self.root,1,"Closed lead","Search","CLOSED","2026-10-01",outcome="Declined")
+        with urlopen(self.base+"/clients") as r:self.assertIn("Closed lead",r.read().decode())
+        with urlopen(self.base+"/?date=2026-10-11") as r:self.assertNotIn("Closed lead",r.read().decode())
     def test_shoot_forms_detail_culling_and_linked_task(self):
         req=Request(self.base+"/shoot/add",data=urlencode({"revision":"1","title":"Practice <shoot>","purpose":"PRACTICE","style":"EDITORIAL_PORTRAIT","plannedDate":"2026-10-12","notes":"test"}).encode(),method="POST",headers={"Content-Type":"application/x-www-form-urlencoded"})
         with urlopen(req):pass
         s=engine.read(self.root);shoot=s["shoots"][0];self.assertEqual("shoot-001",shoot["id"])
         with urlopen(self.base+"/shoot?id="+shoot["id"]) as r:body=r.read().decode()
-        self.assertIn("Practice &lt;shoot&gt;",body);self.assertIn("Image selection",body)
+        self.assertIn("Practice &lt;shoot&gt;",body);self.assertIn("Image selection",body);self.assertIn("Editing and delivery",body);self.assertIn("Shoot Tasks",body)
         req=Request(self.base+"/shoot/stage",data=urlencode({"revision":s["revision"],"id":shoot["id"],"stage":"SHOT","reason":""}).encode(),method="POST",headers={"Content-Type":"application/x-www-form-urlencoded"})
         with urlopen(req):pass
         s=engine.read(self.root);linked=[x for x in s["tasks"] if x["shootId"]==shoot["id"]];self.assertEqual(1,len(linked));stage=s["shoots"][0]["stage"]
+        with urlopen(self.base+"/shoot?id="+shoot["id"]) as r:body=r.read().decode()
+        self.assertIn("class='life complete'><span class=life-marker",body);self.assertIn("class='life current'><span class=life-marker",body);self.assertIn(".lifecycle-progress{background:#226a43;transform:scaleX(var(--progress));transform-origin:left center}",body)
         s=engine.update_task(self.root,s["revision"],linked[0]["id"],"DONE");self.assertEqual(stage,engine.read(self.root)["shoots"][0]["stage"])
+    def test_lifecycle_uses_one_continuous_track_for_all_nine_stages(self):
+        expected=("PLANNED","SHOT","BACKED_UP","TECHNICAL_CULL_COMPLETE","COMPARISON_CULL_COMPLETE","STORY_CULL_COMPLETE","SELECTED","EDITING","READY_TO_DELIVER")
+        self.assertEqual(expected,server.LIFECYCLE_STAGES)
+        for index,stage in enumerate(expected):
+            markup=server.lifecycle_markup(stage);progress=index/8
+            self.assertEqual(progress,server.lifecycle_progress(stage))
+            self.assertIn("style='--progress:%s'"%progress,markup)
+            self.assertEqual(9,markup.count("class='life "))
+            self.assertEqual(1,markup.count("class=lifecycle-track"));self.assertEqual(1,markup.count("class=lifecycle-progress"))
+            self.assertEqual(9,markup.count("class=life-marker"))
+            classes=[part.split("'")[0] for part in markup.split("class='life ")[1:]]
+            self.assertEqual(["complete"]*index+["current"]+["future"]*(8-index),classes)
+            labels=[server.label(value) for value in expected]
+            self.assertEqual(sorted(markup.index(value) for value in labels),[markup.index(value) for value in labels])
+            self.assertEqual(index,markup.count("class='life complete'"))
+        first=server.lifecycle_markup("PLANNED");middle=server.lifecycle_markup("COMPARISON_CULL_COMPLETE");last=server.lifecycle_markup("READY_TO_DELIVER")
+        self.assertIn("--progress:0.0",first);self.assertNotIn("class='life complete'",first)
+        self.assertIn("--progress:0.5",middle);self.assertEqual(4,middle.count("class='life complete'"))
+        self.assertIn("--progress:1.0",last);self.assertEqual(8,last.count("class='life complete'"))
+        css=server.page("Test","");self.assertIn(".lifecycle{--marker-size:12px;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));min-width:720px;position:relative}",css);self.assertIn(".lifecycle-track,.lifecycle-progress{position:absolute;top:5px;left:calc(100% / 18);right:calc(100% / 18)",css);self.assertIn(".lifecycle-progress{background:#226a43;transform:scaleX(var(--progress));transform-origin:left center}",css);self.assertNotIn(".life:before",css);self.assertNotIn(".life:after",css);self.assertNotIn(".life.current:not(:first-child):before",css)
     def test_purpose_and_style_validate_edit_and_persist_independently(self):
         s=engine.create_shoot(self.root,1,"Client branding","CLIENT","PERSONAL_BRANDING")
         shoot=s["shoots"][0];self.assertEqual(("CLIENT","PERSONAL_BRANDING"),(shoot["purpose"],shoot["style"]))

@@ -69,7 +69,7 @@ def _event(kind,details,event_id):
 def _skills():
     return {"areas":[{"id":a,"name":n,"competencies":[{"id":"%s-%d"%(a,i+1),"name":x,"proficiency":"NEEDS_PRACTICE","software":"","notes":"","lastPracticeDate":""} for i,x in enumerate(c)]} for a,n,c in SKILLS],"portraitEditing":{"proficiency":"NEEDS_PRACTICE","software":"","notes":"","lastPracticeDate":"","timeTaken":"","difficulties":""}}
 def initial_state():
-    s={"schemaVersion":3,"revision":1,"programme":{"title":"Portrait Photography Tracker","phases":copy.deepcopy(list(PHASES))},"tasks":[_task(*x) for x in SEED_TASKS]+[_task(i,t,"software_transition") for i,t in SOFTWARE_TASKS],"shoots":[],"portfolio":{"readiness":{"state":"NOT_DECIDED","rationale":"","updatedAt":""}},"skills":_skills(),"prospects":[],"history":[]};s["history"].append(_event("TRACKER_INITIALISED",{"summary":"Created the tracker."},"history-001"));return s
+    s={"schemaVersion":3,"revision":1,"programme":{"title":"Portrait Photography Tracker","phases":copy.deepcopy(list(PHASES))},"tasks":[_task(*x) for x in SEED_TASKS]+[_task(i,t,"software_transition") for i,t in SOFTWARE_TASKS],"shoots":[],"portfolio":{"readiness":{"state":"NOT_DECIDED","rationale":"","updatedAt":""},"storageLocation":""},"skills":_skills(),"prospects":[],"history":[]};s["history"].append(_event("TRACKER_INITIALISED",{"summary":"Created the tracker."},"history-001"));return s
 def _task_valid(x,phases):
     _text(x.get("id"),"task id",True,80);_text(x.get("title"),"task title",True,500)
     if x.get("phase") not in phases or x.get("status") not in TASK_STATUSES:raise ValueError("invalid task phase or status")
@@ -128,10 +128,11 @@ def _assessment(x,extra=()):
     _date(x.get("lastPracticeDate"),"last practice date")
 def _v3(s):
     if s.get("schemaVersion")!=3:raise ValueError("schemaVersion must be 3")
-    _common(s,PHASES,True);r=s.get("portfolio",{}).get("readiness",{})
+    _common(s,PHASES,True);p=s.get("portfolio",{});r=p.get("readiness",{})
     if r.get("state") not in PORTFOLIO_STATES:raise ValueError("invalid portfolio readiness")
     _text(r.get("rationale"),"portfolio rationale");_text(r.get("updatedAt"),"portfolio timestamp")
     if r.get("updatedAt"):_utc(r["updatedAt"])
+    _text(p.get("storageLocation",""),"portfolio storage location",False,1000)
     sk=s.get("skills",{});
     if [x.get("id") for x in sk.get("areas",[]) ]!=[x[0] for x in SKILLS]:raise ValueError("skill areas changed")
     for area,(_,name,cs) in zip(sk["areas"],SKILLS):
@@ -187,7 +188,7 @@ def migrate_v2_to_v3(root):
     try:
         _v2(before);after=copy.deepcopy(before);after["schemaVersion"]=3;after["programme"]["phases"]=copy.deepcopy(list(PHASES));known={x["id"] for x in after["tasks"]};after["tasks"] += [_task(i,t,"software_transition") for i,t in SOFTWARE_TASKS if i not in known]
         for n,x in enumerate(after["history"],1):x["id"]="history-%03d"%n
-        after["portfolio"]={"readiness":{"state":"NOT_DECIDED","rationale":"","updatedAt":""}};after["skills"]=_skills();after["prospects"]=[];_v3(after);_atomic_write(state_path(root),after);return after
+        after["portfolio"]={"readiness":{"state":"NOT_DECIDED","rationale":"","updatedAt":""},"storageLocation":""};after["skills"]=_skills();after["prospects"]=[];_v3(after);_atomic_write(state_path(root),after);return after
     except Exception as e:raise EngineError("schema migration failed: %s. Canonical state was not changed."%e)
 def _task_by(s,i):
     x=next((x for x in s["tasks"] if x["id"]==i),None)
@@ -290,12 +291,14 @@ def record_culling(root,revision,i,counts,passes,notes="",proposed_change=""):
         for k in ("technical","comparison","story"):c["passes"][k]={"minutes":_count(passes[k]["minutes"],k+" minutes"),"completedAt":passes[k].get("completedAt","")}
         c["notes"]=_text(notes,"selection notes");c["proposedChange"]=_text(proposed_change,"selection proposed change");_shoot_valid(_shoot(s,i))
     return mutate(root,revision,"CULLING_RECORDED",{"shootId":i},f)
-def update_portfolio_readiness(root,revision,state,rationale=""):
+def update_portfolio_readiness(root,revision,state=None,rationale="",storage_location=None):
     def f(s):
-        q=_text(state,"portfolio readiness",True).upper()
-        if q not in PORTFOLIO_STATES:raise ValueError("invalid portfolio readiness")
-        s["portfolio"]["readiness"]={"state":q,"rationale":_text(rationale,"portfolio rationale"),"updatedAt":timestamp()}
-    return mutate(root,revision,"PORTFOLIO_READINESS_UPDATED",{"state":state},f)
+        if state is not None:
+            q=_text(state,"portfolio readiness",True).upper()
+            if q not in PORTFOLIO_STATES:raise ValueError("invalid portfolio readiness")
+            s["portfolio"]["readiness"]={"state":q,"rationale":_text(rationale,"portfolio rationale"),"updatedAt":timestamp()}
+        if storage_location is not None:s["portfolio"]["storageLocation"]=_text(storage_location,"portfolio storage location",False,1000)
+    return mutate(root,revision,"PORTFOLIO_READINESS_UPDATED",{"state":state} if state is not None else {"storageLocationUpdated":storage_location is not None},f)
 def update_skill(root,revision,area_id,competency_id,proficiency,software="",notes="",last_practice_date=""):
     def f(s):
         a=next((x for x in s["skills"]["areas"] if x["id"]==area_id),None);x=next((x for x in (a or {}).get("competencies",[]) if x["id"]==competency_id),None)
@@ -319,6 +322,14 @@ def update_prospect(root,revision,i,name,source="",status="NEW",follow_up_date="
         x.update({"name":_text(name,"prospect name",True),"source":_text(source,"prospect source"),"status":_text(status,"prospect status",True).upper(),"followUpDate":_date(follow_up_date,"prospect follow-up date"),"notes":_text(notes,"prospect notes"),"outcome":_text(outcome,"prospect outcome")})
         if x["status"] not in PROSPECT_STATUSES:raise ValueError("invalid prospect status")
     return mutate(root,revision,"PROSPECT_UPDATED",{"prospectId":i},f)
+def delete_prospect(root,revision,i):
+    before=read(root);x=next((x for x in before["prospects"] if x["id"]==i),None)
+    if not x:raise EngineError("PROSPECT_DELETED failed: unknown prospect")
+    def f(s):
+        target=next((z for z in s["prospects"] if z["id"]==i),None)
+        if not target:raise ValueError("unknown prospect")
+        s["prospects"].remove(target)
+    return mutate(root,revision,"PROSPECT_DELETED",{"prospectId":i,"summary":"Deleted prospect: "+x["name"]},f)
 def due_prospects(s,today=None):
     _require(s);today=today or datetime.date.today().isoformat();return [x for _,x in sorted(((n,x) for n,x in enumerate(s["prospects"]) if x["status"]!="CLOSED" and x["followUpDate"] and x["followUpDate"]<=today),key=lambda z:(z[1]["followUpDate"],z[0]))]
 def delete_history_entry(root,revision,i):
