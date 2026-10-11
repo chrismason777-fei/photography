@@ -17,7 +17,7 @@ Representative canonical records live under `fixtures/`; tests live under
 - Preserve append-only history. Administrative corrections must be explicit
   engine operations and history events.
 - Preserve revision checks on browser and CLI mutations.
-- Keep work dates out of the 1–31 December 2026 blackout.
+- Accept ordinary valid ISO work dates throughout the year.
 - Store no photographs, credentials, external URLs, analytics or cloud calls.
 - Keep file references relative and contained within the configured data root.
 - Escape all user content in HTML and use POST for mutations.

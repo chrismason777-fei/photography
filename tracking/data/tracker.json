@@ -1,399 +1,708 @@
 {
-  "actions": [
-    {
-      "blocker": "",
-      "due": "2026-10-11",
-      "id": "backup-catalogue",
-      "status": "TODO",
-      "text": "Back up Lightroom catalogue and original photographs"
-    },
-    {
-      "blocker": "",
-      "due": "2026-10-12",
-      "id": "choose-old-shoot",
-      "status": "TODO",
-      "text": "Choose the old portrait shoot for the workflow test"
-    },
-    {
-      "blocker": "",
-      "due": "2026-10-13",
-      "id": "install-affinity",
-      "status": "TODO",
-      "text": "Install and test Affinity"
-    }
-  ],
-  "clientReadiness": [
-    {
-      "complete": false,
-      "completedAt": "",
-      "id": "positioning",
-      "label": "Concise positioning statement",
-      "note": ""
-    },
-    {
-      "complete": false,
-      "completedAt": "",
-      "id": "offer",
-      "label": "One primary portrait offer",
-      "note": ""
-    },
-    {
-      "complete": false,
-      "completedAt": "",
-      "id": "packages",
-      "label": "Two simple packages",
-      "note": ""
-    },
-    {
-      "complete": false,
-      "completedAt": "",
-      "id": "pricing",
-      "label": "Provisional pricing",
-      "note": ""
-    },
-    {
-      "complete": false,
-      "completedAt": "",
-      "id": "questionnaire",
-      "label": "Enquiry questionnaire",
-      "note": ""
-    },
-    {
-      "complete": false,
-      "completedAt": "",
-      "id": "prep_guide",
-      "label": "Preparation guide",
-      "note": ""
-    },
-    {
-      "complete": false,
-      "completedAt": "",
-      "id": "contract",
-      "label": "Contract process",
-      "note": ""
-    },
-    {
-      "complete": false,
-      "completedAt": "",
-      "id": "model_release",
-      "label": "Model-release process",
-      "note": ""
-    },
-    {
-      "complete": false,
-      "completedAt": "",
-      "id": "payment",
-      "label": "Payment and invoice process",
-      "note": ""
-    },
-    {
-      "complete": false,
-      "completedAt": "",
-      "id": "cancellation",
-      "label": "Cancellation/rescheduling policy",
-      "note": ""
-    },
-    {
-      "complete": false,
-      "completedAt": "",
-      "id": "backup",
-      "label": "Backup procedure",
-      "note": ""
-    },
-    {
-      "complete": false,
-      "completedAt": "",
-      "id": "proofing",
-      "label": "Proofing and selection procedure",
-      "note": ""
-    },
-    {
-      "complete": false,
-      "completedAt": "",
-      "id": "delivery",
-      "label": "Delivery procedure",
-      "note": ""
-    },
-    {
-      "complete": false,
-      "completedAt": "",
-      "id": "messages",
-      "label": "Standard client messages",
-      "note": ""
-    },
-    {
-      "complete": false,
-      "completedAt": "",
-      "id": "shareable_portfolio",
-      "label": "Shareable portfolio",
-      "note": ""
-    },
-    {
-      "complete": false,
-      "completedAt": "",
-      "id": "contact_list",
-      "label": "January launch contact list",
-      "note": ""
-    },
-    {
-      "complete": false,
-      "completedAt": "",
-      "id": "outreach",
-      "label": "January announcement and outreach messages",
-      "note": ""
-    },
-    {
-      "complete": false,
-      "completedAt": "",
-      "id": "dry_run",
-      "label": "Complete pretend booking/dry run",
-      "note": ""
-    },
-    {
-      "complete": false,
-      "completedAt": "",
-      "id": "final_backup",
-      "label": "Final backup recorded",
-      "note": ""
-    }
-  ],
-  "clientSearch": [],
   "history": [
     {
       "actor": "PHOTOGRAPHER",
       "eventType": "TRACKER_INITIALISED",
-      "recordedAt": "2026-10-10T07:17:39Z",
-      "summary": "Seeded the fixed October 2026 to January 2027 relaunch plan."
+      "id": "history-001",
+      "recordedAt": "2026-10-11T14:22:36Z",
+      "summary": "Created the clean task-first tracker."
     },
     {
       "actor": "PHOTOGRAPHER",
-      "eventType": "READINESS_ITEM_UPDATED",
-      "itemId": "catalogue_backup",
-      "newState": "COMPLETE",
-      "recordedAt": "2026-10-11T13:23:51Z",
-      "section": "workflow"
+      "eventType": "TASK_UPDATED",
+      "id": "history-002",
+      "newState": "DONE",
+      "recordedAt": "2026-10-11T14:32:17Z",
+      "taskId": "backup-catalogue"
     },
     {
       "actor": "PHOTOGRAPHER",
-      "eventType": "READINESS_ITEM_UPDATED",
-      "itemId": "catalogue_backup",
-      "newState": "INCOMPLETE",
-      "recordedAt": "2026-10-11T13:24:01Z",
-      "section": "workflow"
+      "eventType": "TASK_UPDATED",
+      "id": "history-003",
+      "newState": "TODO",
+      "recordedAt": "2026-10-11T14:32:45Z",
+      "taskId": "backup-catalogue"
+    },
+    {
+      "actor": "PHOTOGRAPHER",
+      "eventType": "SHOOT_ADDED",
+      "id": "history-004",
+      "recordedAt": "2026-10-11T15:47:48Z",
+      "title": "TEsts"
+    },
+    {
+      "actor": "PHOTOGRAPHER",
+      "eventType": "RELAUNCH_GUIDANCE_SEEDED",
+      "id": "history-005",
+      "recordedAt": "2026-10-11T16:00:39Z",
+      "recoveredTaskCount": 6
+    },
+    {
+      "actor": "PHOTOGRAPHER",
+      "eventType": "SHOOT_ADDED",
+      "id": "history-006",
+      "recordedAt": "2026-10-11T16:04:50Z",
+      "title": "asd"
+    },
+    {
+      "actor": "PHOTOGRAPHER",
+      "eventType": "DEVELOPMENT_SHOOT_CLASSIFIED",
+      "id": "history-007",
+      "purpose": "PRACTICE",
+      "recordedAt": "2026-10-11T16:12:41Z",
+      "shootId": "shoot-001",
+      "style": "HEADSHOT"
+    },
+    {
+      "actor": "PHOTOGRAPHER",
+      "eventType": "DEVELOPMENT_SHOOT_CLASSIFIED",
+      "id": "history-008",
+      "purpose": "PRACTICE",
+      "recordedAt": "2026-10-11T16:12:41Z",
+      "shootId": "shoot-002",
+      "style": "OTHER"
     }
   ],
-  "januaryReadiness": [
-    {
-      "complete": false,
-      "completedAt": "",
-      "id": "portfolio_review",
-      "label": "Portfolio reviewed after the break",
-      "note": ""
-    },
-    {
-      "complete": false,
-      "completedAt": "",
-      "id": "culling_warmup",
-      "label": "Old-shoot culling warm-up completed",
-      "note": ""
-    },
-    {
-      "complete": false,
-      "completedAt": "",
-      "id": "editing_warmup",
-      "label": "One-photograph editing warm-up completed",
-      "note": ""
-    },
-    {
-      "complete": false,
-      "completedAt": "",
-      "id": "process_check",
-      "label": "Enquiry, payment and delivery processes checked",
-      "note": ""
-    },
-    {
-      "complete": false,
-      "completedAt": "",
-      "id": "portfolio_reactivated",
-      "label": "Portfolio published or reactivated",
-      "note": ""
-    },
-    {
-      "complete": false,
-      "completedAt": "",
-      "id": "five_contacts",
-      "label": "First five warm contacts or referral partners identified",
-      "note": ""
+  "portfolio": {
+    "readiness": {
+      "rationale": "",
+      "state": "NOT_DECIDED",
+      "updatedAt": ""
     }
-  ],
-  "portfolioReadiness": [
-    {
-      "complete": false,
-      "completedAt": "",
-      "id": "consistency_review",
-      "label": "Colour, skin tone and retouching consistency reviewed",
-      "note": ""
-    },
-    {
-      "complete": false,
-      "completedAt": "",
-      "id": "weak_removed",
-      "label": "Weak and duplicate images removed",
-      "note": ""
-    },
-    {
-      "complete": false,
-      "completedAt": "",
-      "id": "lighting_one",
-      "label": "First repeatable lighting approach documented",
-      "note": ""
-    },
-    {
-      "complete": false,
-      "completedAt": "",
-      "id": "lighting_two",
-      "label": "Second repeatable lighting approach documented",
-      "note": ""
-    },
-    {
-      "complete": false,
-      "completedAt": "",
-      "id": "direction",
-      "label": "Initial portrait direction selected",
-      "note": ""
-    }
-  ],
+  },
   "programme": {
-    "blackout": {
-      "end": "2026-12-31",
-      "reason": "Photography work is unavailable throughout December 2026.",
-      "start": "2026-12-01"
-    },
-    "clientSearchActivated": false,
     "phases": [
       {
-        "end": "2026-10-18",
-        "id": "restore",
-        "name": "Restore Workflow",
-        "outcome": "Back up the catalogue and originals, complete one old portrait shoot end to end, test Portrait Selection v1, retouch five images, record timings and friction, and confirm the operational stack.",
-        "start": "2026-10-10"
+        "description": "Establish dependable backup, selection and editing practices.",
+        "id": "workflow",
+        "name": "Restore workflow"
       },
       {
-        "end": "2026-11-16",
-        "id": "shoots",
-        "name": "Produce Portfolio Shoots",
-        "outcome": "Produce a clean headshot, an environmental or personal-brand portrait, and a character-led or editorial portrait.",
-        "start": "2026-10-19"
-      },
-      {
-        "end": "2026-11-23",
+        "description": "Create and assess portrait work suitable for the intended market.",
         "id": "portfolio",
-        "name": "Finalise Portfolio",
-        "outcome": "Present 12–18 consistent, non-duplicative images, document two lighting approaches, select an initial direction, and record at least two testimonials.",
-        "start": "2026-11-17"
+        "name": "Build portfolio"
       },
       {
-        "end": "2026-11-30",
+        "description": "Prepare the minimum practical process for enquiries, booking and delivery.",
         "id": "client_system",
-        "name": "Build Minimum Client System",
-        "outcome": "Complete the minimum offer, booking, payment, release, backup, proofing, delivery, contact and outreach system, then perform one dry run and final backup.",
-        "start": "2026-11-24"
+        "name": "Prepare client system"
       },
       {
-        "end": "2027-01-08",
-        "id": "reactivation",
-        "name": "January Reactivation",
-        "outcome": "Review the portfolio after the break, warm up culling and retouching, check the client processes, reactivate the portfolio and identify five warm contacts.",
-        "start": "2027-01-02"
+        "description": "Plan, conduct, select, edit, quality-check, deliver or archive each shoot.",
+        "id": "operations",
+        "name": "Operate shoots"
       },
       {
-        "end": null,
-        "id": "client_search",
-        "name": "Client Search",
-        "outcome": "Test whether people enquire, book, pay and recommend without expanding into a general-purpose CRM.",
-        "start": "2027-01-09"
+        "description": "Evaluate practical free replacements before deciding whether Adobe can be cancelled.",
+        "id": "software_transition",
+        "name": "Software transition"
       }
     ],
-    "portfolioImageCount": 0,
-    "preparationDeadline": "2026-11-30",
-    "testimonialCount": 0,
-    "title": "Portrait Photography Relaunch Tracker"
+    "title": "Portrait Photography Tracker"
   },
-  "revision": 3,
-  "schemaVersion": 1,
-  "shoots": [],
-  "software": [
+  "prospects": [],
+  "revision": 8,
+  "schemaVersion": 3,
+  "shoots": [
     {
-      "application": "Lightroom Classic",
-      "constraint": "Develop, Map and Edit In are unavailable without the subscription.",
-      "evaluations": [],
-      "role": "Library, import, organisation and culling",
-      "status": "OPERATIONAL"
+      "actualDate": "",
+      "actualDeliveryDate": "",
+      "blockers": "",
+      "brief": "",
+      "consentStatus": "UNKNOWN",
+      "culling": {
+        "notes": "",
+        "passes": {
+          "comparison": {
+            "completedAt": "",
+            "minutes": 0
+          },
+          "story": {
+            "completedAt": "",
+            "minutes": 0
+          },
+          "technical": {
+            "completedAt": "",
+            "minutes": 0
+          }
+        },
+        "pick": 0,
+        "proposedChange": "",
+        "reject": 0,
+        "stars2": 0,
+        "stars3": 0,
+        "stars4": 0,
+        "stars5": 0,
+        "total": 0
+      },
+      "deliveryDeadline": "",
+      "deliveryOverride": null,
+      "deliveryStatus": "NOT_STARTED",
+      "finishedImages": 0,
+      "id": "shoot-001",
+      "location": "",
+      "notes": "Assad",
+      "objective": "",
+      "plannedDate": "",
+      "portfolioPermission": "UNKNOWN",
+      "portfolioSelections": 0,
+      "promisedImages": 0,
+      "purpose": "PRACTICE",
+      "references": [],
+      "stage": "PLANNED",
+      "style": "HEADSHOT",
+      "subject": "",
+      "testimonialStatus": "NOT_REQUESTED",
+      "title": "TEsts"
     },
     {
-      "application": "Affinity",
-      "constraint": "Install and test before making it operational.",
-      "evaluations": [],
-      "role": "RAW development and portrait retouching",
-      "status": "TO_TEST"
-    },
-    {
-      "application": "darktable",
-      "constraint": "Test only on a duplicate shoot; it must not become a prerequisite for the November plan.",
-      "evaluations": [],
-      "role": "Candidate long-term replacement for Lightroom library and RAW development",
-      "status": "EVALUATION_ONLY"
+      "actualDate": "",
+      "actualDeliveryDate": "",
+      "blockers": "",
+      "brief": "",
+      "consentStatus": "UNKNOWN",
+      "culling": {
+        "notes": "",
+        "passes": {
+          "comparison": {
+            "completedAt": "",
+            "minutes": 0
+          },
+          "story": {
+            "completedAt": "",
+            "minutes": 0
+          },
+          "technical": {
+            "completedAt": "",
+            "minutes": 0
+          }
+        },
+        "pick": 0,
+        "proposedChange": "",
+        "reject": 0,
+        "stars2": 0,
+        "stars3": 0,
+        "stars4": 0,
+        "stars5": 0,
+        "total": 0
+      },
+      "deliveryDeadline": "",
+      "deliveryOverride": null,
+      "deliveryStatus": "NOT_STARTED",
+      "finishedImages": 0,
+      "id": "shoot-002",
+      "location": "",
+      "notes": "",
+      "objective": "",
+      "plannedDate": "",
+      "portfolioPermission": "UNKNOWN",
+      "portfolioSelections": 0,
+      "promisedImages": 0,
+      "purpose": "PRACTICE",
+      "references": [],
+      "stage": "PLANNED",
+      "style": "OTHER",
+      "subject": "",
+      "testimonialStatus": "NOT_REQUESTED",
+      "title": "asd"
     }
   ],
-  "workflowReadiness": [
+  "skills": {
+    "areas": [
+      {
+        "competencies": [
+          {
+            "id": "image_assessment-1",
+            "lastPracticeDate": "",
+            "name": "Select strongest images",
+            "notes": "",
+            "proficiency": "NEEDS_PRACTICE",
+            "software": ""
+          },
+          {
+            "id": "image_assessment-2",
+            "lastPracticeDate": "",
+            "name": "Identify technical rejects",
+            "notes": "",
+            "proficiency": "NEEDS_PRACTICE",
+            "software": ""
+          },
+          {
+            "id": "image_assessment-3",
+            "lastPracticeDate": "",
+            "name": "Compare near-duplicate frames",
+            "notes": "",
+            "proficiency": "NEEDS_PRACTICE",
+            "software": ""
+          }
+        ],
+        "id": "image_assessment",
+        "name": "Image assessment"
+      },
+      {
+        "competencies": [
+          {
+            "id": "composition_cropping-1",
+            "lastPracticeDate": "",
+            "name": "Cropping and straightening",
+            "notes": "",
+            "proficiency": "NEEDS_PRACTICE",
+            "software": ""
+          },
+          {
+            "id": "composition_cropping-2",
+            "lastPracticeDate": "",
+            "name": "Refine portrait framing",
+            "notes": "",
+            "proficiency": "NEEDS_PRACTICE",
+            "software": ""
+          }
+        ],
+        "id": "composition_cropping",
+        "name": "Composition and cropping"
+      },
+      {
+        "competencies": [
+          {
+            "id": "tonal_adjustments-1",
+            "lastPracticeDate": "",
+            "name": "Exposure and contrast",
+            "notes": "",
+            "proficiency": "NEEDS_PRACTICE",
+            "software": ""
+          },
+          {
+            "id": "tonal_adjustments-2",
+            "lastPracticeDate": "",
+            "name": "Highlights shadows whites and blacks",
+            "notes": "",
+            "proficiency": "NEEDS_PRACTICE",
+            "software": ""
+          }
+        ],
+        "id": "tonal_adjustments",
+        "name": "Tonal adjustments"
+      },
+      {
+        "competencies": [
+          {
+            "id": "colour_correction-1",
+            "lastPracticeDate": "",
+            "name": "White balance and skin tones",
+            "notes": "",
+            "proficiency": "NEEDS_PRACTICE",
+            "software": ""
+          },
+          {
+            "id": "colour_correction-2",
+            "lastPracticeDate": "",
+            "name": "Correct colour casts",
+            "notes": "",
+            "proficiency": "NEEDS_PRACTICE",
+            "software": ""
+          }
+        ],
+        "id": "colour_correction",
+        "name": "Colour correction"
+      },
+      {
+        "competencies": [
+          {
+            "id": "local_adjustments-1",
+            "lastPracticeDate": "",
+            "name": "Masking",
+            "notes": "",
+            "proficiency": "NEEDS_PRACTICE",
+            "software": ""
+          },
+          {
+            "id": "local_adjustments-2",
+            "lastPracticeDate": "",
+            "name": "Dodging and burning",
+            "notes": "",
+            "proficiency": "NEEDS_PRACTICE",
+            "software": ""
+          }
+        ],
+        "id": "local_adjustments",
+        "name": "Local adjustments"
+      },
+      {
+        "competencies": [
+          {
+            "id": "portrait_retouching-1",
+            "lastPracticeDate": "",
+            "name": "Blemish removal",
+            "notes": "",
+            "proficiency": "NEEDS_PRACTICE",
+            "software": ""
+          },
+          {
+            "id": "portrait_retouching-2",
+            "lastPracticeDate": "",
+            "name": "Preserve skin texture",
+            "notes": "",
+            "proficiency": "NEEDS_PRACTICE",
+            "software": ""
+          }
+        ],
+        "id": "portrait_retouching",
+        "name": "Portrait retouching"
+      },
+      {
+        "competencies": [
+          {
+            "id": "image_finishing-1",
+            "lastPracticeDate": "",
+            "name": "Sharpening",
+            "notes": "",
+            "proficiency": "NEEDS_PRACTICE",
+            "software": ""
+          },
+          {
+            "id": "image_finishing-2",
+            "lastPracticeDate": "",
+            "name": "Noise reduction",
+            "notes": "",
+            "proficiency": "NEEDS_PRACTICE",
+            "software": ""
+          }
+        ],
+        "id": "image_finishing",
+        "name": "Image finishing"
+      },
+      {
+        "competencies": [
+          {
+            "id": "export_delivery-1",
+            "lastPracticeDate": "",
+            "name": "Colour spaces",
+            "notes": "",
+            "proficiency": "NEEDS_PRACTICE",
+            "software": ""
+          },
+          {
+            "id": "export_delivery-2",
+            "lastPracticeDate": "",
+            "name": "Client-ready export",
+            "notes": "",
+            "proficiency": "NEEDS_PRACTICE",
+            "software": ""
+          }
+        ],
+        "id": "export_delivery",
+        "name": "Export and delivery"
+      }
+    ],
+    "portraitEditing": {
+      "difficulties": "",
+      "lastPracticeDate": "",
+      "notes": "",
+      "proficiency": "NEEDS_PRACTICE",
+      "software": "",
+      "timeTaken": ""
+    }
+  },
+  "tasks": [
     {
-      "complete": false,
+      "blocker": "",
       "completedAt": "",
-      "id": "catalogue_backup",
-      "label": "Lightroom catalogue backed up",
-      "note": ""
+      "due": "",
+      "id": "backup-catalogue",
+      "notes": "Create a verified independent copy. Record its storage location and perform a practical recovery or restore check.",
+      "phase": "workflow",
+      "shootId": "",
+      "status": "TODO",
+      "title": "Back up Lightroom catalogue",
+      "workflowStep": ""
     },
     {
-      "complete": false,
+      "blocker": "",
       "completedAt": "",
-      "id": "originals_backup",
-      "label": "Original photographs backed up",
-      "note": ""
+      "due": "",
+      "id": "backup-originals",
+      "notes": "Create a verified independent copy covering relevant RAW files. Document how the files could be recovered.",
+      "phase": "workflow",
+      "shootId": "",
+      "status": "TODO",
+      "title": "Back up original photographs",
+      "workflowStep": ""
     },
     {
-      "complete": false,
+      "blocker": "",
       "completedAt": "",
-      "id": "old_shoot",
-      "label": "One old portrait shoot completed end to end",
-      "note": ""
+      "due": "",
+      "id": "choose-old-shoot",
+      "notes": "Select representative RAW material suitable for an end-to-end workflow test.",
+      "phase": "workflow",
+      "shootId": "",
+      "status": "TODO",
+      "title": "Choose an old portrait shoot for a workflow test",
+      "workflowStep": ""
     },
     {
-      "complete": false,
+      "blocker": "",
       "completedAt": "",
-      "id": "selection_test",
-      "label": "Portrait Selection v1 tested",
-      "note": ""
+      "due": "",
+      "id": "selection-test",
+      "notes": "Use technical assessment, compare similar frames, consider expression/story/suitability, and record time and difficulties.",
+      "phase": "workflow",
+      "shootId": "",
+      "status": "TODO",
+      "title": "Test the portrait image-selection process",
+      "workflowStep": ""
     },
     {
-      "complete": false,
+      "blocker": "",
       "completedAt": "",
-      "id": "five_retouched",
-      "label": "Five images developed and retouched in Affinity",
-      "note": ""
+      "due": "",
+      "id": "install-affinity",
+      "notes": "Confirm practical portrait-editing capabilities and record gaps. Leave broader software decisions to Software Transition.",
+      "phase": "workflow",
+      "shootId": "",
+      "status": "TODO",
+      "title": "Install and test Affinity",
+      "workflowStep": ""
     },
     {
-      "complete": false,
+      "blocker": "",
       "completedAt": "",
-      "id": "timings",
-      "label": "Workflow timings and friction recorded",
-      "note": ""
+      "due": "",
+      "id": "workflow-timings",
+      "notes": "Record time for selection, RAW processing, retouching, export and delivery, plus bottlenecks and improvements.",
+      "phase": "workflow",
+      "shootId": "",
+      "status": "TODO",
+      "title": "Record workflow timings and friction",
+      "workflowStep": ""
     },
     {
-      "complete": false,
+      "blocker": "",
       "completedAt": "",
-      "id": "stack",
-      "label": "Primary operational stack confirmed",
-      "note": ""
+      "due": "",
+      "id": "operational-stack",
+      "notes": "Confirm responsibilities for image import/retrieval, RAW processing, retouching, backup, export and delivery.",
+      "phase": "workflow",
+      "shootId": "",
+      "status": "TODO",
+      "title": "Confirm the primary operational stack",
+      "workflowStep": ""
+    },
+    {
+      "blocker": "",
+      "completedAt": "",
+      "due": "",
+      "id": "portfolio-consistency",
+      "notes": "Review colour and skin-tone consistency, lighting, natural retouching, weak or repetitive images, and coherent visual direction.",
+      "phase": "portfolio",
+      "shootId": "",
+      "status": "TODO",
+      "title": "Review portfolio quality and consistency",
+      "workflowStep": ""
+    },
+    {
+      "blocker": "",
+      "completedAt": "",
+      "due": "",
+      "id": "portfolio-variety",
+      "notes": "Review portrait types, framing, expressions, locations/settings, repeatable lighting, and relevance to intended clients.",
+      "phase": "portfolio",
+      "shootId": "",
+      "status": "TODO",
+      "title": "Review portfolio variety and market suitability",
+      "workflowStep": ""
+    },
+    {
+      "blocker": "",
+      "completedAt": "",
+      "due": "",
+      "id": "positioning",
+      "notes": "State the intended client, portrait outcome and a clear differentiator.",
+      "phase": "client_system",
+      "shootId": "",
+      "status": "TODO",
+      "title": "Write a concise positioning statement",
+      "workflowStep": ""
+    },
+    {
+      "blocker": "",
+      "completedAt": "",
+      "due": "",
+      "id": "offer",
+      "notes": "Define session scope, deliverables, turnaround expectations, boundaries and exclusions.",
+      "phase": "client_system",
+      "shootId": "",
+      "status": "TODO",
+      "title": "Define one primary portrait offer",
+      "workflowStep": ""
+    },
+    {
+      "blocker": "",
+      "completedAt": "",
+      "due": "",
+      "id": "pricing",
+      "notes": "Match scope and inclusions; record payment/deposit arrangements, revision expectations and basic commercial viability.",
+      "phase": "client_system",
+      "shootId": "",
+      "status": "TODO",
+      "title": "Set provisional pricing",
+      "workflowStep": ""
+    },
+    {
+      "blocker": "",
+      "completedAt": "",
+      "due": "",
+      "id": "backup-procedure",
+      "notes": "Cover originals, catalogue, finished exports, verification and recovery steps.",
+      "phase": "client_system",
+      "shootId": "",
+      "status": "TODO",
+      "title": "Document the backup procedure",
+      "workflowStep": ""
+    },
+    {
+      "blocker": "",
+      "completedAt": "",
+      "due": "",
+      "id": "delivery-procedure",
+      "notes": "Cover final quality control, proofing/selection if applicable, export specifications, file naming, delivery confirmation and archiving.",
+      "phase": "client_system",
+      "shootId": "",
+      "status": "TODO",
+      "title": "Document the delivery procedure",
+      "workflowStep": ""
+    },
+    {
+      "blocker": "",
+      "completedAt": "",
+      "due": "",
+      "id": "software-evaluate-lightroom-alternatives",
+      "notes": "Assess RAW processing, catalogue/metadata management, retrieval, culling and existing catalogue continuity.",
+      "phase": "software_transition",
+      "shootId": "",
+      "status": "TODO",
+      "title": "Evaluate free Lightroom Classic alternatives",
+      "workflowStep": ""
+    },
+    {
+      "blocker": "",
+      "completedAt": "",
+      "due": "",
+      "id": "software-evaluate-photoshop-alternatives",
+      "notes": "Assess layers/masks, healing and blemish removal, skin texture preservation, local adjustments and export.",
+      "phase": "software_transition",
+      "shootId": "",
+      "status": "TODO",
+      "title": "Evaluate free Photoshop alternatives",
+      "workflowStep": ""
+    },
+    {
+      "blocker": "",
+      "completedAt": "",
+      "due": "",
+      "id": "software-check-catalogue-continuity",
+      "notes": "Preserve access to originals, understand proprietary-edit dependencies and establish an acceptable continuity plan.",
+      "phase": "software_transition",
+      "shootId": "",
+      "status": "TODO",
+      "title": "Check Lightroom catalogue and editing continuity",
+      "workflowStep": ""
+    },
+    {
+      "blocker": "",
+      "completedAt": "",
+      "due": "",
+      "id": "software-validate-replacement-workflow",
+      "notes": "Validate import/retrieval, RAW processing, retouching, export and delivery before cancelling Adobe.",
+      "phase": "software_transition",
+      "shootId": "",
+      "status": "TODO",
+      "title": "Validate the complete replacement workflow",
+      "workflowStep": ""
+    },
+    {
+      "blocker": "",
+      "completedAt": "",
+      "due": "",
+      "id": "software-decide-adobe-cancellation",
+      "notes": "Record the decision, unresolved gaps, and continuity and retention arrangements.",
+      "phase": "software_transition",
+      "shootId": "",
+      "status": "TODO",
+      "title": "Decide whether Adobe can be cancelled",
+      "workflowStep": ""
+    },
+    {
+      "blocker": "",
+      "completedAt": "",
+      "due": "",
+      "id": "task-001",
+      "notes": "Using a representative existing portrait session, complete RAW selection through processing, retouching, quality control and client-ready export. Simulate delivery; record time, difficulties, missing capabilities and improvements. Assess proficiency separately in Skills.",
+      "phase": "workflow",
+      "shootId": "",
+      "status": "TODO",
+      "title": "Complete an end-to-end portrait workflow test",
+      "workflowStep": ""
+    },
+    {
+      "blocker": "",
+      "completedAt": "",
+      "due": "",
+      "id": "task-002",
+      "notes": "Define a simple process for enquiries, availability/suitability, requirements, booking confirmation and session preparation including clothing, location, timing and expectations.",
+      "phase": "client_system",
+      "shootId": "",
+      "status": "TODO",
+      "title": "Prepare enquiry, booking and session-preparation workflow",
+      "workflowStep": ""
+    },
+    {
+      "blocker": "",
+      "completedAt": "",
+      "due": "",
+      "id": "task-003",
+      "notes": "Prepare concise terms covering service, deliverables, payment or deposit, rescheduling, cancellation and expectations. Establish publication/portfolio consent when applicable; do not assume blanket promotional consent.",
+      "phase": "client_system",
+      "shootId": "",
+      "status": "TODO",
+      "title": "Prepare client agreement, consent, payment and cancellation process",
+      "workflowStep": ""
+    },
+    {
+      "blocker": "",
+      "completedAt": "",
+      "due": "",
+      "id": "task-004",
+      "notes": "Prepare short reusable messages for enquiry response, booking confirmation, session preparation, reminder, selection/proofing if offered, and delivery/follow-up.",
+      "phase": "client_system",
+      "shootId": "",
+      "status": "TODO",
+      "title": "Prepare core client communication templates",
+      "workflowStep": ""
+    },
+    {
+      "blocker": "",
+      "completedAt": "",
+      "due": "",
+      "id": "task-005",
+      "notes": "Define a proportionate final review for exposure, colour/skin tones, retouching, consistency, cropping, export settings, naming/formats, promised deliverables, permissions and delivery confirmation.",
+      "phase": "client_system",
+      "shootId": "",
+      "status": "TODO",
+      "title": "Establish final delivery quality-control check",
+      "workflowStep": ""
+    },
+    {
+      "blocker": "",
+      "completedAt": "",
+      "due": "",
+      "id": "task-006",
+      "notes": "Simulate enquiry \u2192 booking \u2192 agreement/payment arrangements \u2192 session preparation \u2192 photography workflow \u2192 selection \u2192 editing \u2192 quality control \u2192 delivery \u2192 backup/archive. Use an existing session where practical; record gaps without requiring an artificial shoot.",
+      "phase": "client_system",
+      "shootId": "",
+      "status": "TODO",
+      "title": "Run a first-client dry run",
+      "workflowStep": ""
     }
   ]
 }
