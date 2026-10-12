@@ -1,19 +1,45 @@
 """Local server-rendered interface for the portrait tracker."""
-import argparse, datetime, html, os
+import argparse, datetime, html, json, os, secrets, threading, time
+from email.parser import BytesParser
+from email.policy import default
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, quote, urlparse
+from zoneinfo import ZoneInfo
 import engine
 
 LIFECYCLE_STAGES=engine.SHOOT_STAGES[:9]
 
-DEFAULT_ROOT=Path(__file__).parent/"data"; DEFAULT_PORT=8769; MAX_BODY=100000
+DEFAULT_ROOT=Path(__file__).parent/"data"; DEFAULT_PORT=8769; MAX_BODY=100000; MAX_UPLOAD=1024*1024; PENDING_RESTORE_SECONDS=600
+SINGAPORE=ZoneInfo("Asia/Singapore")
 def esc(v): return html.escape(str(v if v is not None else ""),quote=True)
 def label(v): return str(v).replace("_"," ").title()
 def purpose_label(value): return label(value)
 def style_label(value): return {"HEADSHOT":"Headshot","ENVIRONMENTAL_PORTRAIT":"Environmental Portrait","EDITORIAL_PORTRAIT":"Editorial Portrait","PERSONAL_BRANDING":"Personal Branding","OTHER":"Other"}.get(value,label(value))
 def culling_label(value): return {"total":"Captured images","reject":"Rejected images","pick":"Selected images","stars2":"2-star images","stars3":"3-star images","stars4":"4-star images","stars5":"5-star images"}.get(value,label(value))
 def readiness_label(value): return {"NOT_DECIDED":"Not yet assessed","READY":"Ready","NOT_READY":"Not ready"}.get(value,label(value))
+def history_time(value):
+    local=datetime.datetime.fromisoformat(value[:-1]+"+00:00").astimezone(SINGAPORE);hour=local.hour%12 or 12
+    return "%s %s %s, %s:%02d %s SGT"%(local.day,local.strftime("%b"),local.year,hour,local.minute,"AM" if local.hour<12 else "PM")
+def history_description(x):
+    if x.get("summary"):return str(x["summary"])
+    kind=x["eventType"]
+    if kind=="TASK_ADDED":return "Added task: "+str(x.get("title","task"))
+    if kind=="TASK_UPDATED":return "Updated task %s to %s."%(x.get("taskId",""),label(x.get("newState","")))
+    if kind=="TASK_DELETED":return "Deleted task "+str(x.get("taskId",""))+"."
+    if kind=="SHOOT_ADDED":return "Added shoot: "+str(x.get("title",x.get("shootId","shoot")))
+    if kind=="SHOOT_UPDATED":return "Updated shoot "+str(x.get("shootId",""))+"."
+    if kind=="SHOOT_STAGE_CHANGED":return "Moved shoot %s to %s."%(x.get("shootId",""),label(x.get("newState","")))
+    if kind=="CULLING_RECORDED":return "Recorded image selection for shoot "+str(x.get("shootId",""))+"."
+    if kind=="PORTFOLIO_READINESS_UPDATED":return "Updated portfolio readiness."
+    if kind=="SKILL_UPDATED":return "Updated skill "+str(x.get("competencyId",""))+"."
+    if kind=="PORTRAIT_EDITING_UPDATED":return "Updated portrait editing assessment."
+    if kind=="PROSPECT_ADDED":return "Added prospect: "+str(x.get("name","prospect"))
+    if kind=="PROSPECT_UPDATED":return "Updated prospect "+str(x.get("prospectId",""))+"."
+    if kind=="PROSPECT_DELETED":return "Deleted prospect "+str(x.get("prospectId",""))+"."
+    if kind=="RELAUNCH_GUIDANCE_SEEDED":return "Added relaunch guidance."
+    if kind=="DEVELOPMENT_SHOOT_CLASSIFIED":return "Classified shoot %s as %s / %s."%(x.get("shootId",""),label(x.get("purpose","")),style_label(x.get("style","")))
+    return "Recorded activity: "+label(kind)+"."
 def lifecycle_progress(stage): return min(engine.SHOOT_STAGES.index(stage),len(LIFECYCLE_STAGES)-1)/(len(LIFECYCLE_STAGES)-1)
 def lifecycle_markup(stage):
     current=min(engine.SHOOT_STAGES.index(stage),len(LIFECYCLE_STAGES)-1)
@@ -23,8 +49,8 @@ def revision(s): return "<input type=hidden name=revision value='%s'>"%s["revisi
 def option(value,current): return "<option value='%s'%s>%s</option>"%(esc(value)," selected" if value==current else "",esc(label(value)))
 def page(title,body,message="",error=""):
     notice=("<p class=success>%s</p>"%esc(message) if message else "")+("<p class=error>%s</p>"%esc(error) if error else "")
-    css=""":root{--ink:#1d2922;--muted:#647269;--line:#dce3dd;--panel:#f7f9f7;--accent:#226a43;--shadow:0 8px 24px #17251a12;--gold:#b88427}*{box-sizing:border-box}body{margin:0;background:#fbfcfb;color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}.wrap{max-width:1120px;margin:auto;padding:0 24px}header{background:#fff;border-bottom:1px solid var(--line)}header .wrap{display:flex;gap:24px;align-items:center;min-height:62px}header strong{margin-right:auto;font-size:17px}nav{display:flex;gap:15px;flex-wrap:wrap;font-size:13px}a{color:var(--accent)}header a{font-weight:650;text-decoration:none}header a.active{text-decoration:underline;text-underline-offset:5px}main{padding:28px 24px 60px}h1{margin:0 0 8px;font-size:30px}h2{font-size:18px;margin:0 0 9px}.sub,.muted,.help{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.panel{grid-column:span 6;background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;box-shadow:var(--shadow)}.wide{grid-column:1/-1}.success,.error{padding:12px;border-radius:7px}.success{background:#f2f8f3;color:var(--accent)}.error{background:#f8f2ef;color:#6d2b27}.task{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}.task:first-child{border-top:0}.task input{width:auto}.task-title{flex:1}.done .task-title{text-decoration:line-through;color:var(--muted)}.blocked{border-left:4px solid var(--gold);padding-left:8px}.badge{font-size:12px;border-radius:999px;background:var(--panel);padding:2px 8px;color:var(--muted)}.due{border-left:4px solid var(--gold);padding-left:9px}.bar{height:7px;background:#e4ebe5;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}.phase{margin:0 0 16px}.phase summary,.record>summary{display:flex;gap:12px;justify-content:space-between;align-items:baseline}.phase .phase-content{padding-top:8px}.phase p{margin:2px 0 8px;color:var(--muted)}details{margin-top:10px}summary{cursor:pointer;color:var(--accent);font-weight:650}label{display:block;font-size:12px;font-weight:650;color:var(--muted)}input,select,textarea{width:100%;padding:8px;border:1px solid #b9c6bb;border-radius:7px;font:inherit}label input,label select,label textarea{margin-top:3px}.form-grid label .help{display:block;margin:2px 0 4px}input[type=checkbox]{width:auto;accent-color:var(--accent)}textarea{min-height:78px}button{border:1px solid var(--accent);border-radius:7px;background:var(--accent);color:#fff;padding:8px 13px;font-weight:650}.secondary{background:#fff;color:var(--ink);border-color:var(--line)}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}.full{grid-column:1/-1}.facts{display:grid;grid-template-columns:minmax(130px,1fr) 2fr;gap:5px 14px}.facts dd{margin:0}.facts dt{color:var(--muted)}.shoot{padding:12px 0;border-top:1px solid var(--line);display:flex;gap:12px;align-items:center}.shoot:first-child{border-top:0}.shoot a{font-weight:650;flex:1}.record{margin:0;padding:0}.record+ .record{border-top:1px solid var(--line)}.record>summary{padding:11px 0}.record .phase-content{padding:0 0 12px}.record.due{padding-left:9px}.record-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.skill-area>details>summary{display:list-item}.skill-area>details>summary h2{display:inline;margin:0}.skill-area>details>summary .badge{margin-left:12px}.competency{margin:0;border-top:1px solid var(--line)}.competency:first-child{border-top:0}.competency-row{display:flex;gap:12px;align-items:center;padding:10px 0}.competency-row strong{flex:1}.competency-form{padding:0 0 12px}.edit{margin:0}.edit>summary{font-size:13px}.edit-form{padding:10px 0 2px}.details-copy{margin:0 0 10px}.phase-progress>div{margin:0 0 13px}.lifecycle-wrap{max-width:100%;overflow-x:auto;padding:5px 0 12px}.lifecycle{--marker-size:12px;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));min-width:720px;position:relative}.lifecycle-track,.lifecycle-progress{position:absolute;top:5px;left:calc(100% / 18);right:calc(100% / 18);height:3px;border-radius:3px}.lifecycle-track{background:#dce3dd}.lifecycle-progress{background:#226a43;transform:scaleX(var(--progress));transform-origin:left center}.life{position:relative;z-index:1;text-align:center;font-size:11px;line-height:1.25;color:var(--muted);padding-top:18px}.life-marker{position:absolute;top:0;left:calc(50% - var(--marker-size) / 2);width:var(--marker-size);height:var(--marker-size);border-radius:50%;background:#dce3dd}.life.complete .life-marker,.life.current .life-marker{background:#226a43}.life.current{color:#226a43;font-weight:700}.life.current .life-marker{box-shadow:0 0 0 3px #cfe3d5}.life-label{display:block;padding:0 3px}@media(max-width:780px){.panel{grid-column:1/-1}.wrap,main{padding-left:15px;padding-right:15px}header .wrap{padding-top:14px;padding-bottom:14px;align-items:flex-start;flex-direction:column;gap:9px}.form-grid{grid-template-columns:1fr}.facts{grid-template-columns:1fr}.shoot{align-items:flex-start;flex-direction:column}.record>summary{align-items:flex-start;flex-direction:column;gap:4px}.competency-row{align-items:flex-start;flex-wrap:wrap}}"""
-    nav="".join("<a%s href='%s'>%s</a>"%(" class=active" if title==name else "",path,name) for path,name in (("/","Dashboard"),("/plan","Plan"),("/shoots","Shoots"),("/portfolio","Portfolio"),("/skills","Skills"),("/clients","Clients &amp; Enquiries")))
+    css=""":root{--ink:#1d2922;--muted:#647269;--line:#dce3dd;--panel:#f7f9f7;--accent:#226a43;--shadow:0 8px 24px #17251a12;--gold:#b88427}*{box-sizing:border-box}body{margin:0;background:#fbfcfb;color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}.wrap{max-width:1120px;margin:auto;padding:0 24px}header{background:#fff;border-bottom:1px solid var(--line)}header .wrap{display:flex;gap:24px;align-items:center;min-height:62px}header strong{margin-right:auto;font-size:17px}nav{display:flex;gap:15px;flex-wrap:wrap;font-size:13px}a{color:var(--accent)}header a{font-weight:650;text-decoration:none}header a.active{text-decoration:underline;text-underline-offset:5px}main{padding:28px 24px 60px}h1{margin:0 0 8px;font-size:30px}h2{font-size:18px;margin:0 0 9px}.sub,.muted,.help{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.panel{grid-column:span 6;background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;box-shadow:var(--shadow)}.wide{grid-column:1/-1}.success,.error{padding:12px;border-radius:7px}.success{background:#f2f8f3;color:var(--accent)}.error{background:#f8f2ef;color:#6d2b27}.task{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}.task:first-child{border-top:0}.task input{width:auto}.task-title{flex:1}.done .task-title{text-decoration:line-through;color:var(--muted)}.blocked{border-left:4px solid var(--gold);padding-left:8px}.badge{font-size:12px;border-radius:999px;background:var(--panel);padding:2px 8px;color:var(--muted)}.due{border-left:4px solid var(--gold);padding-left:9px}.bar{height:7px;background:#e4ebe5;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}.phase{margin:0 0 16px}.phase summary,.record>summary{display:flex;gap:12px;justify-content:space-between;align-items:baseline}.phase .phase-content{padding-top:8px}.phase p{margin:2px 0 8px;color:var(--muted)}details{margin-top:10px}summary{cursor:pointer;color:var(--accent);font-weight:650}label{display:block;font-size:12px;font-weight:650;color:var(--muted)}input,select,textarea{width:100%;padding:8px;border:1px solid #b9c6bb;border-radius:7px;font:inherit}label input,label select,label textarea{margin-top:3px}input[type=file]{padding:7px;background:#fff}label input,label select,label textarea{margin-top:3px}.form-grid label .help{display:block;margin:2px 0 4px}input[type=checkbox]{width:auto;accent-color:var(--accent)}textarea{min-height:78px}button{border:1px solid var(--accent);border-radius:7px;background:var(--accent);color:#fff;padding:8px 13px;font-weight:650}.secondary{background:#fff;color:var(--ink);border-color:var(--line)}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}.full{grid-column:1/-1}.facts{display:grid;grid-template-columns:minmax(130px,1fr) 2fr;gap:5px 14px}.facts dd{margin:0}.facts dt{color:var(--muted)}.shoot{padding:12px 0;border-top:1px solid var(--line);display:flex;gap:12px;align-items:center}.shoot:first-child{border-top:0}.shoot a{font-weight:650;flex:1}.record{margin:0;padding:0}.record+ .record{border-top:1px solid var(--line)}.record>summary{padding:11px 0}.record .phase-content{padding:0 0 12px}.record.due{padding-left:9px}.record-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.skill-area>details>summary{display:list-item}.skill-area>details>summary h2{display:inline;margin:0}.skill-area>details>summary .badge{margin-left:12px}.competency{margin:0;border-top:1px solid var(--line)}.competency:first-child{border-top:0}.competency-row{display:flex;gap:12px;align-items:center;padding:10px 0}.competency-row strong{flex:1}.competency-form{padding:0 0 12px}.edit{margin:0}.edit>summary{font-size:13px}.edit-form{padding:10px 0 2px}.details-copy{margin:0 0 10px}.phase-progress>div{margin:0 0 13px}.lifecycle-wrap{max-width:100%;overflow-x:auto;padding:5px 0 12px}.lifecycle{--marker-size:12px;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));min-width:720px;position:relative}.lifecycle-track,.lifecycle-progress{position:absolute;top:5px;left:calc(100% / 18);right:calc(100% / 18);height:3px;border-radius:3px}.lifecycle-track{background:#dce3dd}.lifecycle-progress{background:#226a43;transform:scaleX(var(--progress));transform-origin:left center}.life{position:relative;z-index:1;text-align:center;font-size:11px;line-height:1.25;color:var(--muted);padding-top:18px}.life-marker{position:absolute;top:0;left:calc(50% - var(--marker-size) / 2);width:var(--marker-size);height:var(--marker-size);border-radius:50%;background:#dce3dd}.life.complete .life-marker,.life.current .life-marker{background:#226a43}.life.current{color:#226a43;font-weight:700}.life.current .life-marker{box-shadow:0 0 0 3px #cfe3d5}.life-label{display:block;padding:0 3px}.activity-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:5px}.activity-head h2{margin:0}.activity-list{border-top:1px solid var(--line)}.activity-row{display:grid;grid-template-columns:minmax(185px,auto) minmax(0,1fr) auto;gap:16px;align-items:center;min-height:48px;padding:7px 0;border-bottom:1px solid var(--line)}.activity-time{color:var(--muted);font-size:13px;white-space:nowrap}.activity-description{overflow-wrap:anywhere}.activity-delete{white-space:nowrap}@media(max-width:780px){.panel{grid-column:1/-1}.wrap,main{padding-left:15px;padding-right:15px}header .wrap{padding-top:14px;padding-bottom:14px;align-items:flex-start;flex-direction:column;gap:9px}.form-grid{grid-template-columns:1fr}.facts{grid-template-columns:1fr}.shoot{align-items:flex-start;flex-direction:column}.record>summary{align-items:flex-start;flex-direction:column;gap:4px}.competency-row{align-items:flex-start;flex-wrap:wrap}.activity-row{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}.activity-time{grid-column:1;grid-row:2}.activity-description{grid-column:1;grid-row:1}.activity-delete{grid-column:2;grid-row:1/3}}"""
+    nav="".join("<a%s href='%s'>%s</a>"%(" class=active" if title==name else "",path,esc(name)) for path,name in (("/","Dashboard"),("/plan","Plan"),("/shoots","Shoots"),("/portfolio","Portfolio"),("/skills","Skills"),("/clients","Clients & Enquiries"),("/history","History"),("/backup","Backup")))
     return "<!doctype html><html><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>%s — Portrait Photography</title><style>%s</style></head><body><header><div class=wrap><strong>Portrait Photography Relaunch</strong><nav>%s</nav></div></header><main class=wrap><h1>%s</h1>%s%s</main></body></html>"%(esc(title),css,nav,esc(title),notice,body)
 def task_row(s,t,back="/plan"):
     due=("<span class=muted>Due %s</span>"%esc(t["due"]) if t["due"] else "")
@@ -111,26 +137,67 @@ def task_delete(s,task_id):
     t=next((x for x in s["tasks"] if x["id"]==task_id),None)
     if not t:raise ValueError("unknown task")
     return "<section class=panel><h2>Delete task?</h2><p>%s</p><form method=post action=/task/delete>%s<input type=hidden name=id value='%s'><button>Delete permanently</button> <a class=secondary href='/task/edit?id=%s'>Cancel</a></form></section>"%(esc(t["title"]),revision(s),esc(task_id),quote(task_id))
+def history(s):
+    rows=[]
+    for x in sorted(s["history"],key=lambda x:x["recordedAt"],reverse=True):rows.append("<div class=activity-row><span class=activity-time>%s</span><strong class=activity-description>%s</strong><a class='secondary activity-delete' href='/history/delete?id=%s'>Delete</a></div>"%(esc(history_time(x["recordedAt"])),esc(history_description(x)),quote(x["id"])))
+    clear="<a class=secondary href=/history/clear>Clear History</a>" if rows else ""
+    return "<p class=sub>Review recorded activity in your photography tracker.</p><section class='panel wide activity-panel'><div class=activity-head><h2>Activity</h2>%s</div><div class=activity-list>%s</div></section>"%(clear,"".join(rows) or "<p class=muted>No activity recorded yet.</p>")
+def history_delete(s,history_id):
+    x=next((x for x in s["history"] if x["id"]==history_id),None)
+    if not x:raise ValueError("unknown history entry")
+    return "<p><a href=/history>← Back to History</a></p><section class=panel><h2>Delete history entry?</h2><p>%s</p><p class=muted>%s</p><form method=post action=/history/delete>%s<input type=hidden name=id value='%s'><button>Delete permanently</button> <a class=secondary href=/history>Cancel</a></form></section>"%(esc(history_description(x)),esc(history_time(x["recordedAt"])),revision(s),esc(history_id))
+def history_clear(s):
+    return "<p><a href=/history>← Back to History</a></p><section class=panel><h2>Clear all history?</h2><p>This permanently removes all recorded history entries.</p><form method=post action=/history/clear>%s<button>Clear History</button> <a class=secondary href=/history>Cancel</a></form></section>"%revision(s)
+def backup():return "<p class=sub>Download a complete copy of your photography tracker data for safekeeping.</p><div class=grid><section class=panel><h2>Download Backup</h2><form method=get action=/backup/download><button>Download Backup</button></form></section><section class=panel><h2>Restore from Backup</h2><p class=help>Choose a schema-v3 tracker backup to preview before replacing current data.</p><form method=post action=/backup/restore-preview enctype=multipart/form-data><label>Backup JSON<input type=file name=backup accept=application/json required></label><p><button>Preview Restore</button></p></form></section></div>"
+def restore_preview(s,token):
+    counts=(("Tasks",len(s["tasks"])),("Shoots",len(s["shoots"])),("Prospects",len(s["prospects"])),("History entries",len(s["history"])),("Skill areas",len(s["skills"]["areas"])),("Programme phases",len(s["programme"]["phases"])))
+    facts="".join("<dt>%s</dt><dd>%s</dd>"%(esc(name),count) for name,count in (("Schema version",s["schemaVersion"]),("Backup revision",s["revision"]))+counts)
+    return "<p><a href=/backup>← Back to Backup</a></p><section class='panel wide'><h2>Restore preview</h2><p class=error>Restoring this backup will replace all current tracker data.</p><dl class=facts>%s</dl><form method=post action=/backup/restore-confirm><input type=hidden name=token value='%s'><p><button>Restore and Replace Data</button> <a class=secondary href=/backup>Cancel</a></p></form></section>"%(facts,esc(token))
 class App(BaseHTTPRequestHandler):
     def _allowed(self):
         allowed={"127.0.0.1:%s"%self.server.server_port,"localhost:%s"%self.server.server_port}
         if self.headers.get("Host") not in allowed:self.send_error(400,"Unexpected Host");return False
         if self.headers.get("Origin") and self.headers["Origin"] not in {"http://"+x for x in allowed}:self.send_error(403,"Unexpected Origin");return False
         return True
-    def _send(self,status,value,content_type="text/html; charset=utf-8"):
-        raw=value.encode();self.send_response(status);self.send_header("Content-Type",content_type);self.send_header("Content-Length",str(len(raw)));self.send_header("Cache-Control","no-store");self.send_header("X-Content-Type-Options","nosniff");self.send_header("Content-Security-Policy","default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'");self.end_headers();self.wfile.write(raw)
+    def _send(self,status,value,content_type="text/html; charset=utf-8",headers=()):
+        raw=value.encode();self.send_response(status);self.send_header("Content-Type",content_type);self.send_header("Content-Length",str(len(raw)));self.send_header("Cache-Control","no-store");self.send_header("X-Content-Type-Options","nosniff");self.send_header("Content-Security-Policy","default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'");[self.send_header(k,v) for k,v in headers];self.end_headers();self.wfile.write(raw)
     def _form(self):
         try:length=int(self.headers.get("Content-Length","-1"))
         except ValueError:raise ValueError("invalid request")
         if length<0 or length>MAX_BODY or self.headers.get("Content-Type","").split(";",1)[0]!="application/x-www-form-urlencoded":raise ValueError("invalid request")
         try:return {k:v[-1] for k,v in parse_qs(self.rfile.read(length).decode(),keep_blank_values=True,strict_parsing=True,max_num_fields=100).items()}
         except (UnicodeDecodeError,ValueError) as e:raise ValueError("malformed request: "+str(e))
+    def _upload(self):
+        try:length=int(self.headers.get("Content-Length","-1"))
+        except ValueError:raise ValueError("invalid backup upload")
+        content_type=self.headers.get("Content-Type","")
+        if length<0 or length>MAX_UPLOAD or not content_type.startswith("multipart/form-data;"):raise ValueError("invalid backup upload")
+        try:
+            message=BytesParser(policy=default).parsebytes(("Content-Type: "+content_type+"\r\nMIME-Version: 1.0\r\n\r\n").encode()+self.rfile.read(length));parts=list(message.iter_parts())
+            if len(parts)!=1 or parts[0].get_content_disposition()!="form-data" or parts[0].get_param("name",header="content-disposition")!="backup":raise ValueError("invalid backup upload")
+            raw=parts[0].get_payload(decode=True)
+            if raw is None or len(raw)>MAX_UPLOAD:raise ValueError("invalid backup upload")
+            return json.loads(raw.decode("utf-8"))
+        except (UnicodeDecodeError,json.JSONDecodeError,ValueError):raise ValueError("invalid backup upload")
+    def _store_pending_restore(self,candidate,revision):
+        token=secrets.token_urlsafe(24);record={"token":token,"payload":engine.backup_json(candidate).encode(),"revision":revision,"created":time.monotonic()}
+        with self.server.pending_restore_lock:self.server.pending_restore=record
+        return token
+    def _take_pending_restore(self,token):
+        with self.server.pending_restore_lock:
+            pending=self.server.pending_restore
+            if pending and time.monotonic()-pending["created"]>PENDING_RESTORE_SECONDS:self.server.pending_restore=None;pending=None
+            if not pending or not secrets.compare_digest(token,pending["token"]):raise ValueError("restore preview is missing or expired")
+            self.server.pending_restore=None;return pending
     def _redirect(self,target,key,value):self.send_response(303);self.send_header("Location",target+("&" if "?" in target else "?")+key+"="+quote(str(value)));self.send_header("Content-Length","0");self.end_headers()
     def do_GET(self):
         if not self._allowed():return
         p=urlparse(self.path);q=parse_qs(p.query)
         try:
-            s=engine.read(self.server.data_root);views={"/":("Dashboard",lambda:dashboard(s)),"/plan":("Plan",lambda:plan(s)),"/shoots":("Shoots",lambda:shoots(s,q.get("purpose",[""])[0],q.get("title",[""])[0])),"/shoot":("Shoot",lambda:shoot_detail(s,q.get("id",[""])[0])),"/portfolio":("Portfolio",lambda:portfolio(s)),"/skills":("Skills",lambda:skills(s)),"/clients":("Clients & Enquiries",lambda:clients(s,q.get("prospect",[""])[0])),"/clients/delete":("Confirm prospect deletion",lambda:client_delete(s,q.get("id",[""])[0])),"/task/edit":("Edit task",lambda:task_edit(s,q.get("id",[""])[0])),"/task/delete":("Confirm task deletion",lambda:task_delete(s,q.get("id",[""])[0]))}
+            if p.path=="/backup/download":
+                s=engine.read(self.server.data_root);name="portrait-photography-backup-%s.json"%datetime.datetime.now(SINGAPORE).date().isoformat()
+                self._send(200,engine.backup_json(s),"application/json; charset=utf-8",(("Content-Disposition",'attachment; filename="%s"'%name),));return
+            s=engine.read(self.server.data_root);views={"/":("Dashboard",lambda:dashboard(s)),"/plan":("Plan",lambda:plan(s)),"/shoots":("Shoots",lambda:shoots(s,q.get("purpose",[""])[0],q.get("title",[""])[0])),"/shoot":("Shoot",lambda:shoot_detail(s,q.get("id",[""])[0])),"/portfolio":("Portfolio",lambda:portfolio(s)),"/skills":("Skills",lambda:skills(s)),"/clients":("Clients & Enquiries",lambda:clients(s,q.get("prospect",[""])[0])),"/history":("History",lambda:history(s)),"/history/delete":("Confirm history deletion",lambda:history_delete(s,q.get("id",[""])[0])),"/history/clear":("Clear History",lambda:history_clear(s)),"/backup":("Backup",backup),"/clients/delete":("Confirm prospect deletion",lambda:client_delete(s,q.get("id",[""])[0])),"/task/edit":("Edit task",lambda:task_edit(s,q.get("id",[""])[0])),"/task/delete":("Confirm task deletion",lambda:task_delete(s,q.get("id",[""])[0]))}
             if p.path not in views:self.send_error(404);return
             title,render=views[p.path]
             if p.path=="/shoot": title=next((x["title"] for x in s["shoots"] if x["id"]==q.get("id",[""])[0]),"Shoot")
@@ -138,9 +205,13 @@ class App(BaseHTTPRequestHandler):
         except (engine.EngineError,ValueError) as e:self._send(400,page("Error","<p>The tracker was not changed.</p>",error=str(e)))
     def do_POST(self):
         if not self._allowed():return
-        path=urlparse(self.path).path;target={"/task/add":"/plan","/task/toggle":"/plan","/task/save":"/plan","/task/delete":"/plan","/shoot/add":"/shoots","/shoot/update":"/shoot","/shoot/stage":"/shoot","/shoot/culling":"/shoot","/shoot/delivery":"/shoot","/portfolio/save":"/portfolio","/skills/save":"/skills","/clients/add":"/clients","/clients/save":"/clients","/clients/delete":"/clients"}.get(path,"/")
+        path=urlparse(self.path).path;target={"/task/add":"/plan","/task/toggle":"/plan","/task/save":"/plan","/task/delete":"/plan","/shoot/add":"/shoots","/shoot/update":"/shoot","/shoot/stage":"/shoot","/shoot/culling":"/shoot","/shoot/delivery":"/shoot","/portfolio/save":"/portfolio","/skills/save":"/skills","/clients/add":"/clients","/clients/save":"/clients","/clients/delete":"/clients","/history/delete":"/history","/history/clear":"/history","/backup/restore-preview":"/backup","/backup/restore-confirm":"/backup"}.get(path,"/")
         try:
-            if path not in {"/task/add","/task/toggle","/task/save","/task/delete","/shoot/add","/shoot/update","/shoot/stage","/shoot/culling","/shoot/delivery","/portfolio/save","/skills/save","/clients/add","/clients/save","/clients/delete"}:raise ValueError("unknown mutation route")
+            if path=="/backup/restore-preview":
+                candidate=self._upload();engine.validate_restore(candidate);current=engine.read(self.server.data_root);token=self._store_pending_restore(candidate,current["revision"]);self._send(200,page("Restore Preview",restore_preview(candidate,token)));return
+            if path=="/backup/restore-confirm":
+                pending=self._take_pending_restore(self._form()["token"]);candidate=json.loads(pending["payload"].decode("utf-8"));engine.restore(self.server.data_root,pending["revision"],candidate,self.server.safety_root);self._redirect("/backup","message","Restore complete");return
+            if path not in {"/task/add","/task/toggle","/task/save","/task/delete","/shoot/add","/shoot/update","/shoot/stage","/shoot/culling","/shoot/delivery","/portfolio/save","/skills/save","/clients/add","/clients/save","/clients/delete","/history/delete","/history/clear"}:raise ValueError("unknown mutation route")
             f=self._form();rev=int(f["revision"])
             if path=="/task/add":engine.add_task(self.server.data_root,rev,f["title"],f["phase"],f.get("due",""),f.get("notes",""))
             elif path=="/task/toggle":engine.update_task(self.server.data_root,rev,f["id"],"DONE" if f.get("done")=="1" else "TODO");target=f.get("back","/plan")
@@ -157,12 +228,14 @@ class App(BaseHTTPRequestHandler):
             elif path=="/skills/save":engine.update_skill(self.server.data_root,rev,f["areaId"],f["competencyId"],f["proficiency"],f.get("software",""),f.get("notes",""),f.get("lastPracticeDate",""))
             elif path=="/clients/add":engine.add_prospect(self.server.data_root,rev,f["name"],f.get("source",""),f.get("status","NEW"),f.get("followUpDate",""),f.get("notes",""),f.get("outcome",""))
             elif path=="/clients/save":engine.update_prospect(self.server.data_root,rev,f["id"],f["name"],f.get("source",""),f.get("status","NEW"),f.get("followUpDate",""),f.get("notes",""),f.get("outcome",""));target+="?prospect="+quote(f["id"])+"#prospect-"+quote(f["id"])
-            else:engine.delete_prospect(self.server.data_root,rev,f["id"])
+            elif path=="/clients/delete":engine.delete_prospect(self.server.data_root,rev,f["id"])
+            elif path=="/history/delete":engine.delete_history_entry(self.server.data_root,rev,f["id"])
+            else:engine.clear_history(self.server.data_root,rev)
             self._redirect(target,"message","Saved")
         except (KeyError,ValueError,engine.EngineError) as e:self._redirect(target,"error",str(e))
     def log_message(self,fmt,*args):super().log_message(fmt,*args)
 def make_server(data_root,port=DEFAULT_PORT):
-    s=ThreadingHTTPServer(("127.0.0.1",port),App);s.data_root=str(Path(data_root).expanduser().resolve());return s
+    s=ThreadingHTTPServer(("127.0.0.1",port),App);s.data_root=str(Path(data_root).expanduser().resolve());s.pending_restore=None;s.pending_restore_lock=threading.Lock();s.safety_root=str(Path.home()/"Library"/"Application Support"/"PortraitPhotographyTracker"/"pre-restore");return s
 def main():
     p=argparse.ArgumentParser();p.add_argument("--root",default=os.environ.get("PORTRAIT_TRACKER_ROOT",str(DEFAULT_ROOT)));p.add_argument("--port",type=int,default=DEFAULT_PORT);a=p.parse_args();engine.read(a.root);make_server(a.root,a.port).serve_forever()
 if __name__=="__main__":main()

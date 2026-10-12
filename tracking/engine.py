@@ -172,6 +172,28 @@ def initialise(root):
     s=initial_state();_atomic_write(state_path(root),s);return s
 def _require(s):
     if s.get("schemaVersion")!=3:raise EngineError("schema v3 migration required")
+def validate_restore(s):
+    try:_require(s);return _v3(s)
+    except EngineError:raise
+    except Exception as e:raise EngineError("restore validation failed: "+str(e))
+def _safety_copy(s,safety_root):
+    path=None
+    try:
+        directory=Path(safety_root).expanduser().resolve();directory.mkdir(parents=True,exist_ok=True)
+        fd,path=tempfile.mkstemp(prefix="portrait-photography-pre-restore-",suffix=".json",dir=str(directory));os.close(fd);_atomic_write(Path(path),s);return path
+    except Exception as e:
+        if path and os.path.exists(path):os.unlink(path)
+        raise EngineError("pre-restore safety copy failed: "+str(e))
+def restore(root,revision,replacement,safety_root):
+    before=read(root);_require(before)
+    if int(revision)!=before["revision"]:raise StaleRevision("stale restore: expected revision %s but current revision is %s"%(revision,before["revision"]))
+    try:
+        after=copy.deepcopy(replacement);validate_restore(after);safety=_safety_copy(before,safety_root)
+        current=read(root);_require(current)
+        if current["revision"]!=before["revision"]:raise StaleRevision("stale restore: expected revision %s but current revision is %s"%(revision,current["revision"]))
+        _atomic_write(state_path(root),after);return after,safety
+    except (EngineError,StaleRevision):raise
+    except Exception as e:raise EngineError("restore failed: %s. Canonical state was not changed."%e)
 def mutate(root,revision,operation,details,fn,history=True):
     before=read(root);_require(before)
     if int(revision)!=before["revision"]:raise StaleRevision("stale form: expected revision %s but current revision is %s"%(revision,before["revision"]))

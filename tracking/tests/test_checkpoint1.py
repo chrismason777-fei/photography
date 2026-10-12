@@ -1,10 +1,13 @@
 import copy
+import html
 import http.client
 import json
+import re
 import shutil
 import subprocess
 import tempfile
 import threading
+import time
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -115,11 +118,26 @@ class EngineFoundationTests(unittest.TestCase):
         with self.assertRaises(ValueError): engine.contained_path(self.root, "../outside")
         s = engine.add_shoot(self.root, s["revision"], "reference", "Reference test", "PRACTICE", "OTHER")
         with self.assertRaises(engine.EngineError): engine.update_shoot(self.root, s["revision"], "reference", {"references":["../../secret.raw"]})
+    def test_restore_validates_saves_safety_copy_and_is_atomic(self):
+        before=self.state();replacement=copy.deepcopy(before);replacement["revision"]=77;replacement["futureCanonicalField"]={"kept":True};safety=Path(self.temp.name)/"safety"
+        restored,path=engine.restore(self.root,before["revision"],replacement,safety)
+        self.assertEqual(replacement,restored);self.assertEqual(replacement,self.state());self.assertEqual(before,json.loads(Path(path).read_text()));self.assertEqual(safety.resolve(),Path(path).parent.resolve())
+        with self.assertRaises(engine.StaleRevision):engine.restore(self.root,before["revision"],replacement,safety)
+        invalid=copy.deepcopy(replacement);invalid["schemaVersion"]=2
+        with self.assertRaises(engine.EngineError):engine.restore(self.root,replacement["revision"],invalid,safety)
+    def test_restore_safety_and_replacement_failures_preserve_canonical_state(self):
+        before=self.state();replacement=copy.deepcopy(before);replacement["revision"]=8;safety=Path(self.temp.name)/"safety"
+        with mock.patch("engine._atomic_write",side_effect=OSError("disk")):
+            with self.assertRaises(engine.EngineError):engine.restore(self.root,before["revision"],replacement,safety)
+        self.assertEqual(before,self.state())
+        with mock.patch("engine._atomic_write",side_effect=[None,OSError("disk")]):
+            with self.assertRaises(engine.EngineError):engine.restore(self.root,before["revision"],replacement,safety)
+        self.assertEqual(before,self.state())
 
 class HTTPAndCLITests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(); self.root = Path(self.temp.name) / "tracker"; shutil.copytree(REPOSITORY / "fixtures" / "new-tracker", self.root); engine.migrate_v2_to_v3(self.root)
-        self.httpd = server.make_server(self.root, 0); self.thread = threading.Thread(target=self.httpd.serve_forever, daemon=True); self.thread.start(); self.base = "http://127.0.0.1:%s" % self.httpd.server_port
+        self.httpd = server.make_server(self.root, 0); self.httpd.safety_root=str(Path(self.temp.name)/"safety"); self.thread = threading.Thread(target=self.httpd.serve_forever, daemon=True); self.thread.start(); self.base = "http://127.0.0.1:%s" % self.httpd.server_port
     def tearDown(self): self.httpd.shutdown(); self.thread.join(); self.httpd.server_close(); self.temp.cleanup()
     def test_html_escaping_checkbox_and_dashboard(self):
         s = engine.add_task(self.root, 1, "<script>alert(1)</script>", "operations")
@@ -240,9 +258,93 @@ class HTTPAndCLITests(unittest.TestCase):
         s=engine.create_shoot(self.root,s["revision"],"Lifecycle","PRACTICE","HEADSHOT")
         with urlopen(self.base+"/shoot?id=shoot-001") as r: body=r.read().decode()
         self.assertIn("Practice",body);self.assertIn("Captured images",body);self.assertIn("2-star images",body);self.assertIn("life current",body)
+    def test_checkpoint4_history_routes_and_mutations(self):
+        s=engine.read(self.root);s["history"]=[
+            {"id":"history-001","recordedAt":"2026-10-11T03:45:00Z","actor":"PHOTOGRAPHER","eventType":"TASK_ADDED","title":"<b>Older task</b>"},
+            {"id":"history-002","recordedAt":"2026-10-12T03:45:00Z","actor":"PHOTOGRAPHER","eventType":"DEVELOPMENT_SHOOT_CLASSIFIED","shootId":"shoot-legacy","purpose":"PRACTICE","style":"HEADSHOT"},
+            {"id":"history-003","recordedAt":"2026-10-12T03:45:00Z","actor":"PHOTOGRAPHER","eventType":"FUTURE_EVENT","summary":"<i>Newest note</i>"}]
+        engine._atomic_write(self.root/"tracker.json",s)
+        with urlopen(self.base+"/history") as r:body=r.read().decode()
+        self.assertIn("12 Oct 2026, 11:45 AM SGT",body);self.assertIn("Added task: &lt;b&gt;Older task&lt;/b&gt;",body);self.assertIn("Classified shoot shoot-legacy as Practice / Headshot.",body);self.assertIn("&lt;i&gt;Newest note&lt;/i&gt;",body)
+        self.assertIn("class='panel wide activity-panel'",body);self.assertEqual(3,body.count("class=activity-row"));self.assertNotIn("<section class='panel wide'><p><strong>",body);self.assertIn(".activity-row{grid-template-columns",body);self.assertIn(".activity-time{grid-column:1;grid-row:2}",body)
+        self.assertLess(body.index("Classified shoot"),body.index("Newest note"));self.assertLess(body.index("Newest note"),body.index("Added task"))
+        with urlopen(self.base+"/history/delete?id=history-001") as r:self.assertIn("Delete history entry?",r.read().decode())
+        req=Request(self.base+"/history/delete",data=urlencode({"revision":"1","id":"history-001"}).encode(),method="POST",headers={"Content-Type":"application/x-www-form-urlencoded"})
+        with urlopen(req):pass
+        s=engine.read(self.root);self.assertEqual(["history-002","history-003"],[x["id"] for x in s["history"]]);self.assertNotIn("HISTORY_DELETED",[x["eventType"] for x in s["history"]])
+        stale=Request(self.base+"/history/delete",data=urlencode({"revision":"1","id":"history-002"}).encode(),method="POST",headers={"Content-Type":"application/x-www-form-urlencoded"})
+        with urlopen(stale):pass
+        self.assertEqual(2,len(engine.read(self.root)["history"]))
+        unknown=Request(self.base+"/history/delete",data=urlencode({"revision":str(s["revision"]),"id":"history-999"}).encode(),method="POST",headers={"Content-Type":"application/x-www-form-urlencoded"})
+        with urlopen(unknown):pass
+        self.assertEqual(2,len(engine.read(self.root)["history"]))
+        with urlopen(self.base+"/history/clear") as r:self.assertIn("permanently removes all recorded history entries",r.read().decode())
+        clear=Request(self.base+"/history/clear",data=urlencode({"revision":str(s["revision"])}).encode(),method="POST",headers={"Content-Type":"application/x-www-form-urlencoded"})
+        with urlopen(clear):pass
+        self.assertEqual([],engine.read(self.root)["history"])
+        with urlopen(self.base+"/history") as r:self.assertIn("No activity recorded yet.",r.read().decode())
+    def test_checkpoint4_backup_and_navigation(self):
+        s=engine.read(self.root);s["futureCanonicalField"]={"preserve":["all","fields"]};engine._atomic_write(self.root/"tracker.json",s);before=engine.read(self.root)
+        destinations=(("/","Dashboard"),("/plan","Plan"),("/shoots","Shoots"),("/portfolio","Portfolio"),("/skills","Skills"),("/clients","Clients & Enquiries"),("/history","History"),("/backup","Backup"))
+        for path,name in destinations:
+            with urlopen(self.base+path) as r:
+                body=r.read().decode();rendered=html.escape(name)
+                self.assertIn("<h1>%s</h1>"%rendered,body)
+                self.assertIn("<a class=active href='%s'>%s</a>"%(path,rendered),body)
+                for other,_ in destinations:
+                    if other!=path:self.assertNotIn("<a class=active href='%s'>"%other,body)
+        with urlopen(self.base+"/backup") as r:self.assertIn("Download Backup",r.read().decode())
+        with urlopen(self.base+"/backup/download") as r:
+            payload=json.loads(r.read().decode());self.assertEqual("application/json; charset=utf-8",r.headers["Content-Type"]);self.assertEqual("no-store",r.headers["Cache-Control"]);self.assertRegex(r.headers["Content-Disposition"],r'^attachment; filename="portrait-photography-backup-\d{4}-\d{2}-\d{2}\.json"$')
+        self.assertEqual(before,payload);self.assertEqual((before["schemaVersion"],before["revision"]),(payload["schemaVersion"],payload["revision"]));self.assertEqual(before,engine.read(self.root))
+    def _restore_upload(self,payload,content_type=True):
+        boundary="----portrait-test";body=b"--"+boundary.encode()+b"\r\nContent-Disposition: form-data; name=\"backup\"; filename=\"ignored.json\"\r\nContent-Type: application/json\r\n\r\n"+payload+b"\r\n--"+boundary.encode()+b"--\r\n"
+        headers={"Content-Type":"multipart/form-data; boundary="+boundary} if content_type else {"Content-Type":"application/json"}
+        return Request(self.base+"/backup/restore-preview",data=body,method="POST",headers=headers)
+    def test_restore_preview_confirmation_and_pending_protections(self):
+        before=engine.read(self.root);backup=copy.deepcopy(before);backup["revision"]=42;backup["futureCanonicalField"]={"preserved":"yes"}
+        with urlopen(self._restore_upload(json.dumps(backup).encode())) as r:body=r.read().decode()
+        self.assertIn("Restore preview",body);self.assertIn("Restoring this backup will replace all current tracker data.",body);self.assertIn("Backup revision</dt><dd>42",body);self.assertIn("Tasks</dt><dd>%s"%len(backup["tasks"]),body);self.assertEqual(before,engine.read(self.root))
+        token=re.search("name=token value='([^']+)'",body).group(1);confirm=Request(self.base+"/backup/restore-confirm",data=urlencode({"token":token}).encode(),method="POST",headers={"Content-Type":"application/x-www-form-urlencoded"})
+        with urlopen(confirm):pass
+        self.assertEqual(backup,engine.read(self.root));copies=list(Path(self.httpd.safety_root).glob("*.json"));self.assertEqual(1,len(copies));self.assertEqual(before,json.loads(copies[0].read_text()))
+        with urlopen(confirm):pass
+        self.assertEqual(backup,engine.read(self.root))
+        missing=Request(self.base+"/backup/restore-confirm",data=urlencode({"token":"missing"}).encode(),method="POST",headers={"Content-Type":"application/x-www-form-urlencoded"})
+        with urlopen(missing):pass
+        self.assertEqual(backup,engine.read(self.root))
+        with urlopen(self._restore_upload(json.dumps(before).encode())) as r:stale_token=re.search("name=token value='([^']+)'",r.read().decode()).group(1)
+        changed=engine.add_task(self.root,backup["revision"],"Changed after preview","operations")
+        stale=Request(self.base+"/backup/restore-confirm",data=urlencode({"token":stale_token}).encode(),method="POST",headers={"Content-Type":"application/x-www-form-urlencoded"})
+        with urlopen(stale):pass
+        self.assertEqual(changed,engine.read(self.root))
+        with urlopen(self._restore_upload(json.dumps(before).encode())) as r:expired_token=re.search("name=token value='([^']+)'",r.read().decode()).group(1)
+        self.httpd.pending_restore["created"]=time.monotonic()-server.PENDING_RESTORE_SECONDS-1
+        expired=Request(self.base+"/backup/restore-confirm",data=urlencode({"token":expired_token}).encode(),method="POST",headers={"Content-Type":"application/x-www-form-urlencoded"})
+        with urlopen(expired):pass
+        self.assertEqual(changed,engine.read(self.root))
+    def test_restore_upload_rejection(self):
+        before=engine.read(self.root)
+        for payload in (b"{",b"\xff"):
+            with urlopen(self._restore_upload(payload)) as r:self.assertIn("invalid backup upload",r.read().decode())
+        v2=copy.deepcopy(before);v2["schemaVersion"]=2
+        with urlopen(self._restore_upload(json.dumps(v2).encode())) as r:self.assertIn("schema v3 migration required",r.read().decode())
+        missing=copy.deepcopy(before);del missing["prospects"]
+        with urlopen(self._restore_upload(json.dumps(missing).encode())) as r:self.assertIn("restore validation failed",r.read().decode())
+        duplicate=copy.deepcopy(before);duplicate["history"].append(copy.deepcopy(duplicate["history"][0]))
+        with urlopen(self._restore_upload(json.dumps(duplicate).encode())) as r:self.assertIn("restore validation failed",r.read().decode())
+        bad_time=copy.deepcopy(before);bad_time["history"][0]["recordedAt"]="not-a-timestamp"
+        with urlopen(self._restore_upload(json.dumps(bad_time).encode())) as r:self.assertIn("restore validation failed",r.read().decode())
+        c=http.client.HTTPConnection("127.0.0.1",self.httpd.server_port);c.putrequest("POST","/backup/restore-preview");c.putheader("Host","127.0.0.1:%s"%self.httpd.server_port);c.putheader("Content-Type","multipart/form-data; boundary=x");c.putheader("Content-Length",str(server.MAX_UPLOAD+1));c.endheaders();self.assertEqual(303,c.getresponse().status);c.close()
+        malformed=Request(self.base+"/backup/restore-preview",data=b"not-a-multipart-body",method="POST",headers={"Content-Type":"multipart/form-data; boundary=x"})
+        with urlopen(malformed) as r:self.assertIn("invalid backup upload",r.read().decode())
+        self.assertEqual(before,engine.read(self.root))
     def test_host_origin_and_bad_requests_rejected(self):
         c = http.client.HTTPConnection("127.0.0.1", self.httpd.server_port); c.request("GET", "/", headers={"Host":"example.com"}); self.assertEqual(400, c.getresponse().status); c.close()
         c = http.client.HTTPConnection("127.0.0.1", self.httpd.server_port); c.request("POST", "/task/add", body="x", headers={"Host":"127.0.0.1:%s" % self.httpd.server_port,"Origin":"https://bad","Content-Type":"application/x-www-form-urlencoded"}); self.assertEqual(403, c.getresponse().status); c.close()
+        c=http.client.HTTPConnection("127.0.0.1",self.httpd.server_port);c.request("GET","/backup/download",headers={"Host":"example.com"});self.assertEqual(400,c.getresponse().status);c.close()
+        c=http.client.HTTPConnection("127.0.0.1",self.httpd.server_port);c.request("GET","/backup",headers={"Host":"127.0.0.1:%s"%self.httpd.server_port,"Origin":"https://bad"});self.assertEqual(403,c.getresponse().status);c.close()
+        c=http.client.HTTPConnection("127.0.0.1",self.httpd.server_port);c.request("POST","/backup/restore-preview",body="x",headers={"Host":"127.0.0.1:%s"%self.httpd.server_port,"Origin":"https://bad","Content-Type":"multipart/form-data; boundary=x"});self.assertEqual(403,c.getresponse().status);c.close()
         for headers in ({"Content-Type":"application/json"},{"Content-Type":"application/x-www-form-urlencoded","Content-Length":str(server.MAX_BODY+1)}):
             headers["Host"]="127.0.0.1:%s" % self.httpd.server_port; c=http.client.HTTPConnection("127.0.0.1",self.httpd.server_port); c.request("POST","/task/add",body="x",headers=headers); self.assertEqual(303,c.getresponse().status);c.close()
     def test_cli_validation_and_mutation(self):
