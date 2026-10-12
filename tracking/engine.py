@@ -309,6 +309,14 @@ def create_shoot(root,revision,title,purpose,style,planned_date="",notes=""):
         shoot=new_shoot(_next(s["shoots"],"shoot"),title,purpose,style,planned_date=planned_date)
         shoot["notes"]=_text(notes,"shoot notes");_shoot_valid(shoot);s["shoots"].append(shoot)
     return mutate(root,revision,"SHOOT_ADDED",{"title":title},f)
+def delete_shoot(root,revision,i):
+    before=read(root);x=next((x for x in before["shoots"] if x["id"]==i),None)
+    if not x:raise EngineError("SHOOT_DELETED failed: unknown shoot")
+    def f(s):
+        target=_shoot(s,i)
+        s["tasks"][:]=[task for task in s["tasks"] if task["shootId"]!=i]
+        s["shoots"].remove(target)
+    return mutate(root,revision,"SHOOT_DELETED",{"summary":"Deleted shoot: "+x["title"],"removedTaskCount":sum(task["shootId"]==i for task in before["tasks"])},f)
 def update_shoot(root,revision,i,changes):
     allowed={"title","purpose","style","subject","plannedDate","actualDate","location","objective","brief","consentStatus","portfolioPermission","promisedImages","deliveryDeadline","actualDeliveryDate","blockers","notes","references","finishedImages","deliveryStatus","testimonialStatus","portfolioSelections"}
     if set(changes)-allowed:raise EngineError("update shoot failed: protected or unknown field")

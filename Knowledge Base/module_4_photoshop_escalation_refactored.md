@@ -1,0 +1,111 @@
+# Module 4 — Photoshop Escalation System: Refactor Output
+
+**Aligned to:** Portrait Photography Knowledge Base v1.1
+**Module identity (per KB Module Structure):** Module 4 — Photoshop Escalation
+
+**Revision note:** updated to explicitly reflect KB PSE-02's wording (Lightroom global tone/export work is permitted after Photoshop return; the escalated structural element is not). This resolves the ambiguity previously flagged in Section C. No other content in this module was changed — escalation criteria, exclusion conditions, locked scope, and the workflow sequence are unmodified.
+
+**Revision note 2 (Module 5 cleanup pass):** with Module 5 (Photoshop Retouching) now built, file setup/layer organisation (formerly A.1/A.2) and the 10-stage execution list (formerly B.3) have moved there. Module 4 now points to Module 5 instead of restating that content. Escalation criteria (C-1), exclusion conditions (C-2), locked scope (C-3), the return condition (B.4), the Lightroom/Photoshop boundary rule (C-4), and the PSE-01/PSE-02 implementations are unchanged.
+
+---
+
+## SECTION A — Refactoring Summary
+
+**Changed:**
+- Reorganised into Layer A / B / C using the established convention (A.x interface, B.0 + B.x process, C-x decision rules).
+- *(Superseded by the Module 5 cleanup pass — see revision note below.)* ~~Unlike Module 3, this source does contain genuine interface/configuration mechanics — file format setup (TIFF, 16-bit, ProPhoto RGB) and the numbered layer-folder structure (01–06). Pulled these into Layer A rather than leaving them buried inside the Step 3 workflow description.~~
+- Consolidated the Escalation Rule (§2), the exclusion list (§3), the locked scope (§4), and the Lightroom/Photoshop boundary rule (§5) into Layer C as five named decision rules — these were four separate prose sections in the original, all functioning as the same kind of gate logic.
+- Relocated the "WHY" section's rationale onto the rule it explains.
+- Added explicit KB citations where the existing rule already matched (PSE-01, PSE-02; inbound reference to LRW-03).
+- Dropped the "STATUS: LOCKED" and "Where you are now" closing sections — these are progress narration about the manual-building process itself, not part of the operational module, and weren't asked to be preserved as workflow content.
+
+**Preserved:** the full HIGH-SEVERITY escalation criteria (structural correction, complex distraction removal, texture-level correction, composite-level adjustments), the exclusion list, the locked Photoshop scope, the Lightroom/Photoshop division of responsibility, the 4-step workflow sequence, and all rationale. *(The 10-stage Photoshop processing list previously preserved here has since moved to Module 5 — see the revision note below.)*
+
+**Why the structure is improved:** the original interleaved four different decision-rule sections (§2–§5) with the one workflow-sequence section (§6) that actually depends on them, plus mechanics (file format, layer folders) embedded mid-step. Layer C now holds all the gating logic in one place; Layer B is purely "what happens in what order"; Layer A holds the two genuine pieces of software configuration.
+
+---
+
+## SECTION B — Knowledge Base Alignment Review
+
+**Relevant KB categories (owned by Module 4 per KB v1.1):** Photoshop Escalation.
+
+**Rules exercised:**
+- **PSE-01** (escalation triggered by task type, not image importance) — backs the Core Decision Gate (C-1).
+- **PSE-02** (escalated structural element stays in Photoshop; Lightroom global tone is fine afterward, but not on that element) — backs the Return Condition (C-4), now updated to state this explicitly. See Section C for the resolution note.
+
+**PSE-03** (Photoshop work preserves non-destructive layer history — adjustment layers, smart objects, masks — rather than flattening early) is owned by Module 4 but operationalised in Module 5, where its TRIGGER condition ("any Photoshop retouching session") is actually met — see Module 5, C-4.
+
+**Inbound reference:** **KB LRW-03** (Module 3-owned) — the rule that triggers entry into this module in the first place (the signal to escalate).
+
+**No alignment required:** all other categories — owned by Modules 1, 2, 3, 5, 6, 7, 8 and not this module's concern.
+
+---
+
+## SECTION C — Potential Rule Conflicts
+
+**Resolved — Lightroom's role after Photoshop return.**
+Previously flagged as a possible conflict: this module's Return Condition said Lightroom becomes "delivery + export environment only" after Photoshop work, which read as stricter than KB PSE-02's explicit allowance for Lightroom global-tone work post-escalation. Updated B.4 and C-4 so the boundary now states explicitly what PSE-02 specifies: global tone and export/delivery adjustments are permitted in Lightroom after return; the escalated structural element itself is not edited again outside Photoshop. No other wording in this module implied an export-only Lightroom role.
+
+**Resolved — PSE-03 now operationalised in Module 5.** Module 5 (Photoshop Retouching) has since been created and makes PSE-03 explicit at C-4 (non-destructive layer stack preserved throughout retouching execution). Module 4 itself does not perform retouching work and has no further action to take on this rule beyond ownership.
+
+**Resolved — reconciled with Module 5.** Module 5 (Photoshop Retouching) has been created and now owns the full execution detail (expanded into Cleanup, Healing, Clone work, Liquify, Frequency Separation, Dodge & Burn, Colour Refinement, Eye Enhancement, Sharpening, and Retouching Integrity Checks — see Module 5, B.1–B.8). Step 3 in this module has been converted to a one-line pointer; the file setup and layer organisation mechanics (formerly A.1/A.2) have moved to Module 5, A.1–A.2.
+
+---
+
+## SECTION D — Refactored Module
+
+### LAYER A — Interface Layer
+
+*Photoshop session configuration (file format/bit depth/colour space, and layer organisation) is owned by Module 5 — see Module 5, A.1–A.2.*
+
+---
+
+### LAYER B — Process Layer
+
+**B.0 — Entry Condition**
+Input: an image that has completed Module 3 (Lightroom Edit Pipeline) — globally corrected, locally balanced, structurally stable. No image enters this module's evaluation before that.
+
+**B.1 — Step 1: Confirm Module 3 Completion**
+Verify the image is globally corrected, locally balanced, and structurally stable before evaluating escalation.
+
+**B.2 — Step 2: Evaluate Escalation Criteria**
+1. Check the image against the HIGH-SEVERITY escalation conditions (C-1) and the exclusion conditions (C-2).
+2. If at least one HIGH-SEVERITY condition exists → proceed to B.3 (Photoshop).
+3. If none exist → proceed directly to export; this module's workflow ends here for this image.
+
+**B.3 — Step 3: Photoshop Retouching Execution**
+Once escalated, retouching execution proceeds per Module 5 (Photoshop Retouching), B.1–B.8. Module 4 does not define or duplicate that sequence.
+
+**B.4 — Step 4: Return Condition**
+The image returns to Lightroom when Photoshop adjustments are complete, no further structural changes are required, and the final polish stage is complete. After return, Lightroom may be used for global tone and export/delivery adjustments; the escalated structural element itself is not edited again outside Photoshop — see C-4.
+
+---
+
+### LAYER C — Decision Rules Layer
+
+**C-1 — HIGH-SEVERITY Escalation Conditions (Core Decision Gate)**
+An image escalates to Photoshop only if at least one of the following exists and Lightroom cannot resolve it cleanly — see **KB PSE-01**:
+- **Structural subject correction** — facial/body geometry beyond Lightroom's masking limits; clothing/posture distortion that breaks realism if left uncorrected.
+- **Complex distraction removal** — objects intersecting the subject that can't be cleanly removed in Lightroom; background elements requiring reconstruction, not simple reduction.
+- **Texture-level correction beyond Lightroom capability** — skin inconsistencies requiring controlled texture separation (frequency separation use case); repeated lighting/lens artifacts Lightroom tools can't fix.
+- **Composite-level adjustments** — combining elements from multiple frames; rebuilding missing or corrupted visual information.
+
+**C-2 — Exclusion Conditions (Do Not Escalate)**
+Do not escalate to Photoshop if the only issue is:
+- Incorrect exposure (Module 3 handles this).
+- Off white balance (Module 3 handles this).
+- Wrong global contrast (Module 3 handles this).
+- Skin smoothing alone (Module 3's masking should handle this).
+Using Photoshop for any of these makes the workflow structurally incorrect.
+
+**C-3 — Locked Scope (What Photoshop Is Responsible For)**
+Photoshop is only responsible for: cleanup of temporary imperfections; structural correction (Liquify); advanced texture work (frequency separation); light-shaping refinement (Dodge & Burn); precision colour correction (localised skin/object-level issues); final polish and output-level refinement.
+
+**C-4 — Lightroom/Photoshop Boundary Rule**
+Photoshop never fixes what Lightroom failed to plan correctly — it only refines what Lightroom has already stabilised. Once an image returns from Photoshop, Lightroom may be used for global tone and export/delivery adjustments. The escalated structural element itself stays off-limits to further Lightroom edits — see **KB PSE-02**.
+
+**C-5 — No-Deviation Constraint (Photoshop Stage Order)**
+Once inside Photoshop, the stage order defined in Module 5 (B.1–B.8) must be followed exactly — no reordering or skipping.
+
+**Knowledge Base references used in this module:** PSE-01, PSE-02 (owned by Module 4, both explicitly reflected — see C-1 and C-4). PSE-03 (owned by Module 4, operationalised in Module 5 — see Module 5, C-4). Inbound reference: LRW-03 (owned by Module 3) — the rule that triggers entry into this module.
+

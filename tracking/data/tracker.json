@@ -54,6 +54,14 @@
       "newState": "IN_PROGRESS",
       "recordedAt": "2026-10-12T15:06:59Z",
       "taskId": "task-007"
+    },
+    {
+      "actor": "PHOTOGRAPHER",
+      "eventType": "TASK_UPDATED",
+      "id": "history-008",
+      "newState": "BLOCKED",
+      "recordedAt": "2026-10-12T15:21:57Z",
+      "taskId": "software-evaluate-photoshop-alternatives"
     }
   ],
   "portfolio": {
@@ -104,7 +112,7 @@
       "status": "NEW"
     }
   ],
-  "revision": 18,
+  "revision": 19,
   "schemaVersion": 4,
   "shoots": [],
   "skills": {
@@ -485,14 +493,14 @@
       "workflowStep": ""
     },
     {
-      "blocker": "",
+      "blocker": "Will focus on lightroom replacement for now",
       "completedAt": "",
       "due": "",
       "id": "software-evaluate-photoshop-alternatives",
       "notes": "Assess layers/masks, healing and blemish removal, skin texture preservation, local adjustments and export.",
       "phase": "software_transition",
       "shootId": "",
-      "status": "IN_PROGRESS",
+      "status": "BLOCKED",
       "title": "Evaluate free Photoshop alternatives",
       "workflowStep": ""
     },
