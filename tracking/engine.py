@@ -2,8 +2,8 @@
 import copy, datetime, json, os, tempfile
 from pathlib import Path, PurePosixPath
 
-SCHEMA_VERSION=3; STATE_FILE="tracker.json"; ACTOR="PHOTOGRAPHER"; MAX_TEXT=8000
-TASK_STATUSES={"TODO","DONE","BLOCKED"}; PORTFOLIO_STATES={"NOT_DECIDED","READY","NOT_READY"}; PROFICIENCIES={"NEEDS_PRACTICE","PRACTISING","PROFICIENT"}; PROSPECT_STATUSES={"NEW","CONTACTED","DISCUSSING","BOOKED","CLOSED"}
+SCHEMA_VERSION=4; STATE_FILE="tracker.json"; ACTOR="PHOTOGRAPHER"; MAX_TEXT=8000
+TASK_STATUSES={"NOT_STARTED","IN_PROGRESS","COMPLETED","BLOCKED"}; LEGACY_TASK_STATUSES={"TODO","DONE","BLOCKED"}; PORTFOLIO_STATES={"NOT_DECIDED","READY","NOT_READY"}; PROFICIENCIES={"NEEDS_PRACTICE","PRACTISING","PROFICIENT"}; PROSPECT_STATUSES={"NEW","CONTACTED","DISCUSSING","BOOKED","CLOSED"}
 SHOOT_STAGES=("PLANNED","SHOT","BACKED_UP","TECHNICAL_CULL_COMPLETE","COMPARISON_CULL_COMPLETE","STORY_CULL_COMPLETE","SELECTED","EDITING","READY_TO_DELIVER","DELIVERED","ARCHIVED")
 SHOOT_PURPOSES={"CLIENT","PERSONAL","PRACTICE"}; PHOTOGRAPHY_STYLES={"HEADSHOT","ENVIRONMENTAL_PORTRAIT","EDITORIAL_PORTRAIT","PERSONAL_BRANDING","OTHER"}; PERMISSION_STATUSES={"UNKNOWN","NOT_REQUIRED","REQUESTED","SIGNED","DECLINED","GRANTED"}; CONSENT_STATUSES={"UNKNOWN","NOT_REQUIRED","REQUESTED","SIGNED","DECLINED"}; DELIVERY_STATUSES={"NOT_STARTED","PREPARING","READY","DELIVERED"}; TESTIMONIAL_STATUSES={"NOT_REQUESTED","REQUESTED","RECEIVED","DECLINED"}
 BASE_PHASES=({"id":"workflow","name":"Restore workflow","description":"Establish dependable backup, selection and editing practices."},{"id":"portfolio","name":"Build portfolio","description":"Create and assess portrait work suitable for the intended market."},{"id":"client_system","name":"Prepare client system","description":"Prepare the minimum practical process for enquiries, booking and delivery."},{"id":"operations","name":"Operate shoots","description":"Plan, conduct, select, edit, quality-check, deliver or archive each shoot."})
@@ -59,7 +59,7 @@ def _relative_path(v):
     v=_text(v,"reference path",True,500);p=PurePosixPath(v)
     if p.is_absolute() or ".." in p.parts or str(p) in ("","."):raise ValueError("reference path must be relative and contained")
     return str(p)
-def _task(i,t,p,due="",notes="",shoot_id="",workflow_step=""):return {"id":i,"title":t,"phase":p,"status":"TODO","due":due,"notes":notes,"blocker":"","completedAt":"","shootId":shoot_id,"workflowStep":workflow_step}
+def _task(i,t,p,due="",notes="",shoot_id="",workflow_step=""):return {"id":i,"title":t,"phase":p,"status":"NOT_STARTED","due":due,"notes":notes,"blocker":"","completedAt":"","shootId":shoot_id,"workflowStep":workflow_step}
 def _next(records,prefix):
     used={x.get("id","") for x in records};n=1
     while "%s-%03d"%(prefix,n) in used:n+=1
@@ -69,13 +69,14 @@ def _event(kind,details,event_id):
 def _skills():
     return {"areas":[{"id":a,"name":n,"competencies":[{"id":"%s-%d"%(a,i+1),"name":x,"proficiency":"NEEDS_PRACTICE","software":"","notes":"","lastPracticeDate":""} for i,x in enumerate(c)]} for a,n,c in SKILLS],"portraitEditing":{"proficiency":"NEEDS_PRACTICE","software":"","notes":"","lastPracticeDate":"","timeTaken":"","difficulties":""}}
 def initial_state():
-    s={"schemaVersion":3,"revision":1,"programme":{"title":"Portrait Photography Tracker","phases":copy.deepcopy(list(PHASES))},"tasks":[_task(*x) for x in SEED_TASKS]+[_task(i,t,"software_transition") for i,t in SOFTWARE_TASKS],"shoots":[],"portfolio":{"readiness":{"state":"NOT_DECIDED","rationale":"","updatedAt":""},"storageLocation":""},"skills":_skills(),"prospects":[],"history":[]};s["history"].append(_event("TRACKER_INITIALISED",{"summary":"Created the tracker."},"history-001"));return s
-def _task_valid(x,phases):
+    s={"schemaVersion":SCHEMA_VERSION,"revision":1,"programme":{"title":"Portrait Photography Tracker","phases":copy.deepcopy(list(PHASES))},"tasks":[_task(*x) for x in SEED_TASKS]+[_task(i,t,"software_transition") for i,t in SOFTWARE_TASKS],"shoots":[],"portfolio":{"readiness":{"state":"NOT_DECIDED","rationale":"","updatedAt":""},"storageLocation":""},"skills":_skills(),"prospects":[],"history":[]};s["history"].append(_event("TRACKER_INITIALISED",{"summary":"Created the tracker."},"history-001"));return s
+def _task_valid(x,phases,statuses=TASK_STATUSES):
     _text(x.get("id"),"task id",True,80);_text(x.get("title"),"task title",True,500)
-    if x.get("phase") not in phases or x.get("status") not in TASK_STATUSES:raise ValueError("invalid task phase or status")
+    if x.get("phase") not in phases or x.get("status") not in statuses:raise ValueError("invalid task phase or status")
     _date(x.get("due"),"task due date");_text(x.get("notes"),"task notes");_text(x.get("blocker"),"task blocker",False,1000);_text(x.get("shootId"),"task shoot ID",False,80);_text(x.get("workflowStep"),"task workflow step",False,80)
     if x.get("completedAt"):_utc(x["completedAt"])
-    if (x["status"]=="DONE")!=bool(x.get("completedAt")):raise ValueError("task completion timestamp must match status")
+    completed="DONE" if statuses is LEGACY_TASK_STATUSES else "COMPLETED"
+    if (x["status"]==completed)!=bool(x.get("completedAt")):raise ValueError("task completion timestamp must match status")
     if (x["status"]=="BLOCKED")!=bool(x["blocker"]):raise ValueError("blocked state must match blocker")
 def _shoot_valid(x):
     _text(x.get("id"),"shoot id",True,80);_text(x.get("title"),"shoot title",True,200)
@@ -102,11 +103,11 @@ def _shoot_valid(x):
         if not isinstance(o,dict):raise ValueError("delivery override must be an object or null")
         _text(o.get("reason"),"override reason",True);_utc(o.get("recordedAt"))
     if x["stage"] in {"DELIVERED","ARCHIVED"} and delivery_gaps(x) and o is None:raise ValueError("delivered shoot has unmet prerequisites")
-def _common(s,phases,history_ids):
+def _common(s,phases,history_ids,task_statuses=TASK_STATUSES):
     if not isinstance(s,dict) or isinstance(s.get("revision"),bool) or not isinstance(s.get("revision"),int) or s["revision"]<1:raise ValueError("revision must be positive")
     if not isinstance(s.get("programme"),dict) or s["programme"].get("phases")!=list(phases):raise ValueError("programme phases changed")
     if not isinstance(s.get("tasks"),list) or not isinstance(s.get("shoots"),list):raise ValueError("tasks and shoots must be arrays")
-    for x in s["tasks"]:_task_valid(x,[p["id"] for p in phases])
+    for x in s["tasks"]:_task_valid(x,[p["id"] for p in phases],task_statuses)
     if len({x["id"] for x in s["tasks"]})!=len(s["tasks"]):raise ValueError("task IDs must be unique")
     for x in s["shoots"]:_shoot_valid(x)
     if len({x["id"] for x in s["shoots"]})!=len(s["shoots"]):raise ValueError("shoot IDs must be unique")
@@ -121,13 +122,37 @@ def _common(s,phases,history_ids):
     if history_ids and len(ids)!=len(set(ids)):raise ValueError("history IDs must be unique")
 def _v2(s):
     if s.get("schemaVersion")!=2:raise ValueError("schemaVersion must be 2")
-    _common(s,BASE_PHASES,False);return s
+    _common(s,BASE_PHASES,False,LEGACY_TASK_STATUSES);return s
 def _assessment(x,extra=()):
     if x.get("proficiency") not in PROFICIENCIES:raise ValueError("invalid proficiency")
     for k in ("software","notes")+extra:_text(x.get(k),k)
     _date(x.get("lastPracticeDate"),"last practice date")
 def _v3(s):
     if s.get("schemaVersion")!=3:raise ValueError("schemaVersion must be 3")
+    _common(s,PHASES,True,LEGACY_TASK_STATUSES);p=s.get("portfolio",{});r=p.get("readiness",{})
+    if r.get("state") not in PORTFOLIO_STATES:raise ValueError("invalid portfolio readiness")
+    _text(r.get("rationale"),"portfolio rationale");_text(r.get("updatedAt"),"portfolio timestamp")
+    if r.get("updatedAt"):_utc(r["updatedAt"])
+    _text(p.get("storageLocation",""),"portfolio storage location",False,1000)
+    sk=s.get("skills",{});
+    if [x.get("id") for x in sk.get("areas",[]) ]!=[x[0] for x in SKILLS]:raise ValueError("skill areas changed")
+    for area,(_,name,cs) in zip(sk["areas"],SKILLS):
+        if area.get("name")!=name or len(area.get("competencies",[]))!=len(cs):raise ValueError("skill competencies changed")
+        for item,label in zip(area["competencies"],cs):
+            _text(item.get("id"),"competency ID",True)
+            if item.get("name")!=label:raise ValueError("skill competency changed")
+            _assessment(item)
+    if not isinstance(sk.get("portraitEditing"),dict):raise ValueError("missing portrait editing competency")
+    _assessment(sk["portraitEditing"],("timeTaken","difficulties"))
+    if not isinstance(s.get("prospects"),list):raise ValueError("prospects must be an array")
+    ids=[]
+    for x in s["prospects"]:
+        ids.append(_text(x.get("id"),"prospect ID",True));_text(x.get("name"),"prospect name",True);_text(x.get("source"),"prospect source");_text(x.get("notes"),"prospect notes");_text(x.get("outcome"),"prospect outcome");_date(x.get("followUpDate"),"prospect follow-up date")
+        if x.get("status") not in PROSPECT_STATUSES:raise ValueError("invalid prospect status")
+    if len(ids)!=len(set(ids)):raise ValueError("prospect IDs must be unique")
+    return s
+def _v4(s):
+    if s.get("schemaVersion")!=4:raise ValueError("schemaVersion must be 4")
     _common(s,PHASES,True);p=s.get("portfolio",{});r=p.get("readiness",{})
     if r.get("state") not in PORTFOLIO_STATES:raise ValueError("invalid portfolio readiness")
     _text(r.get("rationale"),"portfolio rationale");_text(r.get("updatedAt"),"portfolio timestamp")
@@ -150,7 +175,9 @@ def _v3(s):
         if x.get("status") not in PROSPECT_STATUSES:raise ValueError("invalid prospect status")
     if len(ids)!=len(set(ids)):raise ValueError("prospect IDs must be unique")
     return s
-def validate(s):return _v2(s) if isinstance(s,dict) and s.get("schemaVersion")==2 else _v3(s)
+def validate(s):
+    if not isinstance(s,dict):return _v4(s)
+    return {2:_v2,3:_v3,4:_v4}.get(s.get("schemaVersion"),_v4)(s)
 def state_path(root):return Path(root).expanduser().resolve()/STATE_FILE
 def contained_path(root,relative):
     base=Path(root).expanduser().resolve();out=(base/_relative_path(relative)).resolve()
@@ -171,9 +198,9 @@ def initialise(root):
     if state_path(root).exists():raise EngineError("initialise failed: canonical data already exists")
     s=initial_state();_atomic_write(state_path(root),s);return s
 def _require(s):
-    if s.get("schemaVersion")!=3:raise EngineError("schema v3 migration required")
+    if s.get("schemaVersion")!=SCHEMA_VERSION:raise EngineError("schema v%s migration required"%SCHEMA_VERSION)
 def validate_restore(s):
-    try:_require(s);return _v3(s)
+    try:_require(s);return _v4(s)
     except EngineError:raise
     except Exception as e:raise EngineError("restore validation failed: "+str(e))
 def _safety_copy(s,safety_root):
@@ -201,7 +228,7 @@ def mutate(root,revision,operation,details,fn,history=True):
     try:
         fn(after)
         if history:after["history"].append(_event(operation,details,_next(after["history"],"history")))
-        after["revision"]+=1;_v3(after);_atomic_write(state_path(root),after);return after
+        after["revision"]+=1;_v4(after);_atomic_write(state_path(root),after);return after
     except (EngineError,StaleRevision):raise
     except Exception as e:raise EngineError("%s failed: %s. Canonical state was not changed."%(operation,e))
 def migrate_v2_to_v3(root):
@@ -209,9 +236,22 @@ def migrate_v2_to_v3(root):
     if before.get("schemaVersion")==3:return before
     try:
         _v2(before);after=copy.deepcopy(before);after["schemaVersion"]=3;after["programme"]["phases"]=copy.deepcopy(list(PHASES));known={x["id"] for x in after["tasks"]};after["tasks"] += [_task(i,t,"software_transition") for i,t in SOFTWARE_TASKS if i not in known]
+        for x in after["tasks"]:x["status"]={"NOT_STARTED":"TODO","IN_PROGRESS":"TODO","COMPLETED":"DONE","BLOCKED":"BLOCKED"}.get(x["status"],x["status"])
         for n,x in enumerate(after["history"],1):x["id"]="history-%03d"%n
         after["portfolio"]={"readiness":{"state":"NOT_DECIDED","rationale":"","updatedAt":""},"storageLocation":""};after["skills"]=_skills();after["prospects"]=[];_v3(after);_atomic_write(state_path(root),after);return after
     except Exception as e:raise EngineError("schema migration failed: %s. Canonical state was not changed."%e)
+def migrate_v3_to_v4(root):
+    before=read(root)
+    if before.get("schemaVersion")==4:return before
+    try:
+        _v3(before);after=copy.deepcopy(before);after["schemaVersion"]=4
+        for x in after["tasks"]:x["status"]={"TODO":"NOT_STARTED","DONE":"COMPLETED","BLOCKED":"BLOCKED"}[x["status"]]
+        _v4(after);_atomic_write(state_path(root),after);return after
+    except Exception as e:raise EngineError("schema migration failed: %s. Canonical state was not changed."%e)
+def migrate_to_v4(root):
+    current=read(root)
+    if current.get("schemaVersion")==2:current=migrate_v2_to_v3(root)
+    return migrate_v3_to_v4(root) if current.get("schemaVersion")==3 else current
 def _task_by(s,i):
     x=next((x for x in s["tasks"] if x["id"]==i),None)
     if not x:raise ValueError("unknown task")
@@ -224,7 +264,7 @@ def add_task(root,revision,title,phase,due="",notes=""):
     return mutate(root,revision,"TASK_ADDED",{"title":title},f)
 def update_task(root,revision,task_id,status,due="",notes="",blocker=""):
     def f(s):
-        x=_task_by(s,task_id);status2=_text(status,"task status",True).upper();x.update({"status":status2,"due":_date(due,"task due date"),"notes":_text(notes,"task notes"),"blocker":_text(blocker,"task blocker") if status2=="BLOCKED" else "","completedAt":timestamp() if status2=="DONE" else ""});_task_valid(x,[p["id"] for p in PHASES])
+        x=_task_by(s,task_id);status2=_text(status,"task status",True).upper();x.update({"status":status2,"due":_date(due,"task due date"),"notes":_text(notes,"task notes"),"blocker":_text(blocker,"task blocker") if status2=="BLOCKED" else "","completedAt":x["completedAt"] or timestamp() if status2=="COMPLETED" else ""});_task_valid(x,[p["id"] for p in PHASES])
     return mutate(root,revision,"TASK_UPDATED",{"taskId":task_id,"newState":status},f)
 def delete_task(root,revision,task_id):
     def f(s):
@@ -242,14 +282,16 @@ def seed_relaunch_guidance(root,revision):
                 s["tasks"].append(_task(_next(s["tasks"],"task"),title,phase,notes=notes));titles.add(title)
     return mutate(root,revision,"RELAUNCH_GUIDANCE_SEEDED",{"recoveredTaskCount":len(RECOVERED_TASKS)},f)
 def next_tasks(s,limit=3,today=None):
-    _require(s);today=today or datetime.date.today().isoformat();xs=[(n,x) for n,x in enumerate(s["tasks"]) if x["status"]=="TODO"]
+    _require(s);today=today or datetime.date.today().isoformat();xs=[(n,x) for n,x in enumerate(s["tasks"]) if x["status"] in {"NOT_STARTED","IN_PROGRESS"}]
     return [x for _,x in sorted(xs,key=lambda z:(0,z[1]["due"],z[0]) if z[1]["due"] and z[1]["due"]<today else (1,z[1]["due"],z[0]) if z[1]["due"] else (2,"",z[0]))[:limit]]
 def task_progress(s):
-    _require(s); result={"completed":sum(x["status"]=="DONE" for x in s["tasks"]),"total":len(s["tasks"]),"phases":[]}
+    _require(s); result={"completed":sum(x["status"]=="COMPLETED" for x in s["tasks"]),"total":len(s["tasks"]),"phases":[]}
     for phase in PHASES:
         tasks=[x for x in s["tasks"] if x["phase"]==phase["id"]]
-        result["phases"].append({"id":phase["id"],"completed":sum(x["status"]=="DONE" for x in tasks),"total":len(tasks)})
+        result["phases"].append({"id":phase["id"],"completed":sum(x["status"]=="COMPLETED" for x in tasks),"total":len(tasks)})
     return result
+def task_is_overdue(task,today=None):
+    return bool(task["due"]) and task["due"]<(today or datetime.date.today().isoformat()) and task["status"]!="COMPLETED"
 def new_shoot(i,title,purpose,style,subject="",planned_date="",delivery_deadline=""):
     return {"id":_text(i,"shoot id",True,80),"title":_text(title,"shoot title",True,200),"purpose":_text(purpose,"shoot purpose",True).upper(),"style":_text(style,"photography style",True).upper(),"subject":_text(subject,"subject"),"plannedDate":_date(planned_date,"planned shoot date"),"actualDate":"","location":"","objective":"","brief":"","consentStatus":"UNKNOWN","portfolioPermission":"UNKNOWN","promisedImages":0,"deliveryDeadline":_date(delivery_deadline,"delivery deadline"),"actualDeliveryDate":"","stage":"PLANNED","blockers":"","notes":"","references":[],"culling":{"total":0,"reject":0,"pick":0,"stars2":0,"stars3":0,"stars4":0,"stars5":0,"passes":{k:{"minutes":0,"completedAt":""} for k in ("technical","comparison","story")},"notes":"","proposedChange":""},"finishedImages":0,"deliveryStatus":"NOT_STARTED","testimonialStatus":"NOT_REQUESTED","portfolioSelections":0,"deliveryOverride":None}
 def _shoot(s,i):
@@ -361,4 +403,4 @@ def delete_history_entry(root,revision,i):
         s["history"].remove(x)
     return mutate(root,revision,"HISTORY_DELETED",{"historyId":i},f,False)
 def clear_history(root,revision):return mutate(root,revision,"HISTORY_CLEARED",{},lambda s:s["history"].clear(),False)
-def backup_json(s):_require(s);_v3(s);return json.dumps(s,indent=2,sort_keys=True)+"\n"
+def backup_json(s):_require(s);_v4(s);return json.dumps(s,indent=2,sort_keys=True)+"\n"
