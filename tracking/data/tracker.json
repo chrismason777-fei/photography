@@ -62,6 +62,13 @@
       "newState": "BLOCKED",
       "recordedAt": "2026-10-12T15:21:57Z",
       "taskId": "software-evaluate-photoshop-alternatives"
+    },
+    {
+      "actor": "PHOTOGRAPHER",
+      "eventType": "TASK_ADDED",
+      "id": "history-009",
+      "recordedAt": "2026-10-12T15:34:24Z",
+      "title": "Resurrect the corporate website I created"
     }
   ],
   "portfolio": {
@@ -112,7 +119,7 @@
       "status": "NEW"
     }
   ],
-  "revision": 19,
+  "revision": 20,
   "schemaVersion": 4,
   "shoots": [],
   "skills": {
@@ -622,6 +629,18 @@
       "shootId": "",
       "status": "IN_PROGRESS",
       "title": "Rework existing system for editing photographs",
+      "workflowStep": ""
+    },
+    {
+      "blocker": "",
+      "completedAt": "",
+      "due": "",
+      "id": "task-008",
+      "notes": "Have to locate it as it hasn't been used for ages long time",
+      "phase": "portfolio",
+      "shootId": "",
+      "status": "NOT_STARTED",
+      "title": "Resurrect the corporate website I created",
       "workflowStep": ""
     }
   ]
