@@ -146,7 +146,7 @@ def task_edit(s,task_id):
     t=next((x for x in s["tasks"] if x["id"]==task_id),None)
     if not t:raise ValueError("unknown task")
     delete="<p><a class=secondary href='/task/delete?id=%s'>Delete task</a></p>"%quote(task_id) if not (t["workflowStep"]=="SELECT_IMAGES" and t["shootId"]) else "<p class=muted>This generated selection task is protected while its shoot exists.</p>"
-    return "<p><a href='/plan#phase-%s'>← Back to Plan</a></p><section class='panel wide'><h2>%s</h2><form method=post action=/task/save class=form-grid>%s<input type=hidden name=id value='%s'><label>Due date<input type=date name=due value='%s'></label><label>Status<select name=status>%s</select></label><label class=full>Notes<textarea name=notes>%s</textarea></label><label class=full>Blocker reason<span class=help>Required when status is Blocked.</span><textarea name=blocker>%s</textarea></label><div><button>Save task</button></div></form>%s</section>"%(esc(t["phase"]),esc(t["title"]),revision(s),esc(t["id"]),esc(t["due"]),"".join(option(v,t["status"]) for v in ("NOT_STARTED","IN_PROGRESS","COMPLETED","BLOCKED")),esc(t["notes"]),esc(t["blocker"]),delete)
+    return "<p><a href='/plan#phase-%s'>← Back to Plan</a></p><section class='panel wide'><h2>%s</h2><form method=post action=/task/save class=form-grid>%s<input type=hidden name=id value='%s'><label class=full>Task name<input name=title value='%s' required></label><label>Due date<input type=date name=due value='%s'></label><label>Status<select name=status>%s</select></label><label class=full>Notes<textarea name=notes>%s</textarea></label><label class=full>Blocker reason<span class=help>Required when status is Blocked.</span><textarea name=blocker>%s</textarea></label><div><button>Save task</button> <a class=secondary href='/plan#phase-%s'>Cancel</a></div></form>%s</section>"%(esc(t["phase"]),esc(t["title"]),revision(s),esc(t["id"]),esc(t["title"]),esc(t["due"]),"".join(option(v,t["status"]) for v in ("NOT_STARTED","IN_PROGRESS","COMPLETED","BLOCKED")),esc(t["notes"]),esc(t["blocker"]),esc(t["phase"]),delete)
 def task_delete(s,task_id):
     t=next((x for x in s["tasks"] if x["id"]==task_id),None)
     if not t:raise ValueError("unknown task")
@@ -231,7 +231,7 @@ class App(BaseHTTPRequestHandler):
             f=self._form();rev=int(f["revision"])
             if path=="/task/add":engine.add_task(self.server.data_root,rev,f["title"],f["phase"],f.get("due",""),f.get("notes",""))
             elif path=="/task/save":
-                current=engine.read(self.server.data_root);target="/plan#phase-"+next(x["phase"] for x in current["tasks"] if x["id"]==f["id"]);engine.update_task(self.server.data_root,rev,f["id"],f["status"],f.get("due",""),f.get("notes",""),f.get("blocker",""))
+                current=engine.read(self.server.data_root);target="/plan#phase-"+next(x["phase"] for x in current["tasks"] if x["id"]==f["id"]);engine.update_task(self.server.data_root,rev,f["id"],f["status"],f.get("due",""),f.get("notes",""),f.get("blocker",""),f.get("title"))
             elif path=="/task/delete":engine.delete_task(self.server.data_root,rev,f["id"])
             elif path=="/shoot/add":engine.create_shoot(self.server.data_root,rev,f["title"],f["purpose"],f["style"],f.get("plannedDate",""),f.get("notes",""))
             elif path=="/shoot/delete":engine.delete_shoot(self.server.data_root,rev,f["id"])

@@ -68,6 +68,18 @@ class EngineFoundationTests(unittest.TestCase):
         self.assertEqual(("NOT_STARTED", ""), tuple(self.state()["tasks"][-1][k] for k in ("status", "completedAt")))
         with self.assertRaises(engine.EngineError):engine.update_task(self.root,state["revision"],task["id"],"BLOCKED")
         engine.delete_task(self.root, state["revision"], task["id"]); self.assertNotIn(task["id"], [x["id"] for x in self.state()["tasks"]])
+    def test_task_rename_validates_and_preserves_identity_and_metadata(self):
+        s=engine.update_task(self.root,1,"backup-catalogue","BLOCKED","2026-10-12","kept notes","waiting")
+        before=copy.deepcopy(next(x for x in s["tasks"] if x["id"]=="backup-catalogue"))
+        s=engine.update_task(self.root,s["revision"],before["id"],before["status"],before["due"],before["notes"],before["blocker"],"  Renamed task  ")
+        after=next(x for x in s["tasks"] if x["id"]==before["id"])
+        self.assertEqual("Renamed task",after["title"]);self.assertEqual(before["id"],after["id"])
+        self.assertEqual({k:v for k,v in before.items() if k!="title"},{k:v for k,v in after.items() if k!="title"})
+        self.assertEqual(after,next(x for x in engine.read(self.root)["tasks"] if x["id"]==before["id"]))
+        unchanged=engine.read(self.root)
+        for title in ("","   "):
+            with self.assertRaises(engine.EngineError):engine.update_task(self.root,unchanged["revision"],before["id"],before["status"],before["due"],before["notes"],before["blocker"],title)
+            self.assertEqual(unchanged,engine.read(self.root))
     def test_statuses_progress_and_overdue(self):
         s=self.state();task=s["tasks"][0]
         for status in ("IN_PROGRESS","COMPLETED","NOT_STARTED","BLOCKED"):
@@ -189,6 +201,15 @@ class HTTPAndCLITests(unittest.TestCase):
         request = Request(self.base + "/task/save", data=urlencode({"revision":"1", "id":"backup-catalogue", "status":"IN_PROGRESS", "due":"", "notes":"", "blocker":""}).encode(), method="POST", headers={"Content-Type":"application/x-www-form-urlencoded"})
         with urlopen(request): pass
         self.assertEqual("IN_PROGRESS", next(x for x in engine.read(self.root)["tasks"] if x["id"] == "backup-catalogue")["status"])
+    def test_task_edit_renames_and_cancel_does_not_mutate(self):
+        before=engine.read(self.root);task=next(x for x in before["tasks"] if x["id"]=="backup-catalogue")
+        with urlopen(self.base+"/task/edit?id="+task["id"]) as r:edit=r.read().decode()
+        self.assertIn("name=title value='Back up Lightroom catalogue' required",edit);self.assertIn("href='/plan#phase-workflow'>Cancel",edit);self.assertEqual(before,engine.read(self.root))
+        body=urlencode({"revision":str(before["revision"]),"id":task["id"],"title":"  Renamed catalogue task  ","status":task["status"],"due":task["due"],"notes":task["notes"],"blocker":task["blocker"]}).encode()
+        c=http.client.HTTPConnection("127.0.0.1",self.httpd.server_port);c.request("POST","/task/save",body=body,headers={"Host":"127.0.0.1:%s"%self.httpd.server_port,"Content-Type":"application/x-www-form-urlencoded"});response=c.getresponse();self.assertEqual(303,response.status);self.assertEqual("/plan?message=Saved#phase-workflow",response.getheader("Location"));c.close()
+        saved=next(x for x in engine.read(self.root)["tasks"] if x["id"]==task["id"]);self.assertEqual("Renamed catalogue task",saved["title"]);self.assertEqual(task["id"],saved["id"])
+        with urlopen(self.base+"/plan#phase-workflow") as r:plan=r.read().decode()
+        self.assertIn("Renamed catalogue task",plan);self.assertIn("details.open=true",plan)
     def test_task_edit_returns_to_its_persisted_phase(self):
         s=engine.add_task(self.root,1,"Operations task","operations")
         task_phases={"backup-catalogue":"workflow","portfolio-consistency":"portfolio","positioning":"client_system","task-001":"operations","software-evaluate-lightroom-alternatives":"software_transition"}

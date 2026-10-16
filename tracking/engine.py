@@ -262,9 +262,9 @@ def add_task(root,revision,title,phase,due="",notes=""):
         if phase not in [x["id"] for x in PHASES]:raise ValueError("invalid task phase")
         s["tasks"].append(_task(_next(s["tasks"],"task"),title,phase,due,notes))
     return mutate(root,revision,"TASK_ADDED",{"title":title},f)
-def update_task(root,revision,task_id,status,due="",notes="",blocker=""):
+def update_task(root,revision,task_id,status,due="",notes="",blocker="",title=None):
     def f(s):
-        x=_task_by(s,task_id);status2=_text(status,"task status",True).upper();x.update({"status":status2,"due":_date(due,"task due date"),"notes":_text(notes,"task notes"),"blocker":_text(blocker,"task blocker") if status2=="BLOCKED" else "","completedAt":x["completedAt"] or timestamp() if status2=="COMPLETED" else ""});_task_valid(x,[p["id"] for p in PHASES])
+        x=_task_by(s,task_id);status2=_text(status,"task status",True).upper();x.update({"title":_text(title,"task title",True,500) if title is not None else x["title"],"status":status2,"due":_date(due,"task due date"),"notes":_text(notes,"task notes"),"blocker":_text(blocker,"task blocker") if status2=="BLOCKED" else "","completedAt":x["completedAt"] or timestamp() if status2=="COMPLETED" else ""});_task_valid(x,[p["id"] for p in PHASES])
     return mutate(root,revision,"TASK_UPDATED",{"taskId":task_id,"newState":status},f)
 def delete_task(root,revision,task_id):
     def f(s):

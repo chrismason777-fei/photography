@@ -21,4 +21,22 @@ python3 server.py
 python3 -m unittest discover -v
 ```
 
-The macOS LaunchAgent runs the same directory and data root on port 8769. Keep backup copies of the data root before manual recovery work.
+## Start automatically on a Mac
+
+After copying or syncing this `tracking` folder to a Mac, install its local
+login service from that copy:
+
+```sh
+cd /path/to/photography/tracking
+./launchd/install-launch-agent.sh
+```
+
+The installer resolves the current folder path, validates `data/tracker.json`,
+and replaces only this tracker’s LaunchAgent. The tracker is then available at
+http://localhost:8769 on that Mac. Its logs are in
+`~/Library/Logs/PortraitPhotographyTracking/`.
+
+The server deliberately listens only on localhost. Run one instance per Mac;
+do not run two instances against the same synced `tracker.json` at once, since
+sync tools do not provide database-style concurrent-write coordination. Keep
+backup copies of the data root before manual recovery work.

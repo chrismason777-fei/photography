@@ -69,6 +69,30 @@
       "id": "history-009",
       "recordedAt": "2026-10-12T15:34:24Z",
       "title": "Resurrect the corporate website I created"
+    },
+    {
+      "actor": "PHOTOGRAPHER",
+      "eventType": "TASK_UPDATED",
+      "id": "history-010",
+      "newState": "COMPLETED",
+      "recordedAt": "2026-10-13T08:50:15Z",
+      "taskId": "backup-catalogue"
+    },
+    {
+      "actor": "PHOTOGRAPHER",
+      "eventType": "TASK_UPDATED",
+      "id": "history-011",
+      "newState": "NOT_STARTED",
+      "recordedAt": "2026-10-15T04:01:06Z",
+      "taskId": "software-decide-adobe-cancellation"
+    },
+    {
+      "actor": "PHOTOGRAPHER",
+      "eventType": "TASK_UPDATED",
+      "id": "history-012",
+      "newState": "IN_PROGRESS",
+      "recordedAt": "2026-10-15T04:02:22Z",
+      "taskId": "software-evaluate-lightroom-alternatives"
     }
   ],
   "portfolio": {
@@ -119,7 +143,7 @@
       "status": "NEW"
     }
   ],
-  "revision": 20,
+  "revision": 23,
   "schemaVersion": 4,
   "shoots": [],
   "skills": {
@@ -321,13 +345,13 @@
   "tasks": [
     {
       "blocker": "",
-      "completedAt": "",
+      "completedAt": "2026-10-13T08:50:15Z",
       "due": "",
       "id": "backup-catalogue",
       "notes": "Create a verified independent copy. Record its storage location and perform a practical recovery or restore check.",
       "phase": "workflow",
       "shootId": "",
-      "status": "NOT_STARTED",
+      "status": "COMPLETED",
       "title": "Back up Lightroom catalogue",
       "workflowStep": ""
     },
@@ -492,7 +516,7 @@
       "completedAt": "",
       "due": "",
       "id": "software-evaluate-lightroom-alternatives",
-      "notes": "Assess RAW processing, catalogue/metadata management, retrieval, culling and existing catalogue continuity.",
+      "notes": "Assess RAW processing, catalogue/metadata management, retrieval, culling and existing catalogue continuity.\r\nlooking at Affinity to begin with to see if it can replace LRC and photoshop",
       "phase": "software_transition",
       "shootId": "",
       "status": "IN_PROGRESS",
@@ -544,7 +568,7 @@
       "phase": "software_transition",
       "shootId": "",
       "status": "NOT_STARTED",
-      "title": "Decide whether Adobe can be cancelled",
+      "title": "Decide whether Adobe is required",
       "workflowStep": ""
     },
     {
