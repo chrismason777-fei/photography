@@ -93,6 +93,38 @@
       "newState": "IN_PROGRESS",
       "recordedAt": "2026-10-15T04:02:22Z",
       "taskId": "software-evaluate-lightroom-alternatives"
+    },
+    {
+      "actor": "PHOTOGRAPHER",
+      "eventType": "TASK_UPDATED",
+      "id": "history-013",
+      "newState": "IN_PROGRESS",
+      "recordedAt": "2026-10-18T07:36:27Z",
+      "taskId": "install-affinity"
+    },
+    {
+      "actor": "PHOTOGRAPHER",
+      "eventType": "TASK_UPDATED",
+      "id": "history-014",
+      "newState": "IN_PROGRESS",
+      "recordedAt": "2026-10-18T07:36:35Z",
+      "taskId": "backup-originals"
+    },
+    {
+      "actor": "PHOTOGRAPHER",
+      "eventType": "TASK_UPDATED",
+      "id": "history-015",
+      "newState": "IN_PROGRESS",
+      "recordedAt": "2026-10-18T07:36:53Z",
+      "taskId": "software-check-catalogue-continuity"
+    },
+    {
+      "actor": "PHOTOGRAPHER",
+      "eventType": "TASK_UPDATED",
+      "id": "history-016",
+      "newState": "NOT_STARTED",
+      "recordedAt": "2026-10-18T07:37:10Z",
+      "taskId": "software-decide-adobe-cancellation"
     }
   ],
   "portfolio": {
@@ -143,7 +175,7 @@
       "status": "NEW"
     }
   ],
-  "revision": 23,
+  "revision": 27,
   "schemaVersion": 4,
   "shoots": [],
   "skills": {
@@ -363,7 +395,7 @@
       "notes": "Create a verified independent copy covering relevant RAW files. Document how the files could be recovered.",
       "phase": "workflow",
       "shootId": "",
-      "status": "NOT_STARTED",
+      "status": "IN_PROGRESS",
       "title": "Back up original photographs",
       "workflowStep": ""
     },
@@ -399,7 +431,7 @@
       "notes": "Confirm practical portrait-editing capabilities and record gaps. Leave broader software decisions to Software Transition.",
       "phase": "workflow",
       "shootId": "",
-      "status": "NOT_STARTED",
+      "status": "IN_PROGRESS",
       "title": "Install and test Affinity",
       "workflowStep": ""
     },
@@ -543,7 +575,7 @@
       "notes": "Preserve access to originals, understand proprietary-edit dependencies and establish an acceptable continuity plan.",
       "phase": "software_transition",
       "shootId": "",
-      "status": "NOT_STARTED",
+      "status": "IN_PROGRESS",
       "title": "Check Lightroom catalogue and editing continuity",
       "workflowStep": ""
     },
@@ -568,7 +600,7 @@
       "phase": "software_transition",
       "shootId": "",
       "status": "NOT_STARTED",
-      "title": "Decide whether Adobe is required",
+      "title": "Decide whether Adobe is still required",
       "workflowStep": ""
     },
     {
