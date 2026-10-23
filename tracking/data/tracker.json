@@ -125,6 +125,46 @@
       "newState": "NOT_STARTED",
       "recordedAt": "2026-10-18T07:37:10Z",
       "taskId": "software-decide-adobe-cancellation"
+    },
+    {
+      "actor": "PHOTOGRAPHER",
+      "eventType": "TASK_UPDATED",
+      "id": "history-017",
+      "newState": "BLOCKED",
+      "recordedAt": "2026-10-21T05:14:03Z",
+      "taskId": "install-affinity"
+    },
+    {
+      "actor": "PHOTOGRAPHER",
+      "eventType": "TASK_UPDATED",
+      "id": "history-018",
+      "newState": "IN_PROGRESS",
+      "recordedAt": "2026-10-21T05:32:59Z",
+      "taskId": "task-008"
+    },
+    {
+      "actor": "PHOTOGRAPHER",
+      "eventType": "TASK_UPDATED",
+      "id": "history-019",
+      "newState": "COMPLETED",
+      "recordedAt": "2026-10-22T07:09:11Z",
+      "taskId": "software-evaluate-lightroom-alternatives"
+    },
+    {
+      "actor": "PHOTOGRAPHER",
+      "eventType": "TASK_UPDATED",
+      "id": "history-020",
+      "newState": "COMPLETED",
+      "recordedAt": "2026-10-22T07:09:32Z",
+      "taskId": "software-check-catalogue-continuity"
+    },
+    {
+      "actor": "PHOTOGRAPHER",
+      "eventType": "TASK_UPDATED",
+      "id": "history-021",
+      "newState": "COMPLETED",
+      "recordedAt": "2026-10-22T07:10:03Z",
+      "taskId": "software-decide-adobe-cancellation"
     }
   ],
   "portfolio": {
@@ -175,7 +215,7 @@
       "status": "NEW"
     }
   ],
-  "revision": 27,
+  "revision": 32,
   "schemaVersion": 4,
   "shoots": [],
   "skills": {
@@ -424,14 +464,14 @@
       "workflowStep": ""
     },
     {
-      "blocker": "",
+      "blocker": "Not required until 2027",
       "completedAt": "",
       "due": "",
       "id": "install-affinity",
       "notes": "Confirm practical portrait-editing capabilities and record gaps. Leave broader software decisions to Software Transition.",
       "phase": "workflow",
       "shootId": "",
-      "status": "IN_PROGRESS",
+      "status": "BLOCKED",
       "title": "Install and test Affinity",
       "workflowStep": ""
     },
@@ -545,13 +585,13 @@
     },
     {
       "blocker": "",
-      "completedAt": "",
+      "completedAt": "2026-10-22T07:09:11Z",
       "due": "",
       "id": "software-evaluate-lightroom-alternatives",
       "notes": "Assess RAW processing, catalogue/metadata management, retrieval, culling and existing catalogue continuity.\r\nlooking at Affinity to begin with to see if it can replace LRC and photoshop",
       "phase": "software_transition",
       "shootId": "",
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "title": "Evaluate free Lightroom Classic alternatives",
       "workflowStep": ""
     },
@@ -569,13 +609,13 @@
     },
     {
       "blocker": "",
-      "completedAt": "",
+      "completedAt": "2026-10-22T07:09:32Z",
       "due": "",
       "id": "software-check-catalogue-continuity",
-      "notes": "Preserve access to originals, understand proprietary-edit dependencies and establish an acceptable continuity plan.",
+      "notes": "Preserve access to originals, understand proprietary-edit dependencies and establish an acceptable continuity plan.\r\n\r\nNeeds subscription before editing can take place",
       "phase": "software_transition",
       "shootId": "",
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "title": "Check Lightroom catalogue and editing continuity",
       "workflowStep": ""
     },
@@ -593,13 +633,13 @@
     },
     {
       "blocker": "",
-      "completedAt": "",
+      "completedAt": "2026-10-22T07:10:03Z",
       "due": "",
       "id": "software-decide-adobe-cancellation",
-      "notes": "Record the decision, unresolved gaps, and continuity and retention arrangements.",
+      "notes": "Record the decision, unresolved gaps, and continuity and retention arrangements.\r\nYes, will use in January.  Affinity will be used for any of the 10% of things that would have been done in photoshop",
       "phase": "software_transition",
       "shootId": "",
-      "status": "NOT_STARTED",
+      "status": "COMPLETED",
       "title": "Decide whether Adobe is still required",
       "workflowStep": ""
     },
@@ -692,10 +732,10 @@
       "completedAt": "",
       "due": "",
       "id": "task-008",
-      "notes": "Have to locate it as it hasn't been used for ages long time",
+      "notes": "https://chrismasonphotography.mypixieset.com",
       "phase": "portfolio",
       "shootId": "",
-      "status": "NOT_STARTED",
+      "status": "IN_PROGRESS",
       "title": "Resurrect the corporate website I created",
       "workflowStep": ""
     }
