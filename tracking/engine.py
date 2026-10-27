@@ -404,6 +404,25 @@ def delete_prospect(root,revision,i):
     return mutate(root,revision,"PROSPECT_DELETED",{"prospectId":i,"summary":"Deleted prospect: "+x["name"]},f)
 def due_prospects(s,today=None):
     _require(s);today=today or datetime.date.today().isoformat();return [x for _,x in sorted(((n,x) for n,x in enumerate(s["prospects"]) if x["status"]!="CLOSED" and x["followUpDate"] and x["followUpDate"]<=today),key=lambda z:(z[1]["followUpDate"],z[0]))]
+
+def due_items(s,today=None):
+    """Minimal read-only projection. Delivery completion uses explicit delivery status."""
+    from zoneinfo import ZoneInfo
+    _require(s)
+    day=today or datetime.datetime.now(ZoneInfo("Asia/Singapore")).date()
+    items=[]
+    def add(record,kind,title,due):
+        try:due_date=datetime.date.fromisoformat(due)
+        except (TypeError,ValueError):return
+        if due_date<=day:items.append({"id":record["id"],"record_type":kind,"title":title,"due_date":due_date.isoformat()})
+    for task in s["tasks"]:
+        if task["status"]!="COMPLETED":add(task,"task",task["title"],task["due"])
+    for prospect in s.get("prospects",[]):
+        if prospect["status"]!="CLOSED":add(prospect,"prospect_follow_up",prospect["name"],prospect["followUpDate"])
+    for shoot in s["shoots"]:
+        if shoot["deliveryStatus"]!="DELIVERED":add(shoot,"shoot_delivery",shoot["title"],shoot["deliveryDeadline"])
+    items.sort(key=lambda item:(item["due_date"],item["record_type"],item["id"]))
+    return {"today":day.isoformat(),"items":items}
 def delete_history_entry(root,revision,i):
     def f(s):
         x=next((x for x in s["history"] if x["id"]==i),None)

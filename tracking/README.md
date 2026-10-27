@@ -1,5 +1,7 @@
 # Portrait Photography Tracker
 
+`GET /api/due-items` provides NSDmenu a minimal read-only projection of tasks, prospect follow-ups and incomplete shoot deliveries due on or before the Singapore calendar date. It returns only ID, record type, title and due date, with no notes or full-record backup. Completion uses task/prospect status and explicit `deliveryStatus`; an archived shoot is not assumed delivered. No records or revisions change during this query.
+
 A private, local, standard-library-only task and shoot tracker for one portrait photographer. It stores no photographs, credentials, URLs, cloud data, or analytics.
 
 `engine.py` owns the versioned JSON state, validation, revisions, history and atomic writes. `server.py` is a localhost-only rendered interface. `portrait_tracking.py` is the semantic CLI. The only operational state is `data/tracker.json`.
