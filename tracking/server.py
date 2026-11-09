@@ -211,7 +211,7 @@ class App(BaseHTTPRequestHandler):
         p=urlparse(self.path);q=parse_qs(p.query)
         try:
             if p.path=="/api/due-items":
-                self._send(200,json.dumps(engine.due_items(engine.read(self.server.data_root))),"application/json; charset=utf-8");return
+                self._send(200,json.dumps(engine.due_items(engine.read(self.server.data_root),days_ahead=int(q.get("days",["0"])[0]))),"application/json; charset=utf-8");return
             if p.path=="/backup/download":
                 s=engine.read(self.server.data_root);name="portrait-photography-backup-%s.json"%datetime.datetime.now(SINGAPORE).date().isoformat()
                 self._send(200,engine.backup_json(s),"application/json; charset=utf-8",(("Content-Disposition",'attachment; filename="%s"'%name),));return

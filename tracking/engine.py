@@ -405,16 +405,18 @@ def delete_prospect(root,revision,i):
 def due_prospects(s,today=None):
     _require(s);today=today or datetime.date.today().isoformat();return [x for _,x in sorted(((n,x) for n,x in enumerate(s["prospects"]) if x["status"]!="CLOSED" and x["followUpDate"] and x["followUpDate"]<=today),key=lambda z:(z[1]["followUpDate"],z[0]))]
 
-def due_items(s,today=None):
+def due_items(s,today=None,days_ahead=0):
     """Minimal read-only projection. Delivery completion uses explicit delivery status."""
     from zoneinfo import ZoneInfo
     _require(s)
     day=today or datetime.datetime.now(ZoneInfo("Asia/Singapore")).date()
+    if not isinstance(days_ahead,int) or not 0<=days_ahead<=7:raise ValueError("days must be between 0 and 7")
+    through=day+datetime.timedelta(days=days_ahead)
     items=[]
     def add(record,kind,title,due):
         try:due_date=datetime.date.fromisoformat(due)
         except (TypeError,ValueError):return
-        if due_date<=day:items.append({"id":record["id"],"record_type":kind,"title":title,"due_date":due_date.isoformat()})
+        if due_date<=through:items.append({"id":record["id"],"record_type":kind,"title":title,"due_date":due_date.isoformat()})
     for task in s["tasks"]:
         if task["status"]!="COMPLETED":add(task,"task",task["title"],task["due"])
     for prospect in s.get("prospects",[]):

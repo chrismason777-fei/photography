@@ -1,6 +1,6 @@
 # Portrait Photography Tracker
 
-`GET /api/due-items` provides NSDmenu a minimal read-only projection of tasks, prospect follow-ups and incomplete shoot deliveries due on or before the Singapore calendar date. It returns only ID, record type, title and due date, with no notes or full-record backup. Completion uses task/prospect status and explicit `deliveryStatus`; an archived shoot is not assumed delivered. No records or revisions change during this query.
+`GET /api/due-items` provides NSDmenu a minimal read-only projection of tasks, prospect follow-ups and incomplete shoot deliveries due on or before the Singapore calendar date. Pass `?days=7` to include outstanding items through seven days ahead. Without that parameter, the endpoint retains its today-and-overdue window. It returns only ID, record type, title and due date, with no notes or full-record backup. Completion uses task/prospect status and explicit `deliveryStatus`; an archived shoot is not assumed delivered. No records or revisions change during this query.
 
 A private, local, standard-library-only task and shoot tracker for one portrait photographer. It stores no photographs, credentials, URLs, cloud data, or analytics.
 
