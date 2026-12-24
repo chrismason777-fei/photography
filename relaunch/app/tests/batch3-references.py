@@ -13,11 +13,11 @@ with sync_playwright() as pw:
    p.locator('#pose-family').select_option(pose['base_pose_family']);p.locator('[data-action=pose][data-id="'+pose['id']+'"]').first.click();p.locator('.individual-pose img').evaluate('(im)=>im.decode()');assert p.locator('.reference-detail h2').inner_text()==pose['name'];assert p.locator('.individual-pose img').evaluate('(im)=>im.naturalWidth>0')
   p.screenshot(path=str(out/('posing-'+mode+'.png')))
  p.get_by_role('button',name='Next pose',exact=True).click();assert p.locator('.reference-detail h2').inner_text()==seed['poses']['poses'][0]['name']
- p.get_by_role('button',name='Lighting Lab',exact=True).click();assert p.locator('.reference-master [data-action=lightStyle]').count()==8
+ p.get_by_role('button',name='Lighting Lab',exact=True).click();assert p.locator('#lab-style option').count()==8
  for style in seed['lighting_styles']:
-  p.locator('[data-action=lightStyle][data-id="'+style['id']+'"]').click();p.locator('.lighting-detail .reference-photo img').evaluate('(im)=>im.decode()')
+  p.locator('#lab-style').select_option(style['id']);p.locator('.lab-target .reference-photo img').evaluate('(im)=>im.decode()')
   for mode in ['home','studio','comparison']:
-   p.locator('[data-action=lightMode][data-id='+mode+']').click();assert p.locator('.lighting-detail svg').count()>0
+   p.locator('.lab-toolbar [data-action=lightMode][data-id='+mode+']').click();assert p.locator('.setup-summary svg').count()>0
  p.screenshot(path=str(out/'lighting-compare.png'));p.get_by_role('button',name='Record your practice',exact=True).click();assert p.locator('[name=activities] option:checked').count()==1;p.get_by_role('button',name='Save',exact=True).click();p.get_by_role('button',name='Open in Virtual Studio',exact=True).click();p.get_by_role('button',name='Load lighting preset',exact=True).click();p.wait_for_function('document.querySelector("iframe")?.contentWindow.studioIntegration');f=p.frames[1];f.wait_for_function('document.querySelector("#preset").value==="low-key"');before=f.evaluate('studioExperiment.configuration()');f.locator('#app-menu').click();p.locator('#nav').get_by_role('button',name='Lighting Lab',exact=True).click();p.get_by_role('button',name='Open in Virtual Studio',exact=True).click();p.get_by_role('button',name='Keep current configuration',exact=True).click();assert f.evaluate('studioExperiment.configuration()')==before;f.locator('#app-menu').click();p.locator('#nav').get_by_role('button',name='Lighting Lab',exact=True).click()
  p.set_viewport_size({'width':820,'height':1180});assert p.evaluate('document.documentElement.scrollWidth<=innerWidth');p.screenshot(path=str(out/'lighting-portrait.png'));p.evaluate('navigator.serviceWorker.ready');p.wait_for_timeout(2500);c.set_offline(True);p.reload();p.wait_for_selector('#nav button');p.get_by_role('button',name='Posing',exact=True).click()
  for pose in seed['poses']['poses']:

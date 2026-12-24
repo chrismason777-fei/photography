@@ -1,0 +1,26 @@
+# Batch 6A — Final visual refinement
+
+Baseline 23de91f1937cc7f82f065e72e80c2b932ae9bb67; version remains 1.5.0. No deployment, network synchronisation, curriculum or persistent schema changes. The internal studio workspace, renderer, controls and simulation maths are unchanged.
+
+## Visible changes
+- Lighting Lab: compact selector and Home/Studio/Compare controls. Initial landscape viewport places a large style-specific target beside one or both equipment arrangements and the transfer differences. Compact legible diagrams show camera, face direction, background and source; they are illustrative, not calibrated. Full instructions, original diagrams, troubleshooting, history and saved records remain in a disclosure below. All eight distinct WebP files/mappings were reviewed; “shared” refers only to the same objective for the paired home/studio setups. Captions now name the individual style and retain AI/unverified caveats.
+- Posing: Quick Reference removes the repeated page heading, enlarges the reference photograph, uses two existing spoken cues and essential body/chin/eyes checks, and retains sequential and suggested-pose actions. Study retains detailed hands, expression, mistakes, corrections and source methods. Selection, presentation and return context are retained. Photographs use contain/original proportions; no crop or asset replacement.
+- Portfolio: larger candidate tiles, prominent selected photograph, viewport-aware height, and secondary assessment/permission details. Enlargement remains available. Validation uses an approved portrait as a private synthetic fixture, never an app screenshot or seeded user candidate. Readiness remains manual.
+- Recipes: compact grid with prominent actual render thumbnails. Essential position, distance, height, modifier, background and status remain visible; detailed configuration is expandable. All management/recall tools remain existing actions.
+- Practice: evidence and narrative are adjacent when a photograph exists. Without one, notes use the available width. Work/difficulty/lesson/next-step hierarchy and independent competence/confidence remain intact.
+- Business: four contextual working areas, selected-record master/detail, pricing calculator only in its relevant area, collapsed category filter and readiness detail. No new business subsystem.
+- Other main views: only a small top-padding reduction was applied outside studio. Planning, learning, Shoot and Backup functionality remains unchanged.
+
+## Evidence and validation
+
+Actual before/after screenshots use 1180×820 Chromium; portrait 820×1180 and narrow 600×900 were checked for horizontal overflow. Compare's transfer summary is asserted within the initial viewport, all eight targets decode, and Quick Reference image area is asserted more than 20% larger than Study. Screenshots were inspected and refined again when the photograph sat too low. Portfolio individual review, multiple actual recipe thumbnails, with-photo/no-photo journal states and all four business areas were captured. Before snapshots come from a preserved copy of the Batch 5 build; fixtures are disposable and imported through the UI.
+
+Existing model suite passed. Studio integration passed recipe creation/recall, mode/layout/navigation, favourites/shortlist, rename/duplicate/delete, photograph persistence, older/current backup restoration, offline Shoot and same-origin application upgrade preservation. Existing operational and reference suites passed after adapting selectors to the visible style selector and expanded evidence panel. Full 17-pose/two-mode and offline image assertions retained. Planning/learning regression covers all six programmes and 48 activities, practice prefill, scheduling and offline reload. No real personal data was inspected or modified.
+
+Test reruns: baseline capture was retried in a fresh session after a restore-preview timing failure; the same validated synthetic fixture was then used successfully for both versions. Existing test interactions now select the style through #lab-style instead of the removed catalogue. Assertions remain enabled; no internal state mutation substitutes for navigation.
+
+## Limits and decisions
+
+Physical iPad Safari testing remains outstanding. Human/model quality and rendering approximations remain unchanged. AI lighting references do not validate actual shadows, output or gear configuration; Rembrandt/loop/butterfly and short/broad are illustrative. Full-length feet/contact, stable-shoulder eye reveal and strict profile replacements remain required as described in ASSET-REPLACEMENT-BRIEFS.md. There is no new photographic validation.
+
+Full secondary lighting material is retained rather than deleted; lengthy instructions can scroll naturally. Business area grouping follows existing record categories and learning relationships. Filters, layout and presentation state do not alter assessment or saved recipes. To reproduce baseline captures, serve a copy of the Batch 5 build at /workspace/batch6a-before-site; `python3 tests/batch6a-visual.py after` validates the current build. It creates a synthetic export fixture outside the repository when absent. Browser evidence is external and excluded from production assets.
