@@ -1,0 +1,338 @@
+[
+  {
+    "id": "P01-A01",
+    "editorial_review": "completed",
+    "photographic_review": "Principle review; approved image caveats remain",
+    "physical_verification": "Required where equipment or subjects are used",
+    "remaining_status": "unvalidated"
+  },
+  {
+    "id": "P01-A02",
+    "editorial_review": "completed",
+    "photographic_review": "Principle review; approved image caveats remain",
+    "physical_verification": "Required where equipment or subjects are used",
+    "remaining_status": "unvalidated"
+  },
+  {
+    "id": "P01-A03",
+    "editorial_review": "completed",
+    "photographic_review": "Principle review; approved image caveats remain",
+    "physical_verification": "Required where equipment or subjects are used",
+    "remaining_status": "unvalidated"
+  },
+  {
+    "id": "P01-A04",
+    "editorial_review": "completed",
+    "photographic_review": "Principle review; approved image caveats remain",
+    "physical_verification": "Required where equipment or subjects are used",
+    "remaining_status": "unvalidated"
+  },
+  {
+    "id": "P01-A05",
+    "editorial_review": "completed",
+    "photographic_review": "Principle review; approved image caveats remain",
+    "physical_verification": "Required where equipment or subjects are used",
+    "remaining_status": "unvalidated"
+  },
+  {
+    "id": "P01-A06",
+    "editorial_review": "completed",
+    "photographic_review": "Principle review; approved image caveats remain",
+    "physical_verification": "Required where equipment or subjects are used",
+    "remaining_status": "unvalidated"
+  },
+  {
+    "id": "P01-A07",
+    "editorial_review": "completed",
+    "photographic_review": "Principle review; approved image caveats remain",
+    "physical_verification": "Required where equipment or subjects are used",
+    "remaining_status": "unvalidated"
+  },
+  {
+    "id": "P02-A01",
+    "editorial_review": "completed",
+    "photographic_review": "Principle review; approved image caveats remain",
+    "physical_verification": "Required where equipment or subjects are used",
+    "remaining_status": "requires_equipment_verification"
+  },
+  {
+    "id": "P02-A02",
+    "editorial_review": "completed",
+    "photographic_review": "Principle review; approved image caveats remain",
+    "physical_verification": "Required where equipment or subjects are used",
+    "remaining_status": "unvalidated"
+  },
+  {
+    "id": "P02-A03",
+    "editorial_review": "completed",
+    "photographic_review": "Principle review; approved image caveats remain",
+    "physical_verification": "Required where equipment or subjects are used",
+    "remaining_status": "requires_equipment_verification"
+  },
+  {
+    "id": "P02-A04",
+    "editorial_review": "completed",
+    "photographic_review": "Principle review; approved image caveats remain",
+    "physical_verification": "Required where equipment or subjects are used",
+    "remaining_status": "requires_equipment_verification"
+  },
+  {
+    "id": "P02-A05",
+    "editorial_review": "completed",
+    "photographic_review": "Principle review; approved image caveats remain",
+    "physical_verification": "Required where equipment or subjects are used",
+    "remaining_status": "unvalidated"
+  },
+  {
+    "id": "P03-A01",
+    "editorial_review": "completed",
+    "photographic_review": "Principle review; approved image caveats remain",
+    "physical_verification": "Required where equipment or subjects are used",
+    "remaining_status": "requires_equipment_verification"
+  },
+  {
+    "id": "P03-A02",
+    "editorial_review": "completed",
+    "photographic_review": "Principle review; approved image caveats remain",
+    "physical_verification": "Required where equipment or subjects are used",
+    "remaining_status": "requires_equipment_verification"
+  },
+  {
+    "id": "P03-A03",
+    "editorial_review": "completed",
+    "photographic_review": "Principle review; approved image caveats remain",
+    "physical_verification": "Required where equipment or subjects are used",
+    "remaining_status": "requires_equipment_verification"
+  },
+  {
+    "id": "P03-A04",
+    "editorial_review": "completed",
+    "photographic_review": "Principle review; approved image caveats remain",
+    "physical_verification": "Required where equipment or subjects are used",
+    "remaining_status": "unvalidated"
+  },
+  {
+    "id": "P03-A05",
+    "editorial_review": "completed",
+    "photographic_review": "Principle review; approved image caveats remain",
+    "physical_verification": "Required where equipment or subjects are used",
+    "remaining_status": "unvalidated"
+  },
+  {
+    "id": "P03-A06",
+    "editorial_review": "completed",
+    "photographic_review": "Principle review; approved image caveats remain",
+    "physical_verification": "Required where equipment or subjects are used",
+    "remaining_status": "requires_external_research"
+  },
+  {
+    "id": "P03-A07",
+    "editorial_review": "completed",
+    "photographic_review": "Principle review; approved image caveats remain",
+    "physical_verification": "Required where equipment or subjects are used",
+    "remaining_status": "requires_equipment_verification"
+  },
+  {
+    "id": "P04-A01",
+    "editorial_review": "completed",
+    "photographic_review": "Principle review; approved image caveats remain",
+    "physical_verification": "Required where equipment or subjects are used",
+    "remaining_status": "unvalidated"
+  },
+  {
+    "id": "P04-A02",
+    "editorial_review": "completed",
+    "photographic_review": "Principle review; approved image caveats remain",
+    "physical_verification": "Required where equipment or subjects are used",
+    "remaining_status": "unvalidated"
+  },
+  {
+    "id": "P04-A03",
+    "editorial_review": "completed",
+    "photographic_review": "Principle review; approved image caveats remain",
+    "physical_verification": "Required where equipment or subjects are used",
+    "remaining_status": "unvalidated"
+  },
+  {
+    "id": "P04-A04",
+    "editorial_review": "completed",
+    "photographic_review": "Principle review; approved image caveats remain",
+    "physical_verification": "Required where equipment or subjects are used",
+    "remaining_status": "unvalidated"
+  },
+  {
+    "id": "P04-A05",
+    "editorial_review": "completed",
+    "photographic_review": "Principle review; approved image caveats remain",
+    "physical_verification": "Required where equipment or subjects are used",
+    "remaining_status": "unvalidated"
+  },
+  {
+    "id": "P05-A01",
+    "editorial_review": "completed",
+    "photographic_review": "Principle review; approved image caveats remain",
+    "physical_verification": "Required where equipment or subjects are used",
+    "remaining_status": "requires_image_validation"
+  },
+  {
+    "id": "P05-A02",
+    "editorial_review": "completed",
+    "photographic_review": "Principle review; approved image caveats remain",
+    "physical_verification": "Required where equipment or subjects are used",
+    "remaining_status": "requires_image_validation"
+  },
+  {
+    "id": "P05-A03",
+    "editorial_review": "completed",
+    "photographic_review": "Principle review; approved image caveats remain",
+    "physical_verification": "Required where equipment or subjects are used",
+    "remaining_status": "requires_image_validation"
+  },
+  {
+    "id": "P05-A04",
+    "editorial_review": "completed",
+    "photographic_review": "Principle review; approved image caveats remain",
+    "physical_verification": "Required where equipment or subjects are used",
+    "remaining_status": "requires_image_validation"
+  },
+  {
+    "id": "P05-A05",
+    "editorial_review": "completed",
+    "photographic_review": "Principle review; approved image caveats remain",
+    "physical_verification": "Required where equipment or subjects are used",
+    "remaining_status": "requires_software_verification"
+  },
+  {
+    "id": "P05-A06",
+    "editorial_review": "completed",
+    "photographic_review": "Principle review; approved image caveats remain",
+    "physical_verification": "Required where equipment or subjects are used",
+    "remaining_status": "requires_image_validation"
+  },
+  {
+    "id": "P05-A07",
+    "editorial_review": "completed",
+    "photographic_review": "Principle review; approved image caveats remain",
+    "physical_verification": "Required where equipment or subjects are used",
+    "remaining_status": "requires_image_validation"
+  },
+  {
+    "id": "P05-A08",
+    "editorial_review": "completed",
+    "photographic_review": "Principle review; approved image caveats remain",
+    "physical_verification": "Required where equipment or subjects are used",
+    "remaining_status": "requires_image_validation"
+  },
+  {
+    "id": "P06-A01",
+    "editorial_review": "completed",
+    "photographic_review": "Principle review; approved image caveats remain",
+    "physical_verification": "Required where equipment or subjects are used",
+    "remaining_status": "requires_external_research"
+  },
+  {
+    "id": "P06-A02",
+    "editorial_review": "completed",
+    "photographic_review": "Principle review; approved image caveats remain",
+    "physical_verification": "Required where equipment or subjects are used",
+    "remaining_status": "requires_external_research"
+  },
+  {
+    "id": "P06-A03",
+    "editorial_review": "completed",
+    "photographic_review": "Principle review; approved image caveats remain",
+    "physical_verification": "Required where equipment or subjects are used",
+    "remaining_status": "unvalidated"
+  },
+  {
+    "id": "P06-A04",
+    "editorial_review": "completed",
+    "photographic_review": "Principle review; approved image caveats remain",
+    "physical_verification": "Required where equipment or subjects are used",
+    "remaining_status": "requires_external_research"
+  },
+  {
+    "id": "P06-A05",
+    "editorial_review": "completed",
+    "photographic_review": "Principle review; approved image caveats remain",
+    "physical_verification": "Required where equipment or subjects are used",
+    "remaining_status": "requires_external_research"
+  },
+  {
+    "id": "P06-A06",
+    "editorial_review": "completed",
+    "photographic_review": "Principle review; approved image caveats remain",
+    "physical_verification": "Required where equipment or subjects are used",
+    "remaining_status": "requires_external_research"
+  },
+  {
+    "id": "P06-A07",
+    "editorial_review": "completed",
+    "photographic_review": "Principle review; approved image caveats remain",
+    "physical_verification": "Required where equipment or subjects are used",
+    "remaining_status": "requires_external_research"
+  },
+  {
+    "id": "P03-MC-REMBRANDT",
+    "editorial_review": "completed",
+    "photographic_review": "Principle review; approved image caveats remain",
+    "physical_verification": "Required where equipment or subjects are used",
+    "remaining_status": "requires_equipment_verification"
+  },
+  {
+    "id": "P03-MC-LOOP",
+    "editorial_review": "completed",
+    "photographic_review": "Principle review; approved image caveats remain",
+    "physical_verification": "Required where equipment or subjects are used",
+    "remaining_status": "requires_equipment_verification"
+  },
+  {
+    "id": "P03-MC-BUTTERFLY",
+    "editorial_review": "completed",
+    "photographic_review": "Principle review; approved image caveats remain",
+    "physical_verification": "Required where equipment or subjects are used",
+    "remaining_status": "requires_equipment_verification"
+  },
+  {
+    "id": "P03-MC-SPLIT",
+    "editorial_review": "completed",
+    "photographic_review": "Principle review; approved image caveats remain",
+    "physical_verification": "Required where equipment or subjects are used",
+    "remaining_status": "requires_equipment_verification"
+  },
+  {
+    "id": "P03-MC-SHORT",
+    "editorial_review": "completed",
+    "photographic_review": "Principle review; approved image caveats remain",
+    "physical_verification": "Required where equipment or subjects are used",
+    "remaining_status": "requires_equipment_verification"
+  },
+  {
+    "id": "P03-MC-BROAD",
+    "editorial_review": "completed",
+    "photographic_review": "Principle review; approved image caveats remain",
+    "physical_verification": "Required where equipment or subjects are used",
+    "remaining_status": "requires_equipment_verification"
+  },
+  {
+    "id": "P03-MC-SOFT-FRONTAL",
+    "editorial_review": "completed",
+    "photographic_review": "Principle review; approved image caveats remain",
+    "physical_verification": "Required where equipment or subjects are used",
+    "remaining_status": "requires_equipment_verification"
+  },
+  {
+    "id": "P03-MC-LOW-KEY",
+    "editorial_review": "completed",
+    "photographic_review": "Principle review; approved image caveats remain",
+    "physical_verification": "Required where equipment or subjects are used",
+    "remaining_status": "requires_equipment_verification"
+  },
+  {
+    "id": "P03-MC-TRANSFER",
+    "editorial_review": "completed",
+    "photographic_review": "Principle review; approved image caveats remain",
+    "physical_verification": "Required where equipment or subjects are used",
+    "remaining_status": "requires_equipment_verification"
+  }
+]
