@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Virtual Portrait Studio · Portrait Relaunch</title
+  ><link rel="stylesheet" href="./studio.css" />
+  <body>
+    <header>
+      <h1>
+        Virtual Portrait Studio
+        <small id="app-version">Portrait Relaunch 1.5.0</small>
+      </h1>
+      <p class="release-line">One virtual softbox · educational approximation · <span id="offline-state" role="status">Checking offline assets…</span></p>
+      <button id="return-context" hidden>Return to activity</button><button id="open-posing">Posing companion</button>
+    </header>
+    <div class="mode-bar" role="group" aria-label="Operating mode">
+      <button data-mode="learn" aria-pressed="true">Learn</button
+      ><button data-mode="experiment" aria-pressed="false">Experiment</button
+      ><button data-mode="shoot" aria-pressed="false">Shoot</button
+      ><span id="mode-purpose">Practise photographic lighting.</span>
+    </div>
+    <main>
+      <section class="workspace">
+<details id="curriculum-reference"><summary>Approved photographic reference and physical practice guidance</summary><div id="reference-content"></div></details>
+        <div class="buttons view-buttons">
+          <button data-view="both">Combined</button
+          ><button data-view="portrait">Portrait</button
+          ><button data-view="perspective">Perspective</button
+          ><button data-view="top">Top</button
+          ><button data-view="side">Side</button
+          ><button data-view="front">Front</button
+          ><button id="reset-view">Reset view</button
+          ><button id="full-portrait">Expand portrait</button>
+        </div>
+        <div id="views">
+          <figure id="portrait">
+            <figcaption>Portrait camera</figcaption>
+            <div class="viewport"></div>
+          </figure>
+          <figure id="studio">
+            <figcaption id="studio-title">Studio inspection</figcaption>
+            <div class="viewport"></div>
+          </figure>
+        </div>
+        <p id="status" role="status">Loading…</p>
+        <pre id="diagnostics" hidden></pre>
+        <details>
+          <summary>Lighting guidance</summary>
+          <p id="guidance"></p>
+        </details>
+      </section>
+      <aside aria-label="Studio controls">
+        <section class="recipe-bar">
+          <label for="recipe-select">Personal recipes</label
+          ><select id="recipe-select">
+            <option value="">Choose a saved recipe</option>
+          </select>
+          <details id="recipe-actions" open><summary>Save / reset recipe</summary><div class="buttons">
+            <button id="recipe-save">Save as new</button
+            ><button id="recipe-reset">Reset saved</button
+            ><button id="recipe-update">Update saved</button
+            ><button id="recipe-library">Library</button>
+            <button id="reset-preset">Reset lighting target</button>
+          </div></details>
+          <div class="shoot-only buttons">
+            <button id="recipe-prev">Previous</button
+            ><button id="recipe-next">Next</button
+            ><label
+              ><input id="shortlist-only" type="checkbox" />Shortlist
+              only</label
+            >
+          </div>
+          <p id="recipe-state" role="status"></p>
+        </section>
+        <label for="preset">Lighting target</label
+        ><select id="preset">
+          <option value="frontal">Soft frontal</option>
+          <option value="rembrandt">Rembrandt</option>
+          <option value="loop">Loop</option>
+          <option value="butterfly">Butterfly</option>
+          <option value="split">Split</option>
+          <option value="short">Short</option>
+          <option value="broad">Broad</option>
+          <option value="low-key">Low-key</option></select>
+        <div class="primary-controls">
+          <div class="primary-control"><label for="sweep"
+            >Position around subject <output id="sweep-value"></output></label
+          ><input
+            id="sweep"
+            type="range"
+            min="-140"
+            max="140"
+            step="1"
+            value="8"
+          /></div><div class="primary-control"><label for="raise"
+            >Height relative to eyes · cm
+            <output id="raise-value"></output></label
+          ><input
+            id="raise"
+            type="range"
+            min="-65"
+            max="135"
+            step="1"
+            value="27"
+          /></div><div class="primary-control"><label for="reach"
+            >Distance from face · metres
+            <output id="reach-value"></output></label
+          ><input
+            id="reach"
+            type="range"
+            min="0.3"
+            max="3"
+            step="0.01"
+            value="1.1"
+          /></div><div class="primary-control"><label for="power"
+            >Relative light power <output id="power-value"></output></label
+          ><input
+            id="power"
+            type="range"
+            min="0.05"
+            max="2"
+            step="0.01"
+            value="0.9"
+          /></div>
+        </div>
+        <p id="measurements" class="hint"></p>
+        <details class="secondary-group" id="equipment-group">
+          <summary>Equipment</summary>
+          <label for="width"
+            >Softbox width · metres <output id="width-value"></output></label
+          ><input
+            id="width"
+            type="range"
+            min="0.1"
+            max="2.4"
+            step="0.01"
+            value="0.65"
+          /><label for="height"
+            >Softbox height · metres <output id="height-value"></output></label
+          ><input
+            id="height"
+            type="range"
+            min="0.1"
+            max="2.4"
+            step="0.01"
+            value="0.85"
+          />
+          <p class="hint">
+            Home uses the owned flash, stand and softbox. Recalibrate rented
+            studio strobe output through test frames. Relative simulated output
+            has no direct physical power equivalence.
+          </p>
+        </details>
+        <details>
+          <summary>Light direction and feathering</summary>
+          <label
+            ><input id="auto-aim" type="checkbox" checked /> Follow subject
+            automatically</label
+          ><label
+            >Aim toward<select id="target">
+              <option value="face">Face</option>
+              <option value="body">Upper body</option>
+              <option value="manual">Adjustable target</option>
+            </select></label
+          ><label for="feather-x"
+            >Feather left / right · degrees
+            <output id="feather-x-value"></output></label
+          ><input
+            id="feather-x"
+            type="range"
+            min="-40"
+            max="40"
+            step="1"
+            value="0"
+          /><label for="feather-y"
+            >Feather up / down · degrees
+            <output id="feather-y-value"></output></label
+          ><input
+            id="feather-y"
+            type="range"
+            min="-30"
+            max="30"
+            step="1"
+            value="0"
+          /><label for="target-x"
+            >Target left / right · metres
+            <output id="target-x-value"></output></label
+          ><input
+            id="target-x"
+            type="range"
+            min="-0.4"
+            max="0.4"
+            step="0.01"
+            value="0"
+          /><label for="target-y"
+            >Target height · metres <output id="target-y-value"></output></label
+          ><input
+            id="target-y"
+            type="range"
+            min="1.15"
+            max="1.6"
+            step="0.01"
+            value="1.385"
+          /><button id="aim">Aim at face</button>
+        </details>
+        <details>
+          <summary>Move the light by touch</summary>
+          <p class="hint">
+            Drag the large light marker. These pads move equipment independently
+            of the inspection camera.
+          </p>
+          <div class="pad" id="top-pad" aria-label="Top view positioning pad">
+            <canvas class="pad-map" aria-hidden="true"></canvas
+            ><button aria-label="Drag light in top view" class="pad-handle">
+              Light
+            </button>
+          </div>
+          <div class="pad" id="side-pad" aria-label="Side view positioning pad">
+            <canvas class="pad-map" aria-hidden="true"></canvas
+            ><button aria-label="Drag light in side view" class="pad-handle">
+              Light
+            </button>
+          </div>
+        </details>
+        <details>
+          <summary>Portrait camera</summary>
+          <label for="camera-x"
+            >Camera left / right · metres
+            <output id="camera-x-value"></output></label
+          ><input
+            id="camera-x"
+            type="range"
+            min="-0.5"
+            max="0.5"
+            step="0.01"
+            value="0"
+          /><label for="camera-y"
+            >Camera height · metres <output id="camera-y-value"></output></label
+          ><input
+            id="camera-y"
+            type="range"
+            min="1.15"
+            max="1.7"
+            step="0.01"
+            value="1.39"
+          /><label for="camera-distance"
+            >Camera distance · metres
+            <output id="camera-distance-value"></output></label
+          ><input
+            id="camera-distance"
+            type="range"
+            min="0.55"
+            max="2"
+            step="0.01"
+            value="1.06"
+          /><label for="camera-fov"
+            >Framing · field of view °
+            <output id="camera-fov-value"></output></label
+          ><input
+            id="camera-fov"
+            type="range"
+            min="12"
+            max="40"
+            step="1"
+            value="19"
+          />
+          <p class="hint">
+            Distance changes perspective. Field of view changes framing from the
+            same position.
+          </p>
+          <button id="reset-camera">Reset portrait composition</button
+          ><button id="aim-camera">Aim camera at face</button>
+        </details>
+        <details>
+          <summary>Subject</summary>
+          <label for="head-turn"
+            >Turn face left / right · degrees
+            <output id="head-turn-value"></output></label
+          ><input
+            id="head-turn"
+            type="range"
+            min="-25"
+            max="25"
+            step="1"
+            value="0"
+          /><label for="head-chin"
+            >Raise / lower chin · degrees
+            <output id="head-chin-value"></output></label
+          ><input
+            id="head-chin"
+            type="range"
+            min="-10"
+            max="10"
+            step="1"
+            value="0"
+          /><label for="head-tilt"
+            >Tilt head · degrees <output id="head-tilt-value"></output></label
+          ><input
+            id="head-tilt"
+            type="range"
+            min="-8"
+            max="8"
+            step="1"
+            value="0"
+          />
+          <p class="hint">
+            Limited smooth neck deformation. Extreme turns require a fitted rig.
+          </p>
+        </details>
+        <details>
+          <summary>Exposure and inspection</summary>
+          <label for="exposure"
+            >Render exposure <output id="exposure-value"></output></label
+          ><input
+            id="exposure"
+            type="range"
+            min="0.3"
+            max="2"
+            step="0.01"
+            value="1"
+          /><label for="ambient"
+            >Ambient illumination <output id="ambient-value"></output></label
+          ><input
+            id="ambient"
+            type="range"
+            min="0"
+            max="0.12"
+            step="0.005"
+            value="0.035"
+          /><label
+            >Equipment in inspection<select id="equipment">
+              <option value="normal">Normal</option>
+              <option value="translucent" selected>Translucent</option>
+              <option value="outline">Outlines</option>
+            </select></label
+          ><label
+            >Shadow quality<select id="quality">
+              <option value="1">Centre sample</option>
+              <option value="4" selected>Interactive · 4 samples</option>
+              <option value="9">Detail · 9 samples</option>
+            </select></label
+          ><label
+            ><input id="adaptive" type="checkbox" checked /> Lower resolution
+            during movement</label
+          ><label
+            ><input id="diag" type="checkbox" /> Performance diagnostics</label
+          ><button id="benchmark">Run 3-second movement test</button>
+        </details>
+        <details id="advanced">
+          <summary>Advanced coordinates and rotation</summary>
+          <fieldset>
+            <legend>Position · metres</legend>
+            <div class="numbers" id="position"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Relative angle and distance</legend>
+            <div class="numbers" id="polar"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Manual rotation · automatic aiming off</legend>
+            <div class="numbers" id="modifier"></div>
+          </fieldset>
+          <label
+            ><input id="gizmo" type="checkbox" /> Show technical 3D translation
+            gizmo</label
+          >
+        </details>
+        <details id="background-group" class="secondary-group">
+          <summary>Background</summary>
+          <label
+            >Material colour<select id="background-preset">
+              <option value="#080808">Black</option>
+              <option value="#303030">Dark grey</option>
+              <option value="#696969" selected>Mid grey</option>
+              <option value="#b8b8b8">Light grey</option>
+              <option value="#ffffff">White</option>
+              <option value="custom">Custom colour</option>
+            </select></label
+          ><label
+            >Custom material colour<input
+              id="background-color"
+              type="color"
+              value="#696969" /></label
+          ><label
+            >Distance behind subject · metres
+            <output id="background-distance-value"></output
+            ><input
+              id="background-distance"
+              type="range"
+              min="0.3"
+              max="3"
+              step="0.05"
+              value="1.22"
+          /></label>
+          <p class="hint">
+            Material reflectance and rendered brightness differ. Direct spill
+            and shadows are simulated. Reflected bounce onto the subject is
+            unsupported.
+          </p>
+          <details>
+            <summary>Background exercises</summary>
+            <ol>
+              <li>
+                Keep the light and exposure fixed. Compare white and black
+                materials and observe separation.
+              </li>
+              <li>
+                Keep light and subject fixed. Move the background from 0.4 to 2
+                m. Compare spill and cast shadows.
+              </li>
+              <li>
+                Use white material, aim the light away from the background and
+                increase separation. Observe how white can render grey.
+              </li>
+              <li>
+                Change light height and side angle to move the subject shadow.
+                Increase background distance and compare its edge. No indirect
+                colour bounce is simulated.
+              </li>
+            </ol>
+          </details>
+        </details>
+        <div class="shoot-only">
+          <details>
+            <summary>Recipe reference and practice</summary>
+            <div id="shoot-reference"></div>
+          </details>
+        </div>
+      </aside>
+    </main>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./vendor/build/three.module.js",
+          "three/addons/": "./vendor/examples/jsm/"
+        }
+      }
+    </script>
+    <script type="module">
+      import("./studio.js").catch(
+        (error) =>
+          (document.getElementById("status").textContent =
+            "Studio unavailable. " + error.message),
+      );
+    </script>
+  </body>
+</html>

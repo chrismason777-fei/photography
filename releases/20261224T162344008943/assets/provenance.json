@@ -1,0 +1,199 @@
+{
+  "source_filename": "1-62BACE3A-DEA4-40DA-A47A-7D0B3896E853.png",
+  "source_dimensions": [
+    1536,
+    1024
+  ],
+  "source_sha256": "00b4beeb57d10434d861f96d79195258d40bd98b246aa72f230c5396f04b6b61",
+  "source": "Product Owner-supplied AI-generated photographic reference sheet",
+  "generation_source": "ChatGPT image generation",
+  "subject": "Fictional adult Asian female model",
+  "approval": "Granted by Product Owner",
+  "intended_use": "Educational visual references",
+  "technical_validation": "Illustrative only, not experimental lighting evidence",
+  "processing": "Caption/divider exclusion by cropping original pixels; lossless WebP; no resizing or retouching",
+  "assets": [
+    {
+      "id": "lighting/rembrandt",
+      "file": "assets/lighting/rembrandt.webp",
+      "crop": [
+        2,
+        2,
+        382,
+        281
+      ],
+      "width": 380,
+      "height": 279,
+      "bytes": 88826
+    },
+    {
+      "id": "lighting/loop",
+      "file": "assets/lighting/loop.webp",
+      "crop": [
+        387,
+        2,
+        766,
+        281
+      ],
+      "width": 379,
+      "height": 279,
+      "bytes": 89260
+    },
+    {
+      "id": "lighting/butterfly",
+      "file": "assets/lighting/butterfly.webp",
+      "crop": [
+        773,
+        2,
+        1151,
+        281
+      ],
+      "width": 378,
+      "height": 279,
+      "bytes": 84878
+    },
+    {
+      "id": "lighting/split",
+      "file": "assets/lighting/split.webp",
+      "crop": [
+        1158,
+        2,
+        1534,
+        281
+      ],
+      "width": 376,
+      "height": 279,
+      "bytes": 85880
+    },
+    {
+      "id": "lighting/short",
+      "file": "assets/lighting/short.webp",
+      "crop": [
+        2,
+        367,
+        382,
+        633
+      ],
+      "width": 380,
+      "height": 266,
+      "bytes": 83658
+    },
+    {
+      "id": "lighting/broad",
+      "file": "assets/lighting/broad.webp",
+      "crop": [
+        387,
+        367,
+        766,
+        633
+      ],
+      "width": 379,
+      "height": 266,
+      "bytes": 84428
+    },
+    {
+      "id": "lighting/soft-frontal",
+      "file": "assets/lighting/soft-frontal.webp",
+      "crop": [
+        773,
+        367,
+        1151,
+        633
+      ],
+      "width": 378,
+      "height": 266,
+      "bytes": 85698
+    },
+    {
+      "id": "lighting/low-key",
+      "file": "assets/lighting/low-key.webp",
+      "crop": [
+        1158,
+        367,
+        1534,
+        633
+      ],
+      "width": 376,
+      "height": 266,
+      "bytes": 77698
+    },
+    {
+      "id": "posing/standing",
+      "file": "assets/posing/standing.webp",
+      "crop": [
+        2,
+        728,
+        254,
+        978
+      ],
+      "width": 252,
+      "height": 250,
+      "bytes": 48128
+    },
+    {
+      "id": "posing/stool",
+      "file": "assets/posing/stool.webp",
+      "crop": [
+        261,
+        728,
+        512,
+        978
+      ],
+      "width": 251,
+      "height": 250,
+      "bytes": 52990
+    },
+    {
+      "id": "posing/chair",
+      "file": "assets/posing/chair.webp",
+      "crop": [
+        520,
+        728,
+        766,
+        978
+      ],
+      "width": 246,
+      "height": 250,
+      "bytes": 52630
+    },
+    {
+      "id": "posing/wall",
+      "file": "assets/posing/wall.webp",
+      "crop": [
+        774,
+        728,
+        1023,
+        978
+      ],
+      "width": 249,
+      "height": 250,
+      "bytes": 57128
+    },
+    {
+      "id": "posing/table",
+      "file": "assets/posing/table.webp",
+      "crop": [
+        1031,
+        728,
+        1279,
+        978
+      ],
+      "width": 248,
+      "height": 250,
+      "bytes": 54530
+    },
+    {
+      "id": "posing/close-up",
+      "file": "assets/posing/close-up.webp",
+      "crop": [
+        1288,
+        728,
+        1534,
+        978
+      ],
+      "width": 246,
+      "height": 250,
+      "bytes": 55112
+    }
+  ]
+}
