@@ -21,3 +21,6 @@ body:not(.studio-page) #main .panel{padding:16px;border-radius:10px}
 #editor button.primary{justify-self:end;align-self:end;min-height:44px}
 #modal{max-height:90dvh}#modal h2{font-size:1.35rem}
 @media(max-width:700px){#editor{grid-template-columns:1fr}}
+
+.learning-workspace{display:grid;grid-template-columns:minmax(230px,30%) minmax(0,1fr);gap:22px;margin-top:16px}.activity-master{display:flex;flex-direction:column;gap:6px;max-height:72vh;overflow:auto}.activity-choice{text-align:left;white-space:normal;display:grid;gap:5px;padding:12px}.activity-choice small{display:block;color:var(--muted)}.activity-choice.selected{background:var(--wash);border-color:var(--accent)}.learning-panel{min-width:0}.learning-panel h2{margin-top:0;font-size:1.4rem}.learning-columns{display:grid;grid-template-columns:1fr 1fr;gap:20px}.learning-columns h3{font-size:1rem}.learning-columns ol{padding-left:22px}.learning-panel .reference-photo{max-width:320px}@media(max-width:900px){.learning-workspace{grid-template-columns:1fr}.activity-master{max-height:260px}.learning-columns{grid-template-columns:1fr}}
+.activity-choice{height:auto;min-height:84px;flex-shrink:0;overflow:visible}.learning-workspace{align-items:start}.learning-panel .toolbar{gap:6px;margin:10px 0}.learning-panel .toolbar button{padding:9px 12px}.learning-columns section{margin-bottom:16px}
