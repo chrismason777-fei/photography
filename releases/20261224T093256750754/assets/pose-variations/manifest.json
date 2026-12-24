@@ -1,0 +1,365 @@
+{
+  "source": "ChatGPT-generated fictional model; cropped from a 17-panel reference sheet. Number markers retained to preserve framing.",
+  "poses": [
+    {
+      "number": 1,
+      "pose": "Angled standing base",
+      "filename": "01-angled-standing-base.png",
+      "width": 255,
+      "height": 312,
+      "notes": "Feet not visible; weight shift is illustrative."
+    },
+    {
+      "number": 2,
+      "pose": "Soft folded arms",
+      "filename": "02-soft-folded-arms.png",
+      "width": 253,
+      "height": 312,
+      "notes": "Illustrative AI-generated reference."
+    },
+    {
+      "number": 3,
+      "pose": "Hands at pockets",
+      "filename": "03-hands-at-pockets.png",
+      "width": 252,
+      "height": 312,
+      "notes": "Illustrative AI-generated reference."
+    },
+    {
+      "number": 4,
+      "pose": "Angled stool lean",
+      "filename": "04-angled-stool-lean.png",
+      "width": 252,
+      "height": 312,
+      "notes": "Feet not visible."
+    },
+    {
+      "number": 5,
+      "pose": "Stool chin rest",
+      "filename": "05-stool-chin-rest.png",
+      "width": 252,
+      "height": 312,
+      "notes": "Illustrative AI-generated reference."
+    },
+    {
+      "number": 6,
+      "pose": "Stool side turn",
+      "filename": "06-stool-side-turn.png",
+      "width": 245,
+      "height": 312,
+      "notes": "Feet not visible."
+    },
+    {
+      "number": 7,
+      "pose": "Angled chair base",
+      "filename": "07-angled-chair-base.png",
+      "width": 255,
+      "height": 293,
+      "notes": "Feet not visible."
+    },
+    {
+      "number": 8,
+      "pose": "Chair forward engagement",
+      "filename": "08-chair-forward-engagement.png",
+      "width": 253,
+      "height": 293,
+      "notes": "Hands are loosely joined rather than resting separately on thighs."
+    },
+    {
+      "number": 9,
+      "pose": "Wall lean",
+      "filename": "09-wall-lean.png",
+      "width": 252,
+      "height": 293,
+      "notes": "Feet not visible; wall distance cannot be assessed."
+    },
+    {
+      "number": 10,
+      "pose": "Wall shoulder turn",
+      "filename": "10-wall-shoulder-turn.png",
+      "width": 252,
+      "height": 293,
+      "notes": "Illustrative AI-generated reference."
+    },
+    {
+      "number": 11,
+      "pose": "Table hands",
+      "filename": "11-table-hands.png",
+      "width": 252,
+      "height": 293,
+      "notes": "Hands overlap rather than being separated."
+    },
+    {
+      "number": 12,
+      "pose": "Table thoughtful lean",
+      "filename": "12-table-thoughtful-lean.png",
+      "width": 245,
+      "height": 293,
+      "notes": "Illustrative AI-generated reference."
+    },
+    {
+      "number": 13,
+      "pose": "Angled close portrait",
+      "filename": "13-angled-close-portrait.png",
+      "width": 278,
+      "height": 279,
+      "notes": "Illustrative AI-generated reference."
+    },
+    {
+      "number": 14,
+      "pose": "Lean-in close portrait",
+      "filename": "14-lean-in-close-portrait.png",
+      "width": 277,
+      "height": 279,
+      "notes": "Illustrative AI-generated reference."
+    },
+    {
+      "number": 15,
+      "pose": "Over-shoulder return",
+      "filename": "15-over-shoulder-return.png",
+      "width": 276,
+      "height": 279,
+      "notes": "Illustrative AI-generated reference."
+    },
+    {
+      "number": 16,
+      "pose": "Look-down reveal",
+      "filename": "16-look-down-reveal.png",
+      "width": 395,
+      "height": 279,
+      "notes": "Two-frame expression sequence; shoulder orientation also changes."
+    },
+    {
+      "number": 17,
+      "pose": "Quiet profile",
+      "filename": "17-quiet-profile.png",
+      "width": 283,
+      "height": 279,
+      "notes": "Illustrative AI-generated reference."
+    }
+  ],
+  "provenance": "Product Owner-supplied AI-generated fictional model references; educational illustration, not a verified posing experiment.",
+  "associations": {
+    "POSE-ST-01": {
+      "number": 1,
+      "pose": "Angled standing base",
+      "filename": "01-angled-standing-base.png",
+      "width": 255,
+      "height": 312,
+      "notes": "Feet not visible; weight shift is illustrative.",
+      "id": "POSE-ST-01",
+      "file": "assets/pose-variations/01-angled-standing-base.png",
+      "bytes": 84902,
+      "sha256": "4b340b8d4f96b1bc4f931d3142dabe4c82dd264d85283622b7058429e2bcc4e5",
+      "sequence_frames": 1
+    },
+    "POSE-ST-02": {
+      "number": 2,
+      "pose": "Soft folded arms",
+      "filename": "02-soft-folded-arms.png",
+      "width": 253,
+      "height": 312,
+      "notes": "Illustrative AI-generated reference.",
+      "id": "POSE-ST-02",
+      "file": "assets/pose-variations/02-soft-folded-arms.png",
+      "bytes": 85149,
+      "sha256": "e009f8d928b153d868ac6388d441b98a69f36d6909f0d38cbb06da80bf2ee2b5",
+      "sequence_frames": 1
+    },
+    "POSE-ST-03": {
+      "number": 3,
+      "pose": "Hands at pockets",
+      "filename": "03-hands-at-pockets.png",
+      "width": 252,
+      "height": 312,
+      "notes": "Illustrative AI-generated reference.",
+      "id": "POSE-ST-03",
+      "file": "assets/pose-variations/03-hands-at-pockets.png",
+      "bytes": 88321,
+      "sha256": "1c954ff2b0b0db4af8bb9fdd4677ef96e48a6fd40ebd985e887efae4bb1672be",
+      "sequence_frames": 1
+    },
+    "POSE-SL-01": {
+      "number": 4,
+      "pose": "Angled stool lean",
+      "filename": "04-angled-stool-lean.png",
+      "width": 252,
+      "height": 312,
+      "notes": "Feet not visible.",
+      "id": "POSE-SL-01",
+      "file": "assets/pose-variations/04-angled-stool-lean.png",
+      "bytes": 97601,
+      "sha256": "fd4e009ff108df1f4c84d74c56adaaae3b702b9ba83365532dedc19e3a807a74",
+      "sequence_frames": 1
+    },
+    "POSE-SL-02": {
+      "number": 5,
+      "pose": "Stool chin rest",
+      "filename": "05-stool-chin-rest.png",
+      "width": 252,
+      "height": 312,
+      "notes": "Illustrative AI-generated reference.",
+      "id": "POSE-SL-02",
+      "file": "assets/pose-variations/05-stool-chin-rest.png",
+      "bytes": 94985,
+      "sha256": "33a67ba9768ab34f85fad1f4614861abc3f8f30e6b80d74b6d630c06e33f5b98",
+      "sequence_frames": 1
+    },
+    "POSE-SL-03": {
+      "number": 6,
+      "pose": "Stool side turn",
+      "filename": "06-stool-side-turn.png",
+      "width": 245,
+      "height": 312,
+      "notes": "Feet not visible.",
+      "id": "POSE-SL-03",
+      "file": "assets/pose-variations/06-stool-side-turn.png",
+      "bytes": 90593,
+      "sha256": "0b650f91f2f88f36ea9848f05a62348f320a70e4b83a7064dbe4394f36a3ecf3",
+      "sequence_frames": 1
+    },
+    "POSE-CH-01": {
+      "number": 7,
+      "pose": "Angled chair base",
+      "filename": "07-angled-chair-base.png",
+      "width": 255,
+      "height": 293,
+      "notes": "Feet not visible.",
+      "id": "POSE-CH-01",
+      "file": "assets/pose-variations/07-angled-chair-base.png",
+      "bytes": 95031,
+      "sha256": "63a56cc48d84e9e744e7e327bbf8d5bec7458c20d28656c2a9555341ec28269d",
+      "sequence_frames": 1
+    },
+    "POSE-CH-02": {
+      "number": 8,
+      "pose": "Chair forward engagement",
+      "filename": "08-chair-forward-engagement.png",
+      "width": 253,
+      "height": 293,
+      "notes": "Hands are loosely joined rather than resting separately on thighs.",
+      "id": "POSE-CH-02",
+      "file": "assets/pose-variations/08-chair-forward-engagement.png",
+      "bytes": 96849,
+      "sha256": "2e8b62a5e7d95d33e1aaf417a80bbc2eba3b95fae2352190c04851dd66220beb",
+      "sequence_frames": 1
+    },
+    "POSE-WA-01": {
+      "number": 9,
+      "pose": "Wall lean",
+      "filename": "09-wall-lean.png",
+      "width": 252,
+      "height": 293,
+      "notes": "Feet not visible; wall distance cannot be assessed.",
+      "id": "POSE-WA-01",
+      "file": "assets/pose-variations/09-wall-lean.png",
+      "bytes": 91401,
+      "sha256": "9812eb60bcfd82bc80606d2632836b1e019cd8f0c3863a1a4dd4f23b13bddc47",
+      "sequence_frames": 1
+    },
+    "POSE-WA-02": {
+      "number": 10,
+      "pose": "Wall shoulder turn",
+      "filename": "10-wall-shoulder-turn.png",
+      "width": 252,
+      "height": 293,
+      "notes": "Illustrative AI-generated reference.",
+      "id": "POSE-WA-02",
+      "file": "assets/pose-variations/10-wall-shoulder-turn.png",
+      "bytes": 97426,
+      "sha256": "719edc0d15cc7c5460a778d302048f6d2a8518ba3bdfafa0ae03e7484e95af73",
+      "sequence_frames": 1
+    },
+    "POSE-TB-01": {
+      "number": 11,
+      "pose": "Table hands",
+      "filename": "11-table-hands.png",
+      "width": 252,
+      "height": 293,
+      "notes": "Hands overlap rather than being separated.",
+      "id": "POSE-TB-01",
+      "file": "assets/pose-variations/11-table-hands.png",
+      "bytes": 93829,
+      "sha256": "28ac569cd69f8fe43db8fea680d2488b899eea923f939c1dbd6b88c7023fc2f0",
+      "sequence_frames": 1
+    },
+    "POSE-TB-02": {
+      "number": 12,
+      "pose": "Table thoughtful lean",
+      "filename": "12-table-thoughtful-lean.png",
+      "width": 245,
+      "height": 293,
+      "notes": "Illustrative AI-generated reference.",
+      "id": "POSE-TB-02",
+      "file": "assets/pose-variations/12-table-thoughtful-lean.png",
+      "bytes": 89818,
+      "sha256": "b5eb6991a39f495327294914761c8b1745c29538493c132b3dc98b266ade6441",
+      "sequence_frames": 1
+    },
+    "POSE-CU-01": {
+      "number": 13,
+      "pose": "Angled close portrait",
+      "filename": "13-angled-close-portrait.png",
+      "width": 278,
+      "height": 279,
+      "notes": "Illustrative AI-generated reference.",
+      "id": "POSE-CU-01",
+      "file": "assets/pose-variations/13-angled-close-portrait.png",
+      "bytes": 106335,
+      "sha256": "83146663f3be8810ffa2cf9b0b1b0290c27af2609397ded23d1840e1f5cc2626",
+      "sequence_frames": 1
+    },
+    "POSE-CU-02": {
+      "number": 14,
+      "pose": "Lean-in close portrait",
+      "filename": "14-lean-in-close-portrait.png",
+      "width": 277,
+      "height": 279,
+      "notes": "Illustrative AI-generated reference.",
+      "id": "POSE-CU-02",
+      "file": "assets/pose-variations/14-lean-in-close-portrait.png",
+      "bytes": 110112,
+      "sha256": "c9e4504013b9176db39d1fba382e93021c56217d85417380c1a80fdc9fd43c77",
+      "sequence_frames": 1
+    },
+    "POSE-CU-03": {
+      "number": 15,
+      "pose": "Over-shoulder return",
+      "filename": "15-over-shoulder-return.png",
+      "width": 276,
+      "height": 279,
+      "notes": "Illustrative AI-generated reference.",
+      "id": "POSE-CU-03",
+      "file": "assets/pose-variations/15-over-shoulder-return.png",
+      "bytes": 107384,
+      "sha256": "4237dd6a7f3f6571ede0a570bb90ec0dc64d562ddb61f652b0d84e98a3f7f639",
+      "sequence_frames": 1
+    },
+    "POSE-CU-04": {
+      "number": 16,
+      "pose": "Look-down reveal",
+      "filename": "16-look-down-reveal.png",
+      "width": 395,
+      "height": 279,
+      "notes": "Two-frame expression sequence; shoulder orientation also changes.",
+      "id": "POSE-CU-04",
+      "file": "assets/pose-variations/16-look-down-reveal.png",
+      "bytes": 156870,
+      "sha256": "b7375d308ec003706a2025427d562c85eeedbf88f8c0767fcdf078637ef953a1",
+      "sequence_frames": 2
+    },
+    "POSE-CU-05": {
+      "number": 17,
+      "pose": "Quiet profile",
+      "filename": "17-quiet-profile.png",
+      "width": 283,
+      "height": 279,
+      "notes": "Illustrative AI-generated reference.",
+      "id": "POSE-CU-05",
+      "file": "assets/pose-variations/17-quiet-profile.png",
+      "bytes": 105581,
+      "sha256": "b880dbe466779db311367df556c5f602376146fb79a5a4c9695e467af3049597",
+      "sequence_frames": 1
+    }
+  }
+}

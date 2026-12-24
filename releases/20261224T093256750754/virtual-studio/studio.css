@@ -1,0 +1,414 @@
+:root {
+  color-scheme: dark;
+  font: 16px system-ui;
+  color: #efeee8;
+  background: #181b1b;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: auto;
+  max-width: 1450px;
+  padding: 20px;
+}
+h1 {
+  font-size: clamp(23px, 4vw, 36px);
+  margin: 0;
+}
+header p,
+.hint,
+#status {
+  color: #c3cbc6;
+}
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  gap: 18px;
+}
+aside {
+  background: #242927;
+  padding: 14px;
+  border: 1px solid #49534e;
+  border-radius: 10px;
+}
+fieldset {
+  margin: 12px 0;
+  padding: 8px;
+  border: 1px solid #49534e;
+}
+label {
+  display: block;
+  margin: 7px 0;
+}
+button,
+select,
+input {
+  font: inherit;
+}
+button,
+select,
+input[type="number"] {
+  background: #293530;
+  color: #f5f5ee;
+  border: 1px solid #677b70;
+  border-radius: 6px;
+  min-height: 44px;
+  padding: 5px 7px;
+}
+select,
+input[type="range"] {
+  display: block;
+  width: 100%;
+}
+.numbers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+.numbers input {
+  width: 100%;
+  display: block;
+}
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+#views {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+figure {
+  position: relative;
+  margin: 0;
+  flex: 1 1 270px;
+}
+figure[hidden] {
+  display: none;
+}
+figcaption {
+  background: #303732;
+  padding: 7px;
+}
+.viewport {
+  height: clamp(260px, 65vh, 690px);
+  touch-action: none;
+}
+#views > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+}
+#views {
+  isolation: isolate;
+}
+#views > canvas {
+  z-index: 0;
+}
+figure {
+  z-index: 1;
+}
+.viewport {
+  position: relative;
+}
+pre {
+  white-space: pre-wrap;
+  background: #242927;
+  padding: 12px;
+}
+p.hint {
+  font-size: 0.875rem;
+}
+@media (max-width: 740px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+}
+header {
+  margin-bottom: 10px;
+}
+header h1 {
+  font-size: 26px;
+}
+header small {
+  font-size: 14px;
+  color: #b8c5bd;
+}
+.workspace {
+  position: sticky;
+  top: 10px;
+  align-self: start;
+}
+aside {
+  max-height: 88vh;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.view-buttons {
+  margin: 0 0 10px;
+}
+.view-buttons button {
+  font-size: 14px;
+  min-height: 44px;
+}
+.viewport {
+  height: 61vh;
+}
+.primary-controls label {
+  font-size: 14px;
+  margin-top: 12px;
+}
+input[type="range"] {
+  min-height: 34px;
+  touch-action: pan-y;
+}
+input[type="checkbox"] {
+  width: 21px;
+  height: 21px;
+  vertical-align: middle;
+}
+details {
+  border-top: 1px solid #49534e;
+  margin-top: 12px;
+  padding-top: 7px;
+}
+summary {
+  cursor: pointer;
+  min-height: 44px;
+  padding: 8px 0;
+}
+.pad {
+  height: 160px;
+  position: relative;
+  background: repeating-linear-gradient(0deg, #26362e 0 31px, #526054 32px);
+  border: 1px solid #8eaa96;
+  margin: 16px 0;
+  touch-action: none;
+  overflow: hidden;
+}
+.pad span {
+  font-size: 11px;
+  pointer-events: none;
+}
+.pad-handle {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  min-width: 60px;
+  min-height: 48px;
+  pointer-events: none;
+  background: #d6b071;
+  color: #16251b;
+}
+.expanded {
+  max-width: none;
+  padding: 8px;
+}
+.expanded header {
+  display: none;
+}
+.expanded .viewport {
+  height: 86vh;
+}
+.expanded aside {
+  max-height: 95vh;
+}
+.reference-photo {
+  max-width: 100%;
+}
+#diagnostics {
+  font-size: 12px;
+  margin: 6px 0;
+}
+#status {
+  font-size: 12px;
+  margin: 7px 0;
+}
+@media (max-width: 740px) {
+  .workspace {
+    position: relative;
+    top: 0;
+  }
+  aside {
+    max-height: none;
+  }
+  .viewport {
+    height: 48vh;
+  }
+}
+
+.release-line {
+  font-size: 12px;
+  color: #c3cbc6;
+  margin: 4px 0 10px;
+}
+.release-line button {
+  font-size: 12px;
+  min-height: 36px;
+  margin-left: 12px;
+}
+.release-line a {
+  color: #d8b274;
+}
+.expanded .release-line {
+  display: none;
+}
+.mode-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0;
+}
+.mode-bar [aria-pressed="true"] {
+  background: #cfb58c;
+  color: #17221b;
+  border-color: #cfb58c;
+}
+.mode-bar span {
+  font-size: 13px;
+  color: #c3cbc6;
+}
+.recipe-bar {
+  border-bottom: 1px solid #49534e;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+}
+.recipe-bar .buttons {
+  gap: 4px;
+}
+.recipe-bar button {
+  font-size: 12px;
+  padding: 5px 8px;
+}
+#recipe-state {
+  font-size: 12px;
+  margin: 6px 0;
+  color: #e0c596;
+}
+.shoot-only {
+  display: none;
+}
+body[data-mode="shoot"] .shoot-only {
+  display: block;
+}
+.pad-map {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.pad-handle {
+  z-index: 2;
+}
+dialog {
+  background: #242927;
+  color: #efeee8;
+  border: 1px solid #718478;
+  border-radius: 10px;
+  padding: 20px;
+  width: min(820px, 94vw);
+  max-height: 90vh;
+  overflow: auto;
+}
+dialog::backdrop {
+  background: #0b130dcc;
+}
+.dialog-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.dialog-title h2 {
+  font-size: 20px;
+}
+dialog input:not([type="checkbox"]),
+dialog textarea {
+  display: block;
+  width: 100%;
+  font: inherit;
+  padding: 9px;
+  background: #1a241e;
+  color: #eef3ed;
+  border: 1px solid #65796b;
+  border-radius: 5px;
+}
+dialog textarea {
+  min-height: 70px;
+}
+dialog label {
+  margin: 12px 0;
+}
+dialog select {
+  min-height: 44px;
+}
+#dialog-error {
+  color: #ffd39e;
+}
+.library-row {
+  display: flex;
+  gap: 18px;
+  border-bottom: 1px solid #536359;
+  padding: 18px 0;
+}
+.library-row > img {
+  width: 80px;
+  height: 100px;
+  object-fit: contain;
+}
+.library-row > div {
+  flex: 1;
+  min-width: 0;
+}
+.recipe-arrangements,
+.photo-comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.recipe-arrangements img,
+.photo-comparison img {
+  width: 100%;
+  height: auto;
+}
+.photo-comparison figure {
+  min-width: 0;
+}
+.local-photo {
+  display: block;
+  max-width: 250px;
+  max-height: 240px;
+  object-fit: contain;
+}
+.expanded .mode-bar {
+  margin: 4px 0;
+}
+.expanded .workspace {
+  top: 0;
+}
+@media (max-width: 740px) {
+  .mode-bar {
+    flex-wrap: wrap;
+  }
+  .library-row {
+    gap: 10px;
+  }
+  .photo-comparison {
+    grid-template-columns: 1fr;
+  }
+}
+/* Integrated shell: parent owns navigation, persistence and updates. */
+body{padding:10px;max-width:none}h1{font-size:23px}header{margin-bottom:8px}.release-line{font-size:12px;margin:6px 0}.physical-guidance{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}#reference-content{max-height:58vh;overflow:auto;padding:8px}#reference-content .reference-photo{max-width:420px;margin:auto}#reference-content .reference-photo img{width:100%;height:auto}.photo-open{padding:0;background:transparent}#photo-viewer{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#181b1b;color:white}#photo-viewer img{display:block;width:100%;height:85vh;object-fit:contain}header small{font-size:13px}.workspace>#curriculum-reference{margin:0 0 8px}aside{max-height:calc(100dvh - 140px)}
+
+.primary-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px}.primary-control label{min-height:44px;margin:6px 0 0;font-size:13px}.primary-control output{display:block;color:#e0c596}.primary-control input{min-height:44px}#recipe-actions{border:0;margin:0;padding:0}#recipe-actions>summary{font-size:13px;padding:7px 0;min-height:44px}body[data-mode="shoot"] .shoot-only.buttons{display:flex;align-items:center;gap:4px}.shoot-only label{font-size:12px}body[data-mode="shoot"] .recipe-bar label{font-size:12px}body[data-mode="shoot"] #recipe-state{margin:2px 0}body[data-mode="shoot"] header h1{font-size:20px}body[data-mode="shoot"] .release-line{font-size:11px}aside{max-height:calc(100dvh - 190px)}@media(max-width:740px){aside{max-height:none}}
+
+#reference-content{display:grid;grid-template-columns:160px minmax(0,1fr);gap:14px;max-height:24vh}#reference-content>.reference-photo{margin:0}#reference-content .reference-photo figcaption{font-size:11px;padding:4px}#reference-content p{font-size:13px;margin:4px 0 8px}#reference-content h3{font-size:16px}body[data-mode="learn"] .viewport{height:47vh}@media(max-width:740px){#reference-content{grid-template-columns:130px minmax(0,1fr)}}
+/* Keep the whole photographic frame visible below the Learn reference strip. */
+#reference-content{max-height:18vh}body[data-mode="learn"] .viewport{height:32vh;min-height:240px}body.expanded .viewport{height:86vh;min-height:0}body.expanded #curriculum-reference{display:none}
