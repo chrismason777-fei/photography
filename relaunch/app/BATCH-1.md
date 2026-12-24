@@ -1,0 +1,5 @@
+# Batch 1 checkpoint
+
+Shared labels and field presentation now hide activity row IDs and translate common field names and validation states. Shared forms use two columns on landscape screens, date inputs and readable choices. Practice offers activity selection, objective prefill from an originating activity and independent competence/confidence controls. Approved pose images load eagerly to avoid blank lazy panels in full-page captures. No assets or persistence schema were changed.
+
+Validation: Node model suite passed (7 assertions/tests); isolated Chromium 1180×820 practice create/edit/reload, independent assessments, all 17 distinct PNGs decoded after scrolling, and offline reload passed. Portrait form captured at 820×1180. Screenshots in the external batch1-validation package. No physical iPad Safari testing. Existing simulator source unchanged; full simulator regression and individual visual pose accuracy review remain outstanding. Generic forms still need further field-specific refinement, especially module/programme editing and multi-select usability on iPad. This checkpoint is not a production release or complete acceptance of every Batch 1 requirement.

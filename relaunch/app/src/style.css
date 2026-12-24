@@ -9,3 +9,15 @@
 #studio-host{margin-left:220px;padding:12px;height:100dvh}#studio-host iframe{width:100%;height:calc(100dvh - 28px);border:0;border-radius:10px;background:#181b1b}.studio-page>#main{display:none}body>aside{gap:16px;padding:20px 14px;overflow:auto}body>aside nav{gap:1px}body>aside nav button{padding:7px 12px}.studio-page>#studio-host[hidden]{display:none}@media(max-width:750px){#studio-host{margin-left:0;height:85dvh}#studio-host iframe{height:80dvh}}
 
 body.studio-page>aside{transform:translateX(-100%);z-index:100;transition:transform .15s}body.studio-page.studio-nav-open>aside{transform:none;box-shadow:0 0 0 100vmax #0008}body.studio-page #studio-host{margin-left:0;padding:0;height:100dvh}body.studio-page #studio-host iframe{height:100dvh;border-radius:0}
+
+/* Batch 1: ordinary application views only; studio retains its workspace. */
+body:not(.studio-page) #main h1{font-size:1.75rem;margin:.35rem 0}
+body:not(.studio-page) #main>.muted{margin:.25rem 0 1rem}
+body:not(.studio-page) #main .panel{padding:16px;border-radius:10px}
+#editor{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px}
+#editor label{margin:0;display:grid;gap:5px;align-content:start}
+#editor textarea{min-height:0;resize:vertical}
+#editor input,#editor select{min-height:44px}
+#editor button.primary{justify-self:end;align-self:end;min-height:44px}
+#modal{max-height:90dvh}#modal h2{font-size:1.35rem}
+@media(max-width:700px){#editor{grid-template-columns:1fr}}
