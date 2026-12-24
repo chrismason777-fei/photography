@@ -1,0 +1,1398 @@
+{
+  "schema_version": "1.0",
+  "styles": [
+    {
+      "id": "LIGHT-REMBRANDT",
+      "name": "Rembrandt",
+      "description": "A small triangle of light on the shadow-side cheek, joined nose and cheek shadows.",
+      "intended_result": "A small triangle of light on the shadow-side cheek, joined nose and cheek shadows.",
+      "applications": "Character portraits with sculpted depth.",
+      "recognition": "Move key sideways until nose shadow joins cheek shadow; adjust height without losing the far-eye catchlight.",
+      "reference_status": "Approved Product Owner-supplied AI-generated illustration; not an experimentally verified lighting result.",
+      "home": {
+        "environment": "home_single_flash",
+        "equipment": "One owned conventional flash, one stable stand, one compatible softbox and the existing camera. Confirm safe mounting and an existing compatible firing method; no trigger purchase, TTL, HSS or remote power control assumed.",
+        "placement": "Start about 45° horizontally from the camera-to-subject axis and 30° above eye level. Signed angles indicate the side; mirror the whole setup if desired.",
+        "height": "Set modifier centre to eye height plus distance × tan(elevation); this is a starting geometry, not an instruction to exceed stand limits.",
+        "distance": "Try about 0.8–1.2 m from modifier to face if room, modifier size and stability allow. Measure actual distance; adjust to taste and output.",
+        "modifier": "Aim the softbox toward face initially, then feather its edge across face to reduce spill; keep stand upright and stable.",
+        "subject": "Face orientation starts around 0° from camera. Adjust by the actual pattern and subject comfort, not a rigid angle.",
+        "background": "Start with the subject about 1.5 m from background if space allows; record the real distance and background brightness. More separation often limits spill but is not always possible.",
+        "ambient": "Make an ambient-only test. Reduce unwanted room-light contribution within safe sync and camera limits; retain ambient deliberately when it supports the portrait.",
+        "camera": "RAW, manual exposure if comfortable; ISO 100–400, f/4–f/8 and 1/125 s are possible starting tests only. Check actual sync limit, exposure, depth of field and camera capability. Do not assume HSS.",
+        "power": "Use manual flash if available. Begin at a conservative supported power, make a test and change one variable at a time; fractions are device-specific. Avoid rapid full-power bursts; follow thermal guidance.",
+        "safety": "Spread stand legs fully on level ground, keep cables and legs out of walking paths, verify softbox attachment, allow head/ceiling clearance and stop if unstable. No overhead boom or unsupported overhang.",
+        "steps": [
+          "Check firing method, sync and safe mounting before a person enters.",
+          "Position subject or test target and mark subject/camera/background distances.",
+          "Place softbox at the recorded angle, distance and elevation.",
+          "Make ambient-only frame, then flash frame.",
+          "Inspect skin exposure and the intended facial shadow pattern; use small position changes.",
+          "Record all settings and actual geometry, then make the portrait."
+        ],
+        "exposure": [
+          "If flash-lit face is dark, increase flash output gradually or bring the source closer, then recheck softness and pattern.",
+          "If too bright, lower output first; aperture/ISO changes also affect flash and ambient. Shutter changes within sync mainly alter ambient contribution.",
+          "Check histogram/clipping and facial detail on a calibrated practical display; evaluate highlights and shadow intent, not just average brightness.",
+          "A test object establishes position and exposure only; facial shadow patterns require a face or self-portrait."
+        ]
+      },
+      "studio": {
+        "environment": "rented_studio",
+        "equipment": "One rented studio strobe with compatible softbox, suitable stable stand/support and a studio-confirmed camera-compatible trigger. Ask staff for equipment orientation.",
+        "placement": "Start about 45° horizontally from the camera-to-subject axis and 30° above eye level. Signed angles indicate the side; mirror the whole setup if desired. Preserve the face/light/camera relationship from the home setup.",
+        "height": "Set modifier centre to eye height plus distance × tan(elevation); this is a starting geometry, not an instruction to exceed stand limits.",
+        "distance": "Start with the recorded home distance; match apparent modifier size, then adjust for the studio modifier and available room.",
+        "modifier": "A studio softbox of similar apparent size is the simplest equivalent. A larger modifier at the same distance changes shadow transition and spill; evaluate rather than assuming equivalence.",
+        "subject": "Face orientation starts around 0° from camera. Adjust by the actual pattern and subject comfort, not a rigid angle.",
+        "background": "Match the home visual background target, not merely its distance. Studio walls, ceiling and larger room alter bounce and spill.",
+        "ambient": "Test with flash disabled; control studio ambient and modelling-light contribution within sync limits.",
+        "camera": "RAW, manual exposure if comfortable; ISO 100–400, f/4–f/8 and 1/125 s are possible starting tests only. Check actual sync limit, exposure, depth of field and camera capability. Do not assume HSS. Confirm studio trigger latency and strobe sync limitations; lower shutter speed if a dark band appears.",
+        "power": "Studio joules, stop scales and fractional readouts do not equal speedlight fractions. Set low supported power and recalibrate with test frames or a meter if supplied.",
+        "safety": "Use studio-approved stand/support and modifier fittings; ask staff about ballast, cable routing and safe clearances. Never loosen unfamiliar fittings under load.",
+        "steps": [
+          "Ask staff to identify strobe controls, power scale, modelling light, trigger and modifier mount.",
+          "Test compatibility and full-frame synchronisation at conservative settings.",
+          "Rebuild the known subject/camera/light geometry and match modifier apparent size.",
+          "Use modelling light for placement, then flash test frames to recalibrate exposure.",
+          "Fine-tune facial shadow and background spill, then record equipment-specific values.",
+          "Dismantle and repeat only after confirming safe handling."
+        ],
+        "exposure": [
+          "Keep intended aperture and subject geometry initially; establish correct exposure by studio strobe output tests.",
+          "Do not translate the recorded home fractional power into a studio power number.",
+          "If minimum output is too strong, adjust ISO/aperture or distance safely and record the changed visual effect.",
+          "Check the same skin-highlight and facial-shadow criteria as home; modelling light alone is insufficient."
+        ],
+        "trigger": "Confirm trigger mount/protocol, channel/group, firing mode and camera sync with staff. Test one light before adding complexity. Do not assume TTL, HSS or remote power adjustment.",
+        "modelling_light": "Use modelling light to preview geometry and catchlights, then verify actual flash shadows/exposure. Modelling brightness does not measure flash output; check heat and subject comfort."
+      },
+      "geometry": {
+        "angle": 45,
+        "elevation": 30,
+        "face": 0,
+        "distance": 1.0,
+        "background": 1.5
+      },
+      "same": [
+        "Creative objective and intended visual result",
+        "Light/face/camera geometry and subject orientation",
+        "Desired facial shadows and deliberate tonal relationships"
+      ],
+      "changes": [
+        "Source controls and output calibration",
+        "Modifier apparent size, edge quality and spill",
+        "Trigger protocol and actual sync limit",
+        "Modelling lights, room bounce and background properties"
+      ],
+      "transfer": [
+        "Select a successful home record and its visual target.",
+        "Ask staff to confirm safe support and compatible studio firing.",
+        "Rebuild geometry and apparent source size before changing exposure.",
+        "Start low and calibrate studio output through test frames.",
+        "Compare face pattern, skin exposure and background; adjust one variable.",
+        "Save a separate linked studio record with actual equipment values."
+      ],
+      "optional_enhancements": [
+        "Larger softbox for changed softness; re-evaluate distance and spill.",
+        "Studio-supplied grid or negative fill for spill/shadow control after baseline.",
+        "Reflector or fill light only if desired shadow detail cannot be achieved; optional.",
+        "Rim or background light only for a deliberate separation goal; establish one-light result first."
+      ],
+      "troubleshooting": [
+        "No flash: check wake state, firing method, trigger channel/group and compatibility.",
+        "Dark band: use a verified shutter speed at or below actual sync; do not enable HSS by assumption.",
+        "Wrong nose-shadow pattern: change horizontal angle/height in small steps and check face orientation.",
+        "Harsh transition: increase apparent source size within safe room limits; record the change.",
+        "Flat shadows or bright background: reduce unwanted ambient/bounce and feather away from background; no extra home equipment is required.",
+        "Unstable stand or cramped clearance: lower/reposition the light or choose a safe alternative; never trade safety for a pattern."
+      ],
+      "exercises": [
+        {
+          "stage": "A — Initial recreation",
+          "instructions": [
+            "Study the approved AI-generated target and its pattern caveat; follow written criteria for real facial shadows.",
+            "Use a static object for safe setup/exposure, then a self-portrait or consenting person to validate the face.",
+            "Move key sideways until nose shadow joins cheek shadow; adjust height without losing the far-eye catchlight."
+          ],
+          "assessment": [
+            "Can identify intended pattern in the actual frame, or explain why it is an approximation.",
+            "Skin exposure is deliberate and support is safe."
+          ]
+        },
+        {
+          "stage": "B — Controlled variations",
+          "instructions": [
+            "Change one variable per comparison and record both settings and result.",
+            "Horizontal angle changes nose/cheek shadow and which face side is lit. Height changes downward shadow and catchlight; watch lost eyes.",
+            "Distance changes exposure, apparent softness and background falloff. Power changes flash contribution; record actual output.",
+            "Subject orientation changes short/broad relationship and nose shadow. Background distance changes spill/separation.",
+            "Ambient exposure changes room contribution within sync limits. Feathering changes gradient and spill; recheck exposure."
+          ],
+          "assessment": [
+            "Predict a change, compare frames and explain actual differences without assuming the diagram predicts them."
+          ]
+        },
+        {
+          "stage": "C — Repeatability",
+          "instructions": [
+            "Save successful geometry, equipment, settings, result and observations.",
+            "Dismantle; rebuild on a different occasion from the record alone.",
+            "Compare pose-independent skin exposure, facial shadow, softness and background."
+          ],
+          "assessment": [
+            "Similar results or measured explanation of differences; no competence inferred from completion."
+          ]
+        },
+        {
+          "stage": "D — Studio preparation",
+          "instructions": [
+            "Open the paired studio configuration. Identify unknown controls and trigger requirements.",
+            "Use a successful home record to make a linked studio plan, clearing numerical power and equipment assumptions.",
+            "Prepare target geometry and a test-frame exposure calibration sequence."
+          ],
+          "assessment": [
+            "Plan states what is known, what changes and what must be verified with staff."
+          ]
+        },
+        {
+          "stage": "E — Portrait application",
+          "instructions": [
+            "Use a proven home setup and a consenting subject.",
+            "Concentrate on rapport, Body → Chin → Eyes and expression; pause technical experiments.",
+            "Request optional comfort and clarity feedback."
+          ],
+          "assessment": [
+            "Technical result remains dependable while subject experience and direction receive attention."
+          ]
+        }
+      ],
+      "source_references": [
+        "SRC-M2L",
+        "SRC-M2",
+        "SRC-STUDIO",
+        "SRC-KB"
+      ],
+      "validation_status": "Instruction requires physical validation. Approved AI image is illustrative only; see visible pattern caveats."
+    },
+    {
+      "id": "LIGHT-LOOP",
+      "name": "Loop",
+      "description": "A small nose shadow down and sideways that does not meet the cheek shadow.",
+      "intended_result": "A small nose shadow down and sideways that does not meet the cheek shadow.",
+      "applications": "Approachable personal portraits with gentle modelling.",
+      "recognition": "Start nearer the camera axis; move sideways or up only until a short loop shadow appears.",
+      "reference_status": "Approved Product Owner-supplied AI-generated illustration; not an experimentally verified lighting result.",
+      "home": {
+        "environment": "home_single_flash",
+        "equipment": "One owned conventional flash, one stable stand, one compatible softbox and the existing camera. Confirm safe mounting and an existing compatible firing method; no trigger purchase, TTL, HSS or remote power control assumed.",
+        "placement": "Start about 30° horizontally from the camera-to-subject axis and 20° above eye level. Signed angles indicate the side; mirror the whole setup if desired.",
+        "height": "Set modifier centre to eye height plus distance × tan(elevation); this is a starting geometry, not an instruction to exceed stand limits.",
+        "distance": "Try about 0.8–1.2 m from modifier to face if room, modifier size and stability allow. Measure actual distance; adjust to taste and output.",
+        "modifier": "Aim the softbox toward face initially, then feather its edge across face to reduce spill; keep stand upright and stable.",
+        "subject": "Face orientation starts around 0° from camera. Adjust by the actual pattern and subject comfort, not a rigid angle.",
+        "background": "Start with the subject about 1.5 m from background if space allows; record the real distance and background brightness. More separation often limits spill but is not always possible.",
+        "ambient": "Make an ambient-only test. Reduce unwanted room-light contribution within safe sync and camera limits; retain ambient deliberately when it supports the portrait.",
+        "camera": "RAW, manual exposure if comfortable; ISO 100–400, f/4–f/8 and 1/125 s are possible starting tests only. Check actual sync limit, exposure, depth of field and camera capability. Do not assume HSS.",
+        "power": "Use manual flash if available. Begin at a conservative supported power, make a test and change one variable at a time; fractions are device-specific. Avoid rapid full-power bursts; follow thermal guidance.",
+        "safety": "Spread stand legs fully on level ground, keep cables and legs out of walking paths, verify softbox attachment, allow head/ceiling clearance and stop if unstable. No overhead boom or unsupported overhang.",
+        "steps": [
+          "Check firing method, sync and safe mounting before a person enters.",
+          "Position subject or test target and mark subject/camera/background distances.",
+          "Place softbox at the recorded angle, distance and elevation.",
+          "Make ambient-only frame, then flash frame.",
+          "Inspect skin exposure and the intended facial shadow pattern; use small position changes.",
+          "Record all settings and actual geometry, then make the portrait."
+        ],
+        "exposure": [
+          "If flash-lit face is dark, increase flash output gradually or bring the source closer, then recheck softness and pattern.",
+          "If too bright, lower output first; aperture/ISO changes also affect flash and ambient. Shutter changes within sync mainly alter ambient contribution.",
+          "Check histogram/clipping and facial detail on a calibrated practical display; evaluate highlights and shadow intent, not just average brightness.",
+          "A test object establishes position and exposure only; facial shadow patterns require a face or self-portrait."
+        ]
+      },
+      "studio": {
+        "environment": "rented_studio",
+        "equipment": "One rented studio strobe with compatible softbox, suitable stable stand/support and a studio-confirmed camera-compatible trigger. Ask staff for equipment orientation.",
+        "placement": "Start about 30° horizontally from the camera-to-subject axis and 20° above eye level. Signed angles indicate the side; mirror the whole setup if desired. Preserve the face/light/camera relationship from the home setup.",
+        "height": "Set modifier centre to eye height plus distance × tan(elevation); this is a starting geometry, not an instruction to exceed stand limits.",
+        "distance": "Start with the recorded home distance; match apparent modifier size, then adjust for the studio modifier and available room.",
+        "modifier": "A studio softbox of similar apparent size is the simplest equivalent. A larger modifier at the same distance changes shadow transition and spill; evaluate rather than assuming equivalence.",
+        "subject": "Face orientation starts around 0° from camera. Adjust by the actual pattern and subject comfort, not a rigid angle.",
+        "background": "Match the home visual background target, not merely its distance. Studio walls, ceiling and larger room alter bounce and spill.",
+        "ambient": "Test with flash disabled; control studio ambient and modelling-light contribution within sync limits.",
+        "camera": "RAW, manual exposure if comfortable; ISO 100–400, f/4–f/8 and 1/125 s are possible starting tests only. Check actual sync limit, exposure, depth of field and camera capability. Do not assume HSS. Confirm studio trigger latency and strobe sync limitations; lower shutter speed if a dark band appears.",
+        "power": "Studio joules, stop scales and fractional readouts do not equal speedlight fractions. Set low supported power and recalibrate with test frames or a meter if supplied.",
+        "safety": "Use studio-approved stand/support and modifier fittings; ask staff about ballast, cable routing and safe clearances. Never loosen unfamiliar fittings under load.",
+        "steps": [
+          "Ask staff to identify strobe controls, power scale, modelling light, trigger and modifier mount.",
+          "Test compatibility and full-frame synchronisation at conservative settings.",
+          "Rebuild the known subject/camera/light geometry and match modifier apparent size.",
+          "Use modelling light for placement, then flash test frames to recalibrate exposure.",
+          "Fine-tune facial shadow and background spill, then record equipment-specific values.",
+          "Dismantle and repeat only after confirming safe handling."
+        ],
+        "exposure": [
+          "Keep intended aperture and subject geometry initially; establish correct exposure by studio strobe output tests.",
+          "Do not translate the recorded home fractional power into a studio power number.",
+          "If minimum output is too strong, adjust ISO/aperture or distance safely and record the changed visual effect.",
+          "Check the same skin-highlight and facial-shadow criteria as home; modelling light alone is insufficient."
+        ],
+        "trigger": "Confirm trigger mount/protocol, channel/group, firing mode and camera sync with staff. Test one light before adding complexity. Do not assume TTL, HSS or remote power adjustment.",
+        "modelling_light": "Use modelling light to preview geometry and catchlights, then verify actual flash shadows/exposure. Modelling brightness does not measure flash output; check heat and subject comfort."
+      },
+      "geometry": {
+        "angle": 30,
+        "elevation": 20,
+        "face": 0,
+        "distance": 1.0,
+        "background": 1.5
+      },
+      "same": [
+        "Creative objective and intended visual result",
+        "Light/face/camera geometry and subject orientation",
+        "Desired facial shadows and deliberate tonal relationships"
+      ],
+      "changes": [
+        "Source controls and output calibration",
+        "Modifier apparent size, edge quality and spill",
+        "Trigger protocol and actual sync limit",
+        "Modelling lights, room bounce and background properties"
+      ],
+      "transfer": [
+        "Select a successful home record and its visual target.",
+        "Ask staff to confirm safe support and compatible studio firing.",
+        "Rebuild geometry and apparent source size before changing exposure.",
+        "Start low and calibrate studio output through test frames.",
+        "Compare face pattern, skin exposure and background; adjust one variable.",
+        "Save a separate linked studio record with actual equipment values."
+      ],
+      "optional_enhancements": [
+        "Larger softbox for changed softness; re-evaluate distance and spill.",
+        "Studio-supplied grid or negative fill for spill/shadow control after baseline.",
+        "Reflector or fill light only if desired shadow detail cannot be achieved; optional.",
+        "Rim or background light only for a deliberate separation goal; establish one-light result first."
+      ],
+      "troubleshooting": [
+        "No flash: check wake state, firing method, trigger channel/group and compatibility.",
+        "Dark band: use a verified shutter speed at or below actual sync; do not enable HSS by assumption.",
+        "Wrong nose-shadow pattern: change horizontal angle/height in small steps and check face orientation.",
+        "Harsh transition: increase apparent source size within safe room limits; record the change.",
+        "Flat shadows or bright background: reduce unwanted ambient/bounce and feather away from background; no extra home equipment is required.",
+        "Unstable stand or cramped clearance: lower/reposition the light or choose a safe alternative; never trade safety for a pattern."
+      ],
+      "exercises": [
+        {
+          "stage": "A — Initial recreation",
+          "instructions": [
+            "Study the approved AI-generated target and its pattern caveat; follow written criteria for real facial shadows.",
+            "Use a static object for safe setup/exposure, then a self-portrait or consenting person to validate the face.",
+            "Start nearer the camera axis; move sideways or up only until a short loop shadow appears."
+          ],
+          "assessment": [
+            "Can identify intended pattern in the actual frame, or explain why it is an approximation.",
+            "Skin exposure is deliberate and support is safe."
+          ]
+        },
+        {
+          "stage": "B — Controlled variations",
+          "instructions": [
+            "Change one variable per comparison and record both settings and result.",
+            "Horizontal angle changes nose/cheek shadow and which face side is lit. Height changes downward shadow and catchlight; watch lost eyes.",
+            "Distance changes exposure, apparent softness and background falloff. Power changes flash contribution; record actual output.",
+            "Subject orientation changes short/broad relationship and nose shadow. Background distance changes spill/separation.",
+            "Ambient exposure changes room contribution within sync limits. Feathering changes gradient and spill; recheck exposure."
+          ],
+          "assessment": [
+            "Predict a change, compare frames and explain actual differences without assuming the diagram predicts them."
+          ]
+        },
+        {
+          "stage": "C — Repeatability",
+          "instructions": [
+            "Save successful geometry, equipment, settings, result and observations.",
+            "Dismantle; rebuild on a different occasion from the record alone.",
+            "Compare pose-independent skin exposure, facial shadow, softness and background."
+          ],
+          "assessment": [
+            "Similar results or measured explanation of differences; no competence inferred from completion."
+          ]
+        },
+        {
+          "stage": "D — Studio preparation",
+          "instructions": [
+            "Open the paired studio configuration. Identify unknown controls and trigger requirements.",
+            "Use a successful home record to make a linked studio plan, clearing numerical power and equipment assumptions.",
+            "Prepare target geometry and a test-frame exposure calibration sequence."
+          ],
+          "assessment": [
+            "Plan states what is known, what changes and what must be verified with staff."
+          ]
+        },
+        {
+          "stage": "E — Portrait application",
+          "instructions": [
+            "Use a proven home setup and a consenting subject.",
+            "Concentrate on rapport, Body → Chin → Eyes and expression; pause technical experiments.",
+            "Request optional comfort and clarity feedback."
+          ],
+          "assessment": [
+            "Technical result remains dependable while subject experience and direction receive attention."
+          ]
+        }
+      ],
+      "source_references": [
+        "SRC-M2L",
+        "SRC-M2",
+        "SRC-STUDIO",
+        "SRC-KB"
+      ],
+      "validation_status": "Instruction requires physical validation. Approved AI image is illustrative only; see visible pattern caveats."
+    },
+    {
+      "id": "LIGHT-BUTTERFLY",
+      "name": "Butterfly",
+      "description": "A small roughly symmetrical shadow immediately below the nose.",
+      "intended_result": "A small roughly symmetrical shadow immediately below the nose.",
+      "applications": "Frontal, composed close portraits.",
+      "recognition": "Use a modest raised frontal softbox beside the camera; keep the stand out of the shooting path. If a centred shadow needs unsafe overhang, accept a near-frontal loop alternative and label it honestly.",
+      "reference_status": "Approved Product Owner-supplied AI-generated illustration; not an experimentally verified lighting result.",
+      "home": {
+        "environment": "home_single_flash",
+        "equipment": "One owned conventional flash, one stable stand, one compatible softbox and the existing camera. Confirm safe mounting and an existing compatible firing method; no trigger purchase, TTL, HSS or remote power control assumed.",
+        "placement": "Start about 0° horizontally from the camera-to-subject axis and 20° above eye level. Signed angles indicate the side; mirror the whole setup if desired.",
+        "height": "Set modifier centre to eye height plus distance × tan(elevation); this is a starting geometry, not an instruction to exceed stand limits.",
+        "distance": "Try about 0.8–1.2 m from modifier to face if room, modifier size and stability allow. Measure actual distance; adjust to taste and output.",
+        "modifier": "Aim the softbox toward face initially, then feather its edge across face to reduce spill; keep stand upright and stable.",
+        "subject": "Face orientation starts around 0° from camera. Adjust by the actual pattern and subject comfort, not a rigid angle.",
+        "background": "Start with the subject about 1.5 m from background if space allows; record the real distance and background brightness. More separation often limits spill but is not always possible.",
+        "ambient": "Make an ambient-only test. Reduce unwanted room-light contribution within safe sync and camera limits; retain ambient deliberately when it supports the portrait.",
+        "camera": "RAW, manual exposure if comfortable; ISO 100–400, f/4–f/8 and 1/125 s are possible starting tests only. Check actual sync limit, exposure, depth of field and camera capability. Do not assume HSS.",
+        "power": "Use manual flash if available. Begin at a conservative supported power, make a test and change one variable at a time; fractions are device-specific. Avoid rapid full-power bursts; follow thermal guidance.",
+        "safety": "Spread stand legs fully on level ground, keep cables and legs out of walking paths, verify softbox attachment, allow head/ceiling clearance and stop if unstable. No overhead boom or unsupported overhang.",
+        "steps": [
+          "Check firing method, sync and safe mounting before a person enters.",
+          "Position subject or test target and mark subject/camera/background distances.",
+          "Place softbox at the recorded angle, distance and elevation.",
+          "Make ambient-only frame, then flash frame.",
+          "Inspect skin exposure and the intended facial shadow pattern; use small position changes.",
+          "Record all settings and actual geometry, then make the portrait."
+        ],
+        "exposure": [
+          "If flash-lit face is dark, increase flash output gradually or bring the source closer, then recheck softness and pattern.",
+          "If too bright, lower output first; aperture/ISO changes also affect flash and ambient. Shutter changes within sync mainly alter ambient contribution.",
+          "Check histogram/clipping and facial detail on a calibrated practical display; evaluate highlights and shadow intent, not just average brightness.",
+          "A test object establishes position and exposure only; facial shadow patterns require a face or self-portrait."
+        ]
+      },
+      "studio": {
+        "environment": "rented_studio",
+        "equipment": "One rented studio strobe with compatible softbox, suitable stable stand/support and a studio-confirmed camera-compatible trigger. Ask staff for equipment orientation.",
+        "placement": "Start about 0° horizontally from the camera-to-subject axis and 20° above eye level. Signed angles indicate the side; mirror the whole setup if desired. Preserve the face/light/camera relationship from the home setup.",
+        "height": "Set modifier centre to eye height plus distance × tan(elevation); this is a starting geometry, not an instruction to exceed stand limits.",
+        "distance": "Start with the recorded home distance; match apparent modifier size, then adjust for the studio modifier and available room.",
+        "modifier": "A studio softbox of similar apparent size is the simplest equivalent. A larger modifier at the same distance changes shadow transition and spill; evaluate rather than assuming equivalence.",
+        "subject": "Face orientation starts around 0° from camera. Adjust by the actual pattern and subject comfort, not a rigid angle.",
+        "background": "Match the home visual background target, not merely its distance. Studio walls, ceiling and larger room alter bounce and spill.",
+        "ambient": "Test with flash disabled; control studio ambient and modelling-light contribution within sync limits.",
+        "camera": "RAW, manual exposure if comfortable; ISO 100–400, f/4–f/8 and 1/125 s are possible starting tests only. Check actual sync limit, exposure, depth of field and camera capability. Do not assume HSS. Confirm studio trigger latency and strobe sync limitations; lower shutter speed if a dark band appears.",
+        "power": "Studio joules, stop scales and fractional readouts do not equal speedlight fractions. Set low supported power and recalibrate with test frames or a meter if supplied.",
+        "safety": "Use studio-approved stand/support and modifier fittings; ask staff about ballast, cable routing and safe clearances. Never loosen unfamiliar fittings under load.",
+        "steps": [
+          "Ask staff to identify strobe controls, power scale, modelling light, trigger and modifier mount.",
+          "Test compatibility and full-frame synchronisation at conservative settings.",
+          "Rebuild the known subject/camera/light geometry and match modifier apparent size.",
+          "Use modelling light for placement, then flash test frames to recalibrate exposure.",
+          "Fine-tune facial shadow and background spill, then record equipment-specific values.",
+          "Dismantle and repeat only after confirming safe handling."
+        ],
+        "exposure": [
+          "Keep intended aperture and subject geometry initially; establish correct exposure by studio strobe output tests.",
+          "Do not translate the recorded home fractional power into a studio power number.",
+          "If minimum output is too strong, adjust ISO/aperture or distance safely and record the changed visual effect.",
+          "Check the same skin-highlight and facial-shadow criteria as home; modelling light alone is insufficient."
+        ],
+        "trigger": "Confirm trigger mount/protocol, channel/group, firing mode and camera sync with staff. Test one light before adding complexity. Do not assume TTL, HSS or remote power adjustment.",
+        "modelling_light": "Use modelling light to preview geometry and catchlights, then verify actual flash shadows/exposure. Modelling brightness does not measure flash output; check heat and subject comfort."
+      },
+      "geometry": {
+        "angle": 0,
+        "elevation": 20,
+        "face": 0,
+        "distance": 1.0,
+        "background": 1.5
+      },
+      "same": [
+        "Creative objective and intended visual result",
+        "Light/face/camera geometry and subject orientation",
+        "Desired facial shadows and deliberate tonal relationships"
+      ],
+      "changes": [
+        "Source controls and output calibration",
+        "Modifier apparent size, edge quality and spill",
+        "Trigger protocol and actual sync limit",
+        "Modelling lights, room bounce and background properties"
+      ],
+      "transfer": [
+        "Select a successful home record and its visual target.",
+        "Ask staff to confirm safe support and compatible studio firing.",
+        "Rebuild geometry and apparent source size before changing exposure.",
+        "Start low and calibrate studio output through test frames.",
+        "Compare face pattern, skin exposure and background; adjust one variable.",
+        "Save a separate linked studio record with actual equipment values."
+      ],
+      "optional_enhancements": [
+        "Larger softbox for changed softness; re-evaluate distance and spill.",
+        "Studio-supplied grid or negative fill for spill/shadow control after baseline.",
+        "Reflector or fill light only if desired shadow detail cannot be achieved; optional.",
+        "Rim or background light only for a deliberate separation goal; establish one-light result first."
+      ],
+      "troubleshooting": [
+        "No flash: check wake state, firing method, trigger channel/group and compatibility.",
+        "Dark band: use a verified shutter speed at or below actual sync; do not enable HSS by assumption.",
+        "Wrong nose-shadow pattern: change horizontal angle/height in small steps and check face orientation.",
+        "Harsh transition: increase apparent source size within safe room limits; record the change.",
+        "Flat shadows or bright background: reduce unwanted ambient/bounce and feather away from background; no extra home equipment is required.",
+        "Unstable stand or cramped clearance: lower/reposition the light or choose a safe alternative; never trade safety for a pattern."
+      ],
+      "exercises": [
+        {
+          "stage": "A — Initial recreation",
+          "instructions": [
+            "Study the approved AI-generated target and its pattern caveat; follow written criteria for real facial shadows.",
+            "Use a static object for safe setup/exposure, then a self-portrait or consenting person to validate the face.",
+            "Use a modest raised frontal softbox beside the camera; keep the stand out of the shooting path. If a centred shadow needs unsafe overhang, accept a near-frontal loop alternative and label it honestly."
+          ],
+          "assessment": [
+            "Can identify intended pattern in the actual frame, or explain why it is an approximation.",
+            "Skin exposure is deliberate and support is safe."
+          ]
+        },
+        {
+          "stage": "B — Controlled variations",
+          "instructions": [
+            "Change one variable per comparison and record both settings and result.",
+            "Horizontal angle changes nose/cheek shadow and which face side is lit. Height changes downward shadow and catchlight; watch lost eyes.",
+            "Distance changes exposure, apparent softness and background falloff. Power changes flash contribution; record actual output.",
+            "Subject orientation changes short/broad relationship and nose shadow. Background distance changes spill/separation.",
+            "Ambient exposure changes room contribution within sync limits. Feathering changes gradient and spill; recheck exposure."
+          ],
+          "assessment": [
+            "Predict a change, compare frames and explain actual differences without assuming the diagram predicts them."
+          ]
+        },
+        {
+          "stage": "C — Repeatability",
+          "instructions": [
+            "Save successful geometry, equipment, settings, result and observations.",
+            "Dismantle; rebuild on a different occasion from the record alone.",
+            "Compare pose-independent skin exposure, facial shadow, softness and background."
+          ],
+          "assessment": [
+            "Similar results or measured explanation of differences; no competence inferred from completion."
+          ]
+        },
+        {
+          "stage": "D — Studio preparation",
+          "instructions": [
+            "Open the paired studio configuration. Identify unknown controls and trigger requirements.",
+            "Use a successful home record to make a linked studio plan, clearing numerical power and equipment assumptions.",
+            "Prepare target geometry and a test-frame exposure calibration sequence."
+          ],
+          "assessment": [
+            "Plan states what is known, what changes and what must be verified with staff."
+          ]
+        },
+        {
+          "stage": "E — Portrait application",
+          "instructions": [
+            "Use a proven home setup and a consenting subject.",
+            "Concentrate on rapport, Body → Chin → Eyes and expression; pause technical experiments.",
+            "Request optional comfort and clarity feedback."
+          ],
+          "assessment": [
+            "Technical result remains dependable while subject experience and direction receive attention."
+          ]
+        }
+      ],
+      "source_references": [
+        "SRC-M2L",
+        "SRC-M2",
+        "SRC-STUDIO",
+        "SRC-KB"
+      ],
+      "validation_status": "Instruction requires physical validation. Approved AI image is illustrative only; see visible pattern caveats."
+    },
+    {
+      "id": "LIGHT-SPLIT",
+      "name": "Split",
+      "description": "One side of face illuminated, the other in shadow, with division near the nose bridge.",
+      "intended_result": "One side of face illuminated, the other in shadow, with division near the nose bridge.",
+      "applications": "Dramatic or introspective character studies.",
+      "recognition": "Move the light approximately beside the face and fine-tune by the actual dividing line.",
+      "reference_status": "Approved Product Owner-supplied AI-generated illustration; not an experimentally verified lighting result.",
+      "home": {
+        "environment": "home_single_flash",
+        "equipment": "One owned conventional flash, one stable stand, one compatible softbox and the existing camera. Confirm safe mounting and an existing compatible firing method; no trigger purchase, TTL, HSS or remote power control assumed.",
+        "placement": "Start about 90° horizontally from the camera-to-subject axis and 0° above eye level. Signed angles indicate the side; mirror the whole setup if desired.",
+        "height": "Set modifier centre to eye height plus distance × tan(elevation); this is a starting geometry, not an instruction to exceed stand limits.",
+        "distance": "Try about 0.8–1.2 m from modifier to face if room, modifier size and stability allow. Measure actual distance; adjust to taste and output.",
+        "modifier": "Aim the softbox toward face initially, then feather its edge across face to reduce spill; keep stand upright and stable.",
+        "subject": "Face orientation starts around 0° from camera. Adjust by the actual pattern and subject comfort, not a rigid angle.",
+        "background": "Start with the subject about 1.5 m from background if space allows; record the real distance and background brightness. More separation often limits spill but is not always possible.",
+        "ambient": "Make an ambient-only test. Reduce unwanted room-light contribution within safe sync and camera limits; retain ambient deliberately when it supports the portrait.",
+        "camera": "RAW, manual exposure if comfortable; ISO 100–400, f/4–f/8 and 1/125 s are possible starting tests only. Check actual sync limit, exposure, depth of field and camera capability. Do not assume HSS.",
+        "power": "Use manual flash if available. Begin at a conservative supported power, make a test and change one variable at a time; fractions are device-specific. Avoid rapid full-power bursts; follow thermal guidance.",
+        "safety": "Spread stand legs fully on level ground, keep cables and legs out of walking paths, verify softbox attachment, allow head/ceiling clearance and stop if unstable. No overhead boom or unsupported overhang.",
+        "steps": [
+          "Check firing method, sync and safe mounting before a person enters.",
+          "Position subject or test target and mark subject/camera/background distances.",
+          "Place softbox at the recorded angle, distance and elevation.",
+          "Make ambient-only frame, then flash frame.",
+          "Inspect skin exposure and the intended facial shadow pattern; use small position changes.",
+          "Record all settings and actual geometry, then make the portrait."
+        ],
+        "exposure": [
+          "If flash-lit face is dark, increase flash output gradually or bring the source closer, then recheck softness and pattern.",
+          "If too bright, lower output first; aperture/ISO changes also affect flash and ambient. Shutter changes within sync mainly alter ambient contribution.",
+          "Check histogram/clipping and facial detail on a calibrated practical display; evaluate highlights and shadow intent, not just average brightness.",
+          "A test object establishes position and exposure only; facial shadow patterns require a face or self-portrait."
+        ]
+      },
+      "studio": {
+        "environment": "rented_studio",
+        "equipment": "One rented studio strobe with compatible softbox, suitable stable stand/support and a studio-confirmed camera-compatible trigger. Ask staff for equipment orientation.",
+        "placement": "Start about 90° horizontally from the camera-to-subject axis and 0° above eye level. Signed angles indicate the side; mirror the whole setup if desired. Preserve the face/light/camera relationship from the home setup.",
+        "height": "Set modifier centre to eye height plus distance × tan(elevation); this is a starting geometry, not an instruction to exceed stand limits.",
+        "distance": "Start with the recorded home distance; match apparent modifier size, then adjust for the studio modifier and available room.",
+        "modifier": "A studio softbox of similar apparent size is the simplest equivalent. A larger modifier at the same distance changes shadow transition and spill; evaluate rather than assuming equivalence.",
+        "subject": "Face orientation starts around 0° from camera. Adjust by the actual pattern and subject comfort, not a rigid angle.",
+        "background": "Match the home visual background target, not merely its distance. Studio walls, ceiling and larger room alter bounce and spill.",
+        "ambient": "Test with flash disabled; control studio ambient and modelling-light contribution within sync limits.",
+        "camera": "RAW, manual exposure if comfortable; ISO 100–400, f/4–f/8 and 1/125 s are possible starting tests only. Check actual sync limit, exposure, depth of field and camera capability. Do not assume HSS. Confirm studio trigger latency and strobe sync limitations; lower shutter speed if a dark band appears.",
+        "power": "Studio joules, stop scales and fractional readouts do not equal speedlight fractions. Set low supported power and recalibrate with test frames or a meter if supplied.",
+        "safety": "Use studio-approved stand/support and modifier fittings; ask staff about ballast, cable routing and safe clearances. Never loosen unfamiliar fittings under load.",
+        "steps": [
+          "Ask staff to identify strobe controls, power scale, modelling light, trigger and modifier mount.",
+          "Test compatibility and full-frame synchronisation at conservative settings.",
+          "Rebuild the known subject/camera/light geometry and match modifier apparent size.",
+          "Use modelling light for placement, then flash test frames to recalibrate exposure.",
+          "Fine-tune facial shadow and background spill, then record equipment-specific values.",
+          "Dismantle and repeat only after confirming safe handling."
+        ],
+        "exposure": [
+          "Keep intended aperture and subject geometry initially; establish correct exposure by studio strobe output tests.",
+          "Do not translate the recorded home fractional power into a studio power number.",
+          "If minimum output is too strong, adjust ISO/aperture or distance safely and record the changed visual effect.",
+          "Check the same skin-highlight and facial-shadow criteria as home; modelling light alone is insufficient."
+        ],
+        "trigger": "Confirm trigger mount/protocol, channel/group, firing mode and camera sync with staff. Test one light before adding complexity. Do not assume TTL, HSS or remote power adjustment.",
+        "modelling_light": "Use modelling light to preview geometry and catchlights, then verify actual flash shadows/exposure. Modelling brightness does not measure flash output; check heat and subject comfort."
+      },
+      "geometry": {
+        "angle": 90,
+        "elevation": 0,
+        "face": 0,
+        "distance": 1.0,
+        "background": 1.5
+      },
+      "same": [
+        "Creative objective and intended visual result",
+        "Light/face/camera geometry and subject orientation",
+        "Desired facial shadows and deliberate tonal relationships"
+      ],
+      "changes": [
+        "Source controls and output calibration",
+        "Modifier apparent size, edge quality and spill",
+        "Trigger protocol and actual sync limit",
+        "Modelling lights, room bounce and background properties"
+      ],
+      "transfer": [
+        "Select a successful home record and its visual target.",
+        "Ask staff to confirm safe support and compatible studio firing.",
+        "Rebuild geometry and apparent source size before changing exposure.",
+        "Start low and calibrate studio output through test frames.",
+        "Compare face pattern, skin exposure and background; adjust one variable.",
+        "Save a separate linked studio record with actual equipment values."
+      ],
+      "optional_enhancements": [
+        "Larger softbox for changed softness; re-evaluate distance and spill.",
+        "Studio-supplied grid or negative fill for spill/shadow control after baseline.",
+        "Reflector or fill light only if desired shadow detail cannot be achieved; optional.",
+        "Rim or background light only for a deliberate separation goal; establish one-light result first."
+      ],
+      "troubleshooting": [
+        "No flash: check wake state, firing method, trigger channel/group and compatibility.",
+        "Dark band: use a verified shutter speed at or below actual sync; do not enable HSS by assumption.",
+        "Wrong nose-shadow pattern: change horizontal angle/height in small steps and check face orientation.",
+        "Harsh transition: increase apparent source size within safe room limits; record the change.",
+        "Flat shadows or bright background: reduce unwanted ambient/bounce and feather away from background; no extra home equipment is required.",
+        "Unstable stand or cramped clearance: lower/reposition the light or choose a safe alternative; never trade safety for a pattern."
+      ],
+      "exercises": [
+        {
+          "stage": "A — Initial recreation",
+          "instructions": [
+            "Study the approved AI-generated target and its pattern caveat; follow written criteria for real facial shadows.",
+            "Use a static object for safe setup/exposure, then a self-portrait or consenting person to validate the face.",
+            "Move the light approximately beside the face and fine-tune by the actual dividing line."
+          ],
+          "assessment": [
+            "Can identify intended pattern in the actual frame, or explain why it is an approximation.",
+            "Skin exposure is deliberate and support is safe."
+          ]
+        },
+        {
+          "stage": "B — Controlled variations",
+          "instructions": [
+            "Change one variable per comparison and record both settings and result.",
+            "Horizontal angle changes nose/cheek shadow and which face side is lit. Height changes downward shadow and catchlight; watch lost eyes.",
+            "Distance changes exposure, apparent softness and background falloff. Power changes flash contribution; record actual output.",
+            "Subject orientation changes short/broad relationship and nose shadow. Background distance changes spill/separation.",
+            "Ambient exposure changes room contribution within sync limits. Feathering changes gradient and spill; recheck exposure."
+          ],
+          "assessment": [
+            "Predict a change, compare frames and explain actual differences without assuming the diagram predicts them."
+          ]
+        },
+        {
+          "stage": "C — Repeatability",
+          "instructions": [
+            "Save successful geometry, equipment, settings, result and observations.",
+            "Dismantle; rebuild on a different occasion from the record alone.",
+            "Compare pose-independent skin exposure, facial shadow, softness and background."
+          ],
+          "assessment": [
+            "Similar results or measured explanation of differences; no competence inferred from completion."
+          ]
+        },
+        {
+          "stage": "D — Studio preparation",
+          "instructions": [
+            "Open the paired studio configuration. Identify unknown controls and trigger requirements.",
+            "Use a successful home record to make a linked studio plan, clearing numerical power and equipment assumptions.",
+            "Prepare target geometry and a test-frame exposure calibration sequence."
+          ],
+          "assessment": [
+            "Plan states what is known, what changes and what must be verified with staff."
+          ]
+        },
+        {
+          "stage": "E — Portrait application",
+          "instructions": [
+            "Use a proven home setup and a consenting subject.",
+            "Concentrate on rapport, Body → Chin → Eyes and expression; pause technical experiments.",
+            "Request optional comfort and clarity feedback."
+          ],
+          "assessment": [
+            "Technical result remains dependable while subject experience and direction receive attention."
+          ]
+        }
+      ],
+      "source_references": [
+        "SRC-M2L",
+        "SRC-M2",
+        "SRC-STUDIO",
+        "SRC-KB"
+      ],
+      "validation_status": "Instruction requires physical validation. Approved AI image is illustrative only; see visible pattern caveats."
+    },
+    {
+      "id": "LIGHT-SHORT",
+      "name": "Short",
+      "description": "The narrower visible side of the turned face is lit; the broad camera-facing side is in shadow.",
+      "intended_result": "The narrower visible side of the turned face is lit; the broad camera-facing side is in shadow.",
+      "applications": "Directional, dimensional personal portraits.",
+      "recognition": "Turn the face toward the key so the camera sees more shadow-side cheek. This is a face-to-camera relationship, not its own nose-shadow pattern.",
+      "reference_status": "Approved Product Owner-supplied AI-generated illustration; not an experimentally verified lighting result.",
+      "home": {
+        "environment": "home_single_flash",
+        "equipment": "One owned conventional flash, one stable stand, one compatible softbox and the existing camera. Confirm safe mounting and an existing compatible firing method; no trigger purchase, TTL, HSS or remote power control assumed.",
+        "placement": "Start about -45° horizontally from the camera-to-subject axis and 20° above eye level. Signed angles indicate the side; mirror the whole setup if desired.",
+        "height": "Set modifier centre to eye height plus distance × tan(elevation); this is a starting geometry, not an instruction to exceed stand limits.",
+        "distance": "Try about 0.8–1.2 m from modifier to face if room, modifier size and stability allow. Measure actual distance; adjust to taste and output.",
+        "modifier": "Aim the softbox toward face initially, then feather its edge across face to reduce spill; keep stand upright and stable.",
+        "subject": "Face orientation starts around -30° from camera. Adjust by the actual pattern and subject comfort, not a rigid angle.",
+        "background": "Start with the subject about 1.5 m from background if space allows; record the real distance and background brightness. More separation often limits spill but is not always possible.",
+        "ambient": "Make an ambient-only test. Reduce unwanted room-light contribution within safe sync and camera limits; retain ambient deliberately when it supports the portrait.",
+        "camera": "RAW, manual exposure if comfortable; ISO 100–400, f/4–f/8 and 1/125 s are possible starting tests only. Check actual sync limit, exposure, depth of field and camera capability. Do not assume HSS.",
+        "power": "Use manual flash if available. Begin at a conservative supported power, make a test and change one variable at a time; fractions are device-specific. Avoid rapid full-power bursts; follow thermal guidance.",
+        "safety": "Spread stand legs fully on level ground, keep cables and legs out of walking paths, verify softbox attachment, allow head/ceiling clearance and stop if unstable. No overhead boom or unsupported overhang.",
+        "steps": [
+          "Check firing method, sync and safe mounting before a person enters.",
+          "Position subject or test target and mark subject/camera/background distances.",
+          "Place softbox at the recorded angle, distance and elevation.",
+          "Make ambient-only frame, then flash frame.",
+          "Inspect skin exposure and the intended facial shadow pattern; use small position changes.",
+          "Record all settings and actual geometry, then make the portrait."
+        ],
+        "exposure": [
+          "If flash-lit face is dark, increase flash output gradually or bring the source closer, then recheck softness and pattern.",
+          "If too bright, lower output first; aperture/ISO changes also affect flash and ambient. Shutter changes within sync mainly alter ambient contribution.",
+          "Check histogram/clipping and facial detail on a calibrated practical display; evaluate highlights and shadow intent, not just average brightness.",
+          "A test object establishes position and exposure only; facial shadow patterns require a face or self-portrait."
+        ]
+      },
+      "studio": {
+        "environment": "rented_studio",
+        "equipment": "One rented studio strobe with compatible softbox, suitable stable stand/support and a studio-confirmed camera-compatible trigger. Ask staff for equipment orientation.",
+        "placement": "Start about -45° horizontally from the camera-to-subject axis and 20° above eye level. Signed angles indicate the side; mirror the whole setup if desired. Preserve the face/light/camera relationship from the home setup.",
+        "height": "Set modifier centre to eye height plus distance × tan(elevation); this is a starting geometry, not an instruction to exceed stand limits.",
+        "distance": "Start with the recorded home distance; match apparent modifier size, then adjust for the studio modifier and available room.",
+        "modifier": "A studio softbox of similar apparent size is the simplest equivalent. A larger modifier at the same distance changes shadow transition and spill; evaluate rather than assuming equivalence.",
+        "subject": "Face orientation starts around -30° from camera. Adjust by the actual pattern and subject comfort, not a rigid angle.",
+        "background": "Match the home visual background target, not merely its distance. Studio walls, ceiling and larger room alter bounce and spill.",
+        "ambient": "Test with flash disabled; control studio ambient and modelling-light contribution within sync limits.",
+        "camera": "RAW, manual exposure if comfortable; ISO 100–400, f/4–f/8 and 1/125 s are possible starting tests only. Check actual sync limit, exposure, depth of field and camera capability. Do not assume HSS. Confirm studio trigger latency and strobe sync limitations; lower shutter speed if a dark band appears.",
+        "power": "Studio joules, stop scales and fractional readouts do not equal speedlight fractions. Set low supported power and recalibrate with test frames or a meter if supplied.",
+        "safety": "Use studio-approved stand/support and modifier fittings; ask staff about ballast, cable routing and safe clearances. Never loosen unfamiliar fittings under load.",
+        "steps": [
+          "Ask staff to identify strobe controls, power scale, modelling light, trigger and modifier mount.",
+          "Test compatibility and full-frame synchronisation at conservative settings.",
+          "Rebuild the known subject/camera/light geometry and match modifier apparent size.",
+          "Use modelling light for placement, then flash test frames to recalibrate exposure.",
+          "Fine-tune facial shadow and background spill, then record equipment-specific values.",
+          "Dismantle and repeat only after confirming safe handling."
+        ],
+        "exposure": [
+          "Keep intended aperture and subject geometry initially; establish correct exposure by studio strobe output tests.",
+          "Do not translate the recorded home fractional power into a studio power number.",
+          "If minimum output is too strong, adjust ISO/aperture or distance safely and record the changed visual effect.",
+          "Check the same skin-highlight and facial-shadow criteria as home; modelling light alone is insufficient."
+        ],
+        "trigger": "Confirm trigger mount/protocol, channel/group, firing mode and camera sync with staff. Test one light before adding complexity. Do not assume TTL, HSS or remote power adjustment.",
+        "modelling_light": "Use modelling light to preview geometry and catchlights, then verify actual flash shadows/exposure. Modelling brightness does not measure flash output; check heat and subject comfort."
+      },
+      "geometry": {
+        "angle": -45,
+        "elevation": 20,
+        "face": -30,
+        "distance": 1.0,
+        "background": 1.5
+      },
+      "same": [
+        "Creative objective and intended visual result",
+        "Light/face/camera geometry and subject orientation",
+        "Desired facial shadows and deliberate tonal relationships"
+      ],
+      "changes": [
+        "Source controls and output calibration",
+        "Modifier apparent size, edge quality and spill",
+        "Trigger protocol and actual sync limit",
+        "Modelling lights, room bounce and background properties"
+      ],
+      "transfer": [
+        "Select a successful home record and its visual target.",
+        "Ask staff to confirm safe support and compatible studio firing.",
+        "Rebuild geometry and apparent source size before changing exposure.",
+        "Start low and calibrate studio output through test frames.",
+        "Compare face pattern, skin exposure and background; adjust one variable.",
+        "Save a separate linked studio record with actual equipment values."
+      ],
+      "optional_enhancements": [
+        "Larger softbox for changed softness; re-evaluate distance and spill.",
+        "Studio-supplied grid or negative fill for spill/shadow control after baseline.",
+        "Reflector or fill light only if desired shadow detail cannot be achieved; optional.",
+        "Rim or background light only for a deliberate separation goal; establish one-light result first."
+      ],
+      "troubleshooting": [
+        "No flash: check wake state, firing method, trigger channel/group and compatibility.",
+        "Dark band: use a verified shutter speed at or below actual sync; do not enable HSS by assumption.",
+        "Wrong nose-shadow pattern: change horizontal angle/height in small steps and check face orientation.",
+        "Harsh transition: increase apparent source size within safe room limits; record the change.",
+        "Flat shadows or bright background: reduce unwanted ambient/bounce and feather away from background; no extra home equipment is required.",
+        "Unstable stand or cramped clearance: lower/reposition the light or choose a safe alternative; never trade safety for a pattern."
+      ],
+      "exercises": [
+        {
+          "stage": "A — Initial recreation",
+          "instructions": [
+            "Study the approved AI-generated target and its pattern caveat; follow written criteria for real facial shadows.",
+            "Use a static object for safe setup/exposure, then a self-portrait or consenting person to validate the face.",
+            "Turn the face toward the key so the camera sees more shadow-side cheek. This is a face-to-camera relationship, not its own nose-shadow pattern."
+          ],
+          "assessment": [
+            "Can identify intended pattern in the actual frame, or explain why it is an approximation.",
+            "Skin exposure is deliberate and support is safe."
+          ]
+        },
+        {
+          "stage": "B — Controlled variations",
+          "instructions": [
+            "Change one variable per comparison and record both settings and result.",
+            "Horizontal angle changes nose/cheek shadow and which face side is lit. Height changes downward shadow and catchlight; watch lost eyes.",
+            "Distance changes exposure, apparent softness and background falloff. Power changes flash contribution; record actual output.",
+            "Subject orientation changes short/broad relationship and nose shadow. Background distance changes spill/separation.",
+            "Ambient exposure changes room contribution within sync limits. Feathering changes gradient and spill; recheck exposure."
+          ],
+          "assessment": [
+            "Predict a change, compare frames and explain actual differences without assuming the diagram predicts them."
+          ]
+        },
+        {
+          "stage": "C — Repeatability",
+          "instructions": [
+            "Save successful geometry, equipment, settings, result and observations.",
+            "Dismantle; rebuild on a different occasion from the record alone.",
+            "Compare pose-independent skin exposure, facial shadow, softness and background."
+          ],
+          "assessment": [
+            "Similar results or measured explanation of differences; no competence inferred from completion."
+          ]
+        },
+        {
+          "stage": "D — Studio preparation",
+          "instructions": [
+            "Open the paired studio configuration. Identify unknown controls and trigger requirements.",
+            "Use a successful home record to make a linked studio plan, clearing numerical power and equipment assumptions.",
+            "Prepare target geometry and a test-frame exposure calibration sequence."
+          ],
+          "assessment": [
+            "Plan states what is known, what changes and what must be verified with staff."
+          ]
+        },
+        {
+          "stage": "E — Portrait application",
+          "instructions": [
+            "Use a proven home setup and a consenting subject.",
+            "Concentrate on rapport, Body → Chin → Eyes and expression; pause technical experiments.",
+            "Request optional comfort and clarity feedback."
+          ],
+          "assessment": [
+            "Technical result remains dependable while subject experience and direction receive attention."
+          ]
+        }
+      ],
+      "source_references": [
+        "SRC-M2L",
+        "SRC-M2",
+        "SRC-STUDIO",
+        "SRC-KB"
+      ],
+      "validation_status": "Instruction requires physical validation. Approved AI image is illustrative only; see visible pattern caveats."
+    },
+    {
+      "id": "LIGHT-BROAD",
+      "name": "Broad",
+      "description": "The broader camera-facing cheek is illuminated.",
+      "intended_result": "The broader camera-facing cheek is illuminated.",
+      "applications": "Open portraits where a larger lit facial area supports intent.",
+      "recognition": "Place the key on the camera-facing cheek side of the turned face; check which cheek looks broader from the lens.",
+      "reference_status": "Approved Product Owner-supplied AI-generated illustration; not an experimentally verified lighting result.",
+      "home": {
+        "environment": "home_single_flash",
+        "equipment": "One owned conventional flash, one stable stand, one compatible softbox and the existing camera. Confirm safe mounting and an existing compatible firing method; no trigger purchase, TTL, HSS or remote power control assumed.",
+        "placement": "Start about 35° horizontally from the camera-to-subject axis and 20° above eye level. Signed angles indicate the side; mirror the whole setup if desired.",
+        "height": "Set modifier centre to eye height plus distance × tan(elevation); this is a starting geometry, not an instruction to exceed stand limits.",
+        "distance": "Try about 0.8–1.2 m from modifier to face if room, modifier size and stability allow. Measure actual distance; adjust to taste and output.",
+        "modifier": "Aim the softbox toward face initially, then feather its edge across face to reduce spill; keep stand upright and stable.",
+        "subject": "Face orientation starts around -25° from camera. Adjust by the actual pattern and subject comfort, not a rigid angle.",
+        "background": "Start with the subject about 1.5 m from background if space allows; record the real distance and background brightness. More separation often limits spill but is not always possible.",
+        "ambient": "Make an ambient-only test. Reduce unwanted room-light contribution within safe sync and camera limits; retain ambient deliberately when it supports the portrait.",
+        "camera": "RAW, manual exposure if comfortable; ISO 100–400, f/4–f/8 and 1/125 s are possible starting tests only. Check actual sync limit, exposure, depth of field and camera capability. Do not assume HSS.",
+        "power": "Use manual flash if available. Begin at a conservative supported power, make a test and change one variable at a time; fractions are device-specific. Avoid rapid full-power bursts; follow thermal guidance.",
+        "safety": "Spread stand legs fully on level ground, keep cables and legs out of walking paths, verify softbox attachment, allow head/ceiling clearance and stop if unstable. No overhead boom or unsupported overhang.",
+        "steps": [
+          "Check firing method, sync and safe mounting before a person enters.",
+          "Position subject or test target and mark subject/camera/background distances.",
+          "Place softbox at the recorded angle, distance and elevation.",
+          "Make ambient-only frame, then flash frame.",
+          "Inspect skin exposure and the intended facial shadow pattern; use small position changes.",
+          "Record all settings and actual geometry, then make the portrait."
+        ],
+        "exposure": [
+          "If flash-lit face is dark, increase flash output gradually or bring the source closer, then recheck softness and pattern.",
+          "If too bright, lower output first; aperture/ISO changes also affect flash and ambient. Shutter changes within sync mainly alter ambient contribution.",
+          "Check histogram/clipping and facial detail on a calibrated practical display; evaluate highlights and shadow intent, not just average brightness.",
+          "A test object establishes position and exposure only; facial shadow patterns require a face or self-portrait."
+        ]
+      },
+      "studio": {
+        "environment": "rented_studio",
+        "equipment": "One rented studio strobe with compatible softbox, suitable stable stand/support and a studio-confirmed camera-compatible trigger. Ask staff for equipment orientation.",
+        "placement": "Start about 35° horizontally from the camera-to-subject axis and 20° above eye level. Signed angles indicate the side; mirror the whole setup if desired. Preserve the face/light/camera relationship from the home setup.",
+        "height": "Set modifier centre to eye height plus distance × tan(elevation); this is a starting geometry, not an instruction to exceed stand limits.",
+        "distance": "Start with the recorded home distance; match apparent modifier size, then adjust for the studio modifier and available room.",
+        "modifier": "A studio softbox of similar apparent size is the simplest equivalent. A larger modifier at the same distance changes shadow transition and spill; evaluate rather than assuming equivalence.",
+        "subject": "Face orientation starts around -25° from camera. Adjust by the actual pattern and subject comfort, not a rigid angle.",
+        "background": "Match the home visual background target, not merely its distance. Studio walls, ceiling and larger room alter bounce and spill.",
+        "ambient": "Test with flash disabled; control studio ambient and modelling-light contribution within sync limits.",
+        "camera": "RAW, manual exposure if comfortable; ISO 100–400, f/4–f/8 and 1/125 s are possible starting tests only. Check actual sync limit, exposure, depth of field and camera capability. Do not assume HSS. Confirm studio trigger latency and strobe sync limitations; lower shutter speed if a dark band appears.",
+        "power": "Studio joules, stop scales and fractional readouts do not equal speedlight fractions. Set low supported power and recalibrate with test frames or a meter if supplied.",
+        "safety": "Use studio-approved stand/support and modifier fittings; ask staff about ballast, cable routing and safe clearances. Never loosen unfamiliar fittings under load.",
+        "steps": [
+          "Ask staff to identify strobe controls, power scale, modelling light, trigger and modifier mount.",
+          "Test compatibility and full-frame synchronisation at conservative settings.",
+          "Rebuild the known subject/camera/light geometry and match modifier apparent size.",
+          "Use modelling light for placement, then flash test frames to recalibrate exposure.",
+          "Fine-tune facial shadow and background spill, then record equipment-specific values.",
+          "Dismantle and repeat only after confirming safe handling."
+        ],
+        "exposure": [
+          "Keep intended aperture and subject geometry initially; establish correct exposure by studio strobe output tests.",
+          "Do not translate the recorded home fractional power into a studio power number.",
+          "If minimum output is too strong, adjust ISO/aperture or distance safely and record the changed visual effect.",
+          "Check the same skin-highlight and facial-shadow criteria as home; modelling light alone is insufficient."
+        ],
+        "trigger": "Confirm trigger mount/protocol, channel/group, firing mode and camera sync with staff. Test one light before adding complexity. Do not assume TTL, HSS or remote power adjustment.",
+        "modelling_light": "Use modelling light to preview geometry and catchlights, then verify actual flash shadows/exposure. Modelling brightness does not measure flash output; check heat and subject comfort."
+      },
+      "geometry": {
+        "angle": 35,
+        "elevation": 20,
+        "face": -25,
+        "distance": 1.0,
+        "background": 1.5
+      },
+      "same": [
+        "Creative objective and intended visual result",
+        "Light/face/camera geometry and subject orientation",
+        "Desired facial shadows and deliberate tonal relationships"
+      ],
+      "changes": [
+        "Source controls and output calibration",
+        "Modifier apparent size, edge quality and spill",
+        "Trigger protocol and actual sync limit",
+        "Modelling lights, room bounce and background properties"
+      ],
+      "transfer": [
+        "Select a successful home record and its visual target.",
+        "Ask staff to confirm safe support and compatible studio firing.",
+        "Rebuild geometry and apparent source size before changing exposure.",
+        "Start low and calibrate studio output through test frames.",
+        "Compare face pattern, skin exposure and background; adjust one variable.",
+        "Save a separate linked studio record with actual equipment values."
+      ],
+      "optional_enhancements": [
+        "Larger softbox for changed softness; re-evaluate distance and spill.",
+        "Studio-supplied grid or negative fill for spill/shadow control after baseline.",
+        "Reflector or fill light only if desired shadow detail cannot be achieved; optional.",
+        "Rim or background light only for a deliberate separation goal; establish one-light result first."
+      ],
+      "troubleshooting": [
+        "No flash: check wake state, firing method, trigger channel/group and compatibility.",
+        "Dark band: use a verified shutter speed at or below actual sync; do not enable HSS by assumption.",
+        "Wrong nose-shadow pattern: change horizontal angle/height in small steps and check face orientation.",
+        "Harsh transition: increase apparent source size within safe room limits; record the change.",
+        "Flat shadows or bright background: reduce unwanted ambient/bounce and feather away from background; no extra home equipment is required.",
+        "Unstable stand or cramped clearance: lower/reposition the light or choose a safe alternative; never trade safety for a pattern."
+      ],
+      "exercises": [
+        {
+          "stage": "A — Initial recreation",
+          "instructions": [
+            "Study the approved AI-generated target and its pattern caveat; follow written criteria for real facial shadows.",
+            "Use a static object for safe setup/exposure, then a self-portrait or consenting person to validate the face.",
+            "Place the key on the camera-facing cheek side of the turned face; check which cheek looks broader from the lens."
+          ],
+          "assessment": [
+            "Can identify intended pattern in the actual frame, or explain why it is an approximation.",
+            "Skin exposure is deliberate and support is safe."
+          ]
+        },
+        {
+          "stage": "B — Controlled variations",
+          "instructions": [
+            "Change one variable per comparison and record both settings and result.",
+            "Horizontal angle changes nose/cheek shadow and which face side is lit. Height changes downward shadow and catchlight; watch lost eyes.",
+            "Distance changes exposure, apparent softness and background falloff. Power changes flash contribution; record actual output.",
+            "Subject orientation changes short/broad relationship and nose shadow. Background distance changes spill/separation.",
+            "Ambient exposure changes room contribution within sync limits. Feathering changes gradient and spill; recheck exposure."
+          ],
+          "assessment": [
+            "Predict a change, compare frames and explain actual differences without assuming the diagram predicts them."
+          ]
+        },
+        {
+          "stage": "C — Repeatability",
+          "instructions": [
+            "Save successful geometry, equipment, settings, result and observations.",
+            "Dismantle; rebuild on a different occasion from the record alone.",
+            "Compare pose-independent skin exposure, facial shadow, softness and background."
+          ],
+          "assessment": [
+            "Similar results or measured explanation of differences; no competence inferred from completion."
+          ]
+        },
+        {
+          "stage": "D — Studio preparation",
+          "instructions": [
+            "Open the paired studio configuration. Identify unknown controls and trigger requirements.",
+            "Use a successful home record to make a linked studio plan, clearing numerical power and equipment assumptions.",
+            "Prepare target geometry and a test-frame exposure calibration sequence."
+          ],
+          "assessment": [
+            "Plan states what is known, what changes and what must be verified with staff."
+          ]
+        },
+        {
+          "stage": "E — Portrait application",
+          "instructions": [
+            "Use a proven home setup and a consenting subject.",
+            "Concentrate on rapport, Body → Chin → Eyes and expression; pause technical experiments.",
+            "Request optional comfort and clarity feedback."
+          ],
+          "assessment": [
+            "Technical result remains dependable while subject experience and direction receive attention."
+          ]
+        }
+      ],
+      "source_references": [
+        "SRC-M2L",
+        "SRC-M2",
+        "SRC-STUDIO",
+        "SRC-KB"
+      ],
+      "validation_status": "Instruction requires physical validation. Approved AI image is illustrative only; see visible pattern caveats."
+    },
+    {
+      "id": "LIGHT-SOFT-FRONTAL",
+      "name": "Soft frontal",
+      "description": "Gentle shadows with transitions softened by a relatively large nearby source.",
+      "intended_result": "Gentle shadows with transitions softened by a relatively large nearby source.",
+      "applications": "Calm, accessible portraits and subjects preferring less dramatic modelling.",
+      "recognition": "Place softbox close to the camera axis and near enough to appear large, keeping camera and stand safely separate.",
+      "reference_status": "Approved Product Owner-supplied AI-generated illustration; not an experimentally verified lighting result.",
+      "home": {
+        "environment": "home_single_flash",
+        "equipment": "One owned conventional flash, one stable stand, one compatible softbox and the existing camera. Confirm safe mounting and an existing compatible firing method; no trigger purchase, TTL, HSS or remote power control assumed.",
+        "placement": "Start about 10° horizontally from the camera-to-subject axis and 10° above eye level. Signed angles indicate the side; mirror the whole setup if desired.",
+        "height": "Set modifier centre to eye height plus distance × tan(elevation); this is a starting geometry, not an instruction to exceed stand limits.",
+        "distance": "Try about 0.8–1.2 m from modifier to face if room, modifier size and stability allow. Measure actual distance; adjust to taste and output.",
+        "modifier": "Aim the softbox toward face initially, then feather its edge across face to reduce spill; keep stand upright and stable.",
+        "subject": "Face orientation starts around 0° from camera. Adjust by the actual pattern and subject comfort, not a rigid angle.",
+        "background": "Start with the subject about 1.5 m from background if space allows; record the real distance and background brightness. More separation often limits spill but is not always possible.",
+        "ambient": "Make an ambient-only test. Reduce unwanted room-light contribution within safe sync and camera limits; retain ambient deliberately when it supports the portrait.",
+        "camera": "RAW, manual exposure if comfortable; ISO 100–400, f/4–f/8 and 1/125 s are possible starting tests only. Check actual sync limit, exposure, depth of field and camera capability. Do not assume HSS.",
+        "power": "Use manual flash if available. Begin at a conservative supported power, make a test and change one variable at a time; fractions are device-specific. Avoid rapid full-power bursts; follow thermal guidance.",
+        "safety": "Spread stand legs fully on level ground, keep cables and legs out of walking paths, verify softbox attachment, allow head/ceiling clearance and stop if unstable. No overhead boom or unsupported overhang.",
+        "steps": [
+          "Check firing method, sync and safe mounting before a person enters.",
+          "Position subject or test target and mark subject/camera/background distances.",
+          "Place softbox at the recorded angle, distance and elevation.",
+          "Make ambient-only frame, then flash frame.",
+          "Inspect skin exposure and the intended facial shadow pattern; use small position changes.",
+          "Record all settings and actual geometry, then make the portrait."
+        ],
+        "exposure": [
+          "If flash-lit face is dark, increase flash output gradually or bring the source closer, then recheck softness and pattern.",
+          "If too bright, lower output first; aperture/ISO changes also affect flash and ambient. Shutter changes within sync mainly alter ambient contribution.",
+          "Check histogram/clipping and facial detail on a calibrated practical display; evaluate highlights and shadow intent, not just average brightness.",
+          "A test object establishes position and exposure only; facial shadow patterns require a face or self-portrait."
+        ]
+      },
+      "studio": {
+        "environment": "rented_studio",
+        "equipment": "One rented studio strobe with compatible softbox, suitable stable stand/support and a studio-confirmed camera-compatible trigger. Ask staff for equipment orientation.",
+        "placement": "Start about 10° horizontally from the camera-to-subject axis and 10° above eye level. Signed angles indicate the side; mirror the whole setup if desired. Preserve the face/light/camera relationship from the home setup.",
+        "height": "Set modifier centre to eye height plus distance × tan(elevation); this is a starting geometry, not an instruction to exceed stand limits.",
+        "distance": "Start with the recorded home distance; match apparent modifier size, then adjust for the studio modifier and available room.",
+        "modifier": "A studio softbox of similar apparent size is the simplest equivalent. A larger modifier at the same distance changes shadow transition and spill; evaluate rather than assuming equivalence.",
+        "subject": "Face orientation starts around 0° from camera. Adjust by the actual pattern and subject comfort, not a rigid angle.",
+        "background": "Match the home visual background target, not merely its distance. Studio walls, ceiling and larger room alter bounce and spill.",
+        "ambient": "Test with flash disabled; control studio ambient and modelling-light contribution within sync limits.",
+        "camera": "RAW, manual exposure if comfortable; ISO 100–400, f/4–f/8 and 1/125 s are possible starting tests only. Check actual sync limit, exposure, depth of field and camera capability. Do not assume HSS. Confirm studio trigger latency and strobe sync limitations; lower shutter speed if a dark band appears.",
+        "power": "Studio joules, stop scales and fractional readouts do not equal speedlight fractions. Set low supported power and recalibrate with test frames or a meter if supplied.",
+        "safety": "Use studio-approved stand/support and modifier fittings; ask staff about ballast, cable routing and safe clearances. Never loosen unfamiliar fittings under load.",
+        "steps": [
+          "Ask staff to identify strobe controls, power scale, modelling light, trigger and modifier mount.",
+          "Test compatibility and full-frame synchronisation at conservative settings.",
+          "Rebuild the known subject/camera/light geometry and match modifier apparent size.",
+          "Use modelling light for placement, then flash test frames to recalibrate exposure.",
+          "Fine-tune facial shadow and background spill, then record equipment-specific values.",
+          "Dismantle and repeat only after confirming safe handling."
+        ],
+        "exposure": [
+          "Keep intended aperture and subject geometry initially; establish correct exposure by studio strobe output tests.",
+          "Do not translate the recorded home fractional power into a studio power number.",
+          "If minimum output is too strong, adjust ISO/aperture or distance safely and record the changed visual effect.",
+          "Check the same skin-highlight and facial-shadow criteria as home; modelling light alone is insufficient."
+        ],
+        "trigger": "Confirm trigger mount/protocol, channel/group, firing mode and camera sync with staff. Test one light before adding complexity. Do not assume TTL, HSS or remote power adjustment.",
+        "modelling_light": "Use modelling light to preview geometry and catchlights, then verify actual flash shadows/exposure. Modelling brightness does not measure flash output; check heat and subject comfort."
+      },
+      "geometry": {
+        "angle": 10,
+        "elevation": 10,
+        "face": 0,
+        "distance": 1.0,
+        "background": 1.5
+      },
+      "same": [
+        "Creative objective and intended visual result",
+        "Light/face/camera geometry and subject orientation",
+        "Desired facial shadows and deliberate tonal relationships"
+      ],
+      "changes": [
+        "Source controls and output calibration",
+        "Modifier apparent size, edge quality and spill",
+        "Trigger protocol and actual sync limit",
+        "Modelling lights, room bounce and background properties"
+      ],
+      "transfer": [
+        "Select a successful home record and its visual target.",
+        "Ask staff to confirm safe support and compatible studio firing.",
+        "Rebuild geometry and apparent source size before changing exposure.",
+        "Start low and calibrate studio output through test frames.",
+        "Compare face pattern, skin exposure and background; adjust one variable.",
+        "Save a separate linked studio record with actual equipment values."
+      ],
+      "optional_enhancements": [
+        "Larger softbox for changed softness; re-evaluate distance and spill.",
+        "Studio-supplied grid or negative fill for spill/shadow control after baseline.",
+        "Reflector or fill light only if desired shadow detail cannot be achieved; optional.",
+        "Rim or background light only for a deliberate separation goal; establish one-light result first."
+      ],
+      "troubleshooting": [
+        "No flash: check wake state, firing method, trigger channel/group and compatibility.",
+        "Dark band: use a verified shutter speed at or below actual sync; do not enable HSS by assumption.",
+        "Wrong nose-shadow pattern: change horizontal angle/height in small steps and check face orientation.",
+        "Harsh transition: increase apparent source size within safe room limits; record the change.",
+        "Flat shadows or bright background: reduce unwanted ambient/bounce and feather away from background; no extra home equipment is required.",
+        "Unstable stand or cramped clearance: lower/reposition the light or choose a safe alternative; never trade safety for a pattern."
+      ],
+      "exercises": [
+        {
+          "stage": "A — Initial recreation",
+          "instructions": [
+            "Study the approved AI-generated target and its pattern caveat; follow written criteria for real facial shadows.",
+            "Use a static object for safe setup/exposure, then a self-portrait or consenting person to validate the face.",
+            "Place softbox close to the camera axis and near enough to appear large, keeping camera and stand safely separate."
+          ],
+          "assessment": [
+            "Can identify intended pattern in the actual frame, or explain why it is an approximation.",
+            "Skin exposure is deliberate and support is safe."
+          ]
+        },
+        {
+          "stage": "B — Controlled variations",
+          "instructions": [
+            "Change one variable per comparison and record both settings and result.",
+            "Horizontal angle changes nose/cheek shadow and which face side is lit. Height changes downward shadow and catchlight; watch lost eyes.",
+            "Distance changes exposure, apparent softness and background falloff. Power changes flash contribution; record actual output.",
+            "Subject orientation changes short/broad relationship and nose shadow. Background distance changes spill/separation.",
+            "Ambient exposure changes room contribution within sync limits. Feathering changes gradient and spill; recheck exposure."
+          ],
+          "assessment": [
+            "Predict a change, compare frames and explain actual differences without assuming the diagram predicts them."
+          ]
+        },
+        {
+          "stage": "C — Repeatability",
+          "instructions": [
+            "Save successful geometry, equipment, settings, result and observations.",
+            "Dismantle; rebuild on a different occasion from the record alone.",
+            "Compare pose-independent skin exposure, facial shadow, softness and background."
+          ],
+          "assessment": [
+            "Similar results or measured explanation of differences; no competence inferred from completion."
+          ]
+        },
+        {
+          "stage": "D — Studio preparation",
+          "instructions": [
+            "Open the paired studio configuration. Identify unknown controls and trigger requirements.",
+            "Use a successful home record to make a linked studio plan, clearing numerical power and equipment assumptions.",
+            "Prepare target geometry and a test-frame exposure calibration sequence."
+          ],
+          "assessment": [
+            "Plan states what is known, what changes and what must be verified with staff."
+          ]
+        },
+        {
+          "stage": "E — Portrait application",
+          "instructions": [
+            "Use a proven home setup and a consenting subject.",
+            "Concentrate on rapport, Body → Chin → Eyes and expression; pause technical experiments.",
+            "Request optional comfort and clarity feedback."
+          ],
+          "assessment": [
+            "Technical result remains dependable while subject experience and direction receive attention."
+          ]
+        }
+      ],
+      "source_references": [
+        "SRC-M2L",
+        "SRC-M2",
+        "SRC-STUDIO",
+        "SRC-KB"
+      ],
+      "validation_status": "Instruction requires physical validation. Approved AI image is illustrative only; see visible pattern caveats."
+    },
+    {
+      "id": "LIGHT-LOW-KEY",
+      "name": "Low-key",
+      "description": "A predominantly dark tonal image with controlled lit areas and retained intentional detail.",
+      "intended_result": "A predominantly dark tonal image with controlled lit areas and retained intentional detail.",
+      "applications": "Moody character and identity portraits.",
+      "recognition": "Keep light off background, increase subject/background separation where space permits, and expose the lit skin deliberately. Low-key is tonal treatment and can use loop, Rembrandt, split or short lighting.",
+      "reference_status": "Approved Product Owner-supplied AI-generated illustration; not an experimentally verified lighting result.",
+      "home": {
+        "environment": "home_single_flash",
+        "equipment": "One owned conventional flash, one stable stand, one compatible softbox and the existing camera. Confirm safe mounting and an existing compatible firing method; no trigger purchase, TTL, HSS or remote power control assumed.",
+        "placement": "Start about 50° horizontally from the camera-to-subject axis and 25° above eye level. Signed angles indicate the side; mirror the whole setup if desired.",
+        "height": "Set modifier centre to eye height plus distance × tan(elevation); this is a starting geometry, not an instruction to exceed stand limits.",
+        "distance": "Try about 0.8–1.2 m from modifier to face if room, modifier size and stability allow. Measure actual distance; adjust to taste and output.",
+        "modifier": "Aim the softbox toward face initially, then feather its edge across face to reduce spill; keep stand upright and stable.",
+        "subject": "Face orientation starts around 0° from camera. Adjust by the actual pattern and subject comfort, not a rigid angle.",
+        "background": "Start with the subject about 1.5 m from background if space allows; record the real distance and background brightness. More separation often limits spill but is not always possible.",
+        "ambient": "Make an ambient-only test. Reduce unwanted room-light contribution within safe sync and camera limits; retain ambient deliberately when it supports the portrait.",
+        "camera": "RAW, manual exposure if comfortable; ISO 100–400, f/4–f/8 and 1/125 s are possible starting tests only. Check actual sync limit, exposure, depth of field and camera capability. Do not assume HSS.",
+        "power": "Use manual flash if available. Begin at a conservative supported power, make a test and change one variable at a time; fractions are device-specific. Avoid rapid full-power bursts; follow thermal guidance.",
+        "safety": "Spread stand legs fully on level ground, keep cables and legs out of walking paths, verify softbox attachment, allow head/ceiling clearance and stop if unstable. No overhead boom or unsupported overhang.",
+        "steps": [
+          "Check firing method, sync and safe mounting before a person enters.",
+          "Position subject or test target and mark subject/camera/background distances.",
+          "Place softbox at the recorded angle, distance and elevation.",
+          "Make ambient-only frame, then flash frame.",
+          "Inspect skin exposure and the intended facial shadow pattern; use small position changes.",
+          "Record all settings and actual geometry, then make the portrait."
+        ],
+        "exposure": [
+          "If flash-lit face is dark, increase flash output gradually or bring the source closer, then recheck softness and pattern.",
+          "If too bright, lower output first; aperture/ISO changes also affect flash and ambient. Shutter changes within sync mainly alter ambient contribution.",
+          "Check histogram/clipping and facial detail on a calibrated practical display; evaluate highlights and shadow intent, not just average brightness.",
+          "A test object establishes position and exposure only; facial shadow patterns require a face or self-portrait."
+        ]
+      },
+      "studio": {
+        "environment": "rented_studio",
+        "equipment": "One rented studio strobe with compatible softbox, suitable stable stand/support and a studio-confirmed camera-compatible trigger. Ask staff for equipment orientation.",
+        "placement": "Start about 50° horizontally from the camera-to-subject axis and 25° above eye level. Signed angles indicate the side; mirror the whole setup if desired. Preserve the face/light/camera relationship from the home setup.",
+        "height": "Set modifier centre to eye height plus distance × tan(elevation); this is a starting geometry, not an instruction to exceed stand limits.",
+        "distance": "Start with the recorded home distance; match apparent modifier size, then adjust for the studio modifier and available room.",
+        "modifier": "A studio softbox of similar apparent size is the simplest equivalent. A larger modifier at the same distance changes shadow transition and spill; evaluate rather than assuming equivalence.",
+        "subject": "Face orientation starts around 0° from camera. Adjust by the actual pattern and subject comfort, not a rigid angle.",
+        "background": "Match the home visual background target, not merely its distance. Studio walls, ceiling and larger room alter bounce and spill.",
+        "ambient": "Test with flash disabled; control studio ambient and modelling-light contribution within sync limits.",
+        "camera": "RAW, manual exposure if comfortable; ISO 100–400, f/4–f/8 and 1/125 s are possible starting tests only. Check actual sync limit, exposure, depth of field and camera capability. Do not assume HSS. Confirm studio trigger latency and strobe sync limitations; lower shutter speed if a dark band appears.",
+        "power": "Studio joules, stop scales and fractional readouts do not equal speedlight fractions. Set low supported power and recalibrate with test frames or a meter if supplied.",
+        "safety": "Use studio-approved stand/support and modifier fittings; ask staff about ballast, cable routing and safe clearances. Never loosen unfamiliar fittings under load.",
+        "steps": [
+          "Ask staff to identify strobe controls, power scale, modelling light, trigger and modifier mount.",
+          "Test compatibility and full-frame synchronisation at conservative settings.",
+          "Rebuild the known subject/camera/light geometry and match modifier apparent size.",
+          "Use modelling light for placement, then flash test frames to recalibrate exposure.",
+          "Fine-tune facial shadow and background spill, then record equipment-specific values.",
+          "Dismantle and repeat only after confirming safe handling."
+        ],
+        "exposure": [
+          "Keep intended aperture and subject geometry initially; establish correct exposure by studio strobe output tests.",
+          "Do not translate the recorded home fractional power into a studio power number.",
+          "If minimum output is too strong, adjust ISO/aperture or distance safely and record the changed visual effect.",
+          "Check the same skin-highlight and facial-shadow criteria as home; modelling light alone is insufficient."
+        ],
+        "trigger": "Confirm trigger mount/protocol, channel/group, firing mode and camera sync with staff. Test one light before adding complexity. Do not assume TTL, HSS or remote power adjustment.",
+        "modelling_light": "Use modelling light to preview geometry and catchlights, then verify actual flash shadows/exposure. Modelling brightness does not measure flash output; check heat and subject comfort."
+      },
+      "geometry": {
+        "angle": 50,
+        "elevation": 25,
+        "face": 0,
+        "distance": 1.0,
+        "background": 1.5
+      },
+      "same": [
+        "Creative objective and intended visual result",
+        "Light/face/camera geometry and subject orientation",
+        "Desired facial shadows and deliberate tonal relationships"
+      ],
+      "changes": [
+        "Source controls and output calibration",
+        "Modifier apparent size, edge quality and spill",
+        "Trigger protocol and actual sync limit",
+        "Modelling lights, room bounce and background properties"
+      ],
+      "transfer": [
+        "Select a successful home record and its visual target.",
+        "Ask staff to confirm safe support and compatible studio firing.",
+        "Rebuild geometry and apparent source size before changing exposure.",
+        "Start low and calibrate studio output through test frames.",
+        "Compare face pattern, skin exposure and background; adjust one variable.",
+        "Save a separate linked studio record with actual equipment values."
+      ],
+      "optional_enhancements": [
+        "Larger softbox for changed softness; re-evaluate distance and spill.",
+        "Studio-supplied grid or negative fill for spill/shadow control after baseline.",
+        "Reflector or fill light only if desired shadow detail cannot be achieved; optional.",
+        "Rim or background light only for a deliberate separation goal; establish one-light result first."
+      ],
+      "troubleshooting": [
+        "No flash: check wake state, firing method, trigger channel/group and compatibility.",
+        "Dark band: use a verified shutter speed at or below actual sync; do not enable HSS by assumption.",
+        "Wrong nose-shadow pattern: change horizontal angle/height in small steps and check face orientation.",
+        "Harsh transition: increase apparent source size within safe room limits; record the change.",
+        "Flat shadows or bright background: reduce unwanted ambient/bounce and feather away from background; no extra home equipment is required.",
+        "Unstable stand or cramped clearance: lower/reposition the light or choose a safe alternative; never trade safety for a pattern."
+      ],
+      "exercises": [
+        {
+          "stage": "A — Initial recreation",
+          "instructions": [
+            "Study the approved AI-generated target and its pattern caveat; follow written criteria for real facial shadows.",
+            "Use a static object for safe setup/exposure, then a self-portrait or consenting person to validate the face.",
+            "Keep light off background, increase subject/background separation where space permits, and expose the lit skin deliberately. Low-key is tonal treatment and can use loop, Rembrandt, split or short lighting."
+          ],
+          "assessment": [
+            "Can identify intended pattern in the actual frame, or explain why it is an approximation.",
+            "Skin exposure is deliberate and support is safe."
+          ]
+        },
+        {
+          "stage": "B — Controlled variations",
+          "instructions": [
+            "Change one variable per comparison and record both settings and result.",
+            "Horizontal angle changes nose/cheek shadow and which face side is lit. Height changes downward shadow and catchlight; watch lost eyes.",
+            "Distance changes exposure, apparent softness and background falloff. Power changes flash contribution; record actual output.",
+            "Subject orientation changes short/broad relationship and nose shadow. Background distance changes spill/separation.",
+            "Ambient exposure changes room contribution within sync limits. Feathering changes gradient and spill; recheck exposure."
+          ],
+          "assessment": [
+            "Predict a change, compare frames and explain actual differences without assuming the diagram predicts them."
+          ]
+        },
+        {
+          "stage": "C — Repeatability",
+          "instructions": [
+            "Save successful geometry, equipment, settings, result and observations.",
+            "Dismantle; rebuild on a different occasion from the record alone.",
+            "Compare pose-independent skin exposure, facial shadow, softness and background."
+          ],
+          "assessment": [
+            "Similar results or measured explanation of differences; no competence inferred from completion."
+          ]
+        },
+        {
+          "stage": "D — Studio preparation",
+          "instructions": [
+            "Open the paired studio configuration. Identify unknown controls and trigger requirements.",
+            "Use a successful home record to make a linked studio plan, clearing numerical power and equipment assumptions.",
+            "Prepare target geometry and a test-frame exposure calibration sequence."
+          ],
+          "assessment": [
+            "Plan states what is known, what changes and what must be verified with staff."
+          ]
+        },
+        {
+          "stage": "E — Portrait application",
+          "instructions": [
+            "Use a proven home setup and a consenting subject.",
+            "Concentrate on rapport, Body → Chin → Eyes and expression; pause technical experiments.",
+            "Request optional comfort and clarity feedback."
+          ],
+          "assessment": [
+            "Technical result remains dependable while subject experience and direction receive attention."
+          ]
+        }
+      ],
+      "source_references": [
+        "SRC-M2L",
+        "SRC-M2",
+        "SRC-STUDIO",
+        "SRC-KB"
+      ],
+      "validation_status": "Instruction requires physical validation. Approved AI image is illustrative only; see visible pattern caveats."
+    }
+  ],
+  "photographic_reference_status": "Eight approved AI lighting illustrations and six base-pose illustrations; no specific-variation photographs."
+}

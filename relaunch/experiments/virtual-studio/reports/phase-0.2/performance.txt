@@ -1,0 +1,5 @@
+WebGL 2 · DPR 1 · 812 × 536 CSS px
+ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+37,160 bust triangles · 4 × 512² shadow maps
+both · 4 samples · exposure 1.00 · CPU submission 3.1 ms · interaction cadence 1.2 fps
+Movement: 1.5 fps · 5 frames

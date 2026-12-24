@@ -1,0 +1,15 @@
+import tempfile,threading,functools,shutil
+from pathlib import Path
+from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
+from playwright.sync_api import sync_playwright
+root=Path(__file__).resolve().parents[1];tmp=Path(tempfile.mkdtemp(prefix='portrait-nav-repair-',dir='/workspace/scratch'));site=tmp/'site';site.mkdir();target=site/'photography';shutil.copytree(root/'dist',target)
+class Quiet(SimpleHTTPRequestHandler):
+ def log_message(self,*a):pass
+server=ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,directory=str(site)));threading.Thread(target=server.serve_forever,daemon=True).start();url=f'http://127.0.0.1:{server.server_port}/photography/'
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox']);ctx=b.new_context();page=ctx.new_page();page.goto(url);page.wait_for_selector('#nav');page.evaluate('navigator.serviceWorker.ready');page.reload();page.wait_for_selector('#nav')
+ page.evaluate('''async()=>{let d=await new Promise(r=>{let q=indexedDB.open('portrait-relaunch',1);q.onsuccess=()=>r(q.result)});await new Promise(r=>{let t=d.transaction('state','readwrite');t.objectStore('state').put('keep my records','recovery-test');t.oncomplete=r});d.close();for(let key of await caches.keys())await caches.delete(key)}''');page.reload();page.wait_for_selector('#nav');assert page.locator('h1').inner_text()=='My Plan'
+ page.evaluate('''async()=>{for(let key of await caches.keys())await caches.delete(key)}''');ctx.set_offline(True);page.reload();page.get_by_role('heading',name='Reconnect to reopen Portrait Relaunch').wait_for();ctx.set_offline(False);page.get_by_role('button',name='Try again').click();page.wait_for_selector('#nav');assert page.evaluate('''async()=>{let d=await new Promise(r=>{let q=indexedDB.open('portrait-relaunch',1);q.onsuccess=()=>r(q.result)});return await new Promise(r=>{let q=d.transaction('state').objectStore('state').get('recovery-test');q.onsuccess=()=>r(q.result)})}''')=='keep my records';ctx.close()
+ old=max(Path('/workspace/scratch').glob('portrait-release-1.2.0-*'),key=lambda p:p.stat().st_mtime);shutil.copytree(old,target,dirs_exist_ok=True,ignore=shutil.ignore_patterns('.git'));ctx=b.new_context();page=ctx.new_page();page.goto(url);page.wait_for_selector('#nav');page.evaluate('navigator.serviceWorker.ready');page.reload();page.wait_for_selector('#nav');page.evaluate('''async()=>{for(let key of await caches.keys())await caches.delete(key)}''');shutil.copytree(root/'dist',target,dirs_exist_ok=True)
+ page.evaluate('''async()=>{window.repaired=new Promise(r=>navigator.serviceWorker.addEventListener('controllerchange',r,{once:true}));let reg=await navigator.serviceWorker.getRegistration();await reg.update();await window.repaired}''');page.reload();page.get_by_text('Version '+__import__('json').loads((root/'package.json').read_text())['version'],exact=True).wait_for();b.close()
+server.shutdown();print('PASS: evicted cache online reload; offline recovery page; reconnect recovery; IndexedDB retained; old 1.2.0 worker repaired without site-data deletion')

@@ -1,0 +1,677 @@
+{
+  "schema_version": "1.0",
+  "purpose": "Private text-only posing companion; adapt every pose to the person and situation.",
+  "source_policy": "Source IDs resolve in source-register.md. Visual descriptions replace identifiable mentorship images.",
+  "direction_frameworks": [
+    {
+      "id": "DIR-01",
+      "name": "Body → Chin → Eyes",
+      "use": "Change the body first, then head/chin, then gaze. Give one observable cue at a time; stop or adapt when uncomfortable.",
+      "sources": [
+        "SRC-M2"
+      ]
+    },
+    {
+      "id": "DIR-02",
+      "name": "Connect → Build → Turn → Reveal",
+      "use": "Start with easy connection, build a base, turn for variety, then invite a fresh expression or gaze. Stages can be revisited rather than forced.",
+      "sources": [
+        "SRC-M2",
+        "SRC-M2G"
+      ]
+    },
+    {
+      "id": "DIR-03",
+      "name": "3-2-1 Method",
+      "use": "From a comfortable base, consider three body angles, two hand positions and one breath/expression reset. Choose only variations that suit the subject.",
+      "sources": [
+        "SRC-M2R"
+      ]
+    },
+    {
+      "id": "DIR-04",
+      "name": "BASE–FRAME–FIRE",
+      "use": "Set a stable base, check crop/light/background, then invite the expression and photograph the transition.",
+      "sources": [
+        "SRC-M2R"
+      ]
+    }
+  ],
+  "families": [
+    "standing",
+    "stool",
+    "chair",
+    "wall",
+    "table",
+    "close_up"
+  ],
+  "poses": [
+    {
+      "id": "POSE-ST-01",
+      "name": "Angled standing base",
+      "base_pose_family": "standing",
+      "intended_photographic_effect": "Open, confident character portrait.",
+      "subject_considerations": "Offer seated alternative if standing is tiring; adapt stance to mobility and balance.",
+      "body_positioning": "Weight comfortably on one leg; torso turned modestly from camera; shoulders relaxed.",
+      "hand_positioning": "Arms loose with visible space from torso.",
+      "chin_and_head_positioning": "Chin slightly forward and adjusted in small steps; avoid neck compression.",
+      "gaze": "Begin toward camera, then shift off-camera.",
+      "expression": "Neutral to soft engaged.",
+      "verbal_direction_phrases": [
+        "Turn your body a little away from me.",
+        "Let your weight settle on the leg that feels comfortable.",
+        "Now bring just your eyes back to me."
+      ],
+      "common_mistakes": [
+        "Squared shoulders",
+        "equal stiff weight",
+        "arms pressed against body"
+      ],
+      "corrective_direction": [
+        "Soften one knee and leave a little air beside your arm."
+      ],
+      "next_pose_ids": [
+        "POSE-ST-02",
+        "POSE-ST-03",
+        "POSE-SL-01",
+        "POSE-CU-01"
+      ],
+      "source_references": [
+        "SRC-M1",
+        "SRC-KB"
+      ],
+      "visual_reference_description": "Full or three-quarter frame showing unequal weight, body angle and arm gap.",
+      "content_origin": "adapted_source",
+      "validation_status": "needs_subject_validation"
+    },
+    {
+      "id": "POSE-ST-02",
+      "name": "Soft folded arms",
+      "base_pose_family": "standing",
+      "intended_photographic_effect": "Composed, self-possessed portrait without defensive tension.",
+      "subject_considerations": "Ask whether folded arms feel natural; omit if uncomfortable.",
+      "body_positioning": "Keep angled base and weight shift.",
+      "hand_positioning": "Cross arms loosely; let hands rest visibly without gripping.",
+      "chin_and_head_positioning": "Extend neck gently; chin adjustment only after body settles.",
+      "gaze": "Camera or just past lens.",
+      "expression": "Relaxed, attentive.",
+      "verbal_direction_phrases": [
+        "Keep that body angle.",
+        "Bring your arms together loosely, as if you could unfold them easily.",
+        "Let your shoulders drop and look back here."
+      ],
+      "common_mistakes": [
+        "Tight crossed arms",
+        "arms and legs both crossed",
+        "hidden tense hands"
+      ],
+      "corrective_direction": [
+        "Unclench the hands and open the elbows slightly; if it feels closed, return to loose arms."
+      ],
+      "next_pose_ids": [
+        "POSE-ST-01",
+        "POSE-ST-03",
+        "POSE-CU-01"
+      ],
+      "source_references": [
+        "SRC-M1"
+      ],
+      "visual_reference_description": "Waist-up view with loose crossed arms, relaxed shoulders and visible hands.",
+      "content_origin": "adapted_source",
+      "validation_status": "needs_subject_validation"
+    },
+    {
+      "id": "POSE-ST-03",
+      "name": "Hands at pockets",
+      "base_pose_family": "standing",
+      "intended_photographic_effect": "Casual confidence and natural hand placement.",
+      "subject_considerations": "Works only with appropriate clothing; offer waistband or relaxed hands instead.",
+      "body_positioning": "Maintain comfortable one-leg weight shift; avoid leaning backward.",
+      "hand_positioning": "Place thumbs or a few fingers lightly at pockets; leave part of hand visible.",
+      "chin_and_head_positioning": "Small chin-forward cue; adjust head tilt naturally.",
+      "gaze": "Camera, then side glance.",
+      "expression": "Easy and conversational.",
+      "verbal_direction_phrases": [
+        "Keep the weight there.",
+        "Rest just your thumbs at the pockets and leave your hands relaxed.",
+        "Turn your chin a touch toward the light."
+      ],
+      "common_mistakes": [
+        "Hands buried",
+        "raised shoulders",
+        "symmetrical rigid elbows"
+      ],
+      "corrective_direction": [
+        "Bring one hand partly out and relax that shoulder."
+      ],
+      "next_pose_ids": [
+        "POSE-ST-01",
+        "POSE-WA-01",
+        "POSE-SL-01"
+      ],
+      "source_references": [
+        "SRC-M1"
+      ],
+      "visual_reference_description": "Three-quarter standing frame with visible relaxed hands and asymmetry.",
+      "content_origin": "adapted_source",
+      "validation_status": "needs_subject_validation"
+    },
+    {
+      "id": "POSE-SL-01",
+      "name": "Angled stool lean",
+      "base_pose_family": "stool",
+      "intended_photographic_effect": "Engaged, direct portrait with forward energy.",
+      "subject_considerations": "Check stool stability and comfort; choose chair if balance or back support is needed.",
+      "body_positioning": "Sit turned toward key light; one knee may be higher if comfortable; lean slightly forward.",
+      "hand_positioning": "One hand rests lightly on thigh; other relaxed with arm separated from torso.",
+      "chin_and_head_positioning": "Neck lengthened, chin subtly forward.",
+      "gaze": "Eyes to camera after body settles.",
+      "expression": "Curious or gently engaged.",
+      "verbal_direction_phrases": [
+        "Turn a little toward the light.",
+        "If comfortable, let one knee come slightly higher and lean toward me.",
+        "Now bring just your eyes here."
+      ],
+      "common_mistakes": [
+        "Hunched shoulders",
+        "elbows crushed to body",
+        "unstable stool position"
+      ],
+      "corrective_direction": [
+        "Sit more securely first; ease the lean and leave space around the arms."
+      ],
+      "next_pose_ids": [
+        "POSE-SL-02",
+        "POSE-SL-03",
+        "POSE-CU-02"
+      ],
+      "source_references": [
+        "SRC-M1",
+        "SRC-M2"
+      ],
+      "visual_reference_description": "Mid or close seated frame showing open arm shape and safe forward lean.",
+      "content_origin": "adapted_source",
+      "validation_status": "needs_subject_validation"
+    },
+    {
+      "id": "POSE-SL-02",
+      "name": "Stool chin rest",
+      "base_pose_family": "stool",
+      "intended_photographic_effect": "Thoughtful close portrait.",
+      "subject_considerations": "Avoid sustained wrist/neck strain; never press the palm into the face.",
+      "body_positioning": "Maintain stable seated lean.",
+      "hand_positioning": "Support elbow on thigh if natural; fingertips or knuckles touch chin lightly.",
+      "chin_and_head_positioning": "Chin rests visually above hand rather than collapsing onto it.",
+      "gaze": "Camera or down and back.",
+      "expression": "Quiet, reflective.",
+      "verbal_direction_phrases": [
+        "Stay in that lean.",
+        "Let the hand come near your chin without putting weight on your face.",
+        "Look down for a moment, then let your eyes return."
+      ],
+      "common_mistakes": [
+        "Squashed cheek",
+        "large palm toward lens",
+        "compressed neck"
+      ],
+      "corrective_direction": [
+        "Take the weight off the hand and turn its edge toward me."
+      ],
+      "next_pose_ids": [
+        "POSE-SL-01",
+        "POSE-CU-02",
+        "POSE-CU-04"
+      ],
+      "source_references": [
+        "SRC-M2S",
+        "SRC-M1"
+      ],
+      "visual_reference_description": "Close seated portrait with light hand contact and uncompressed face.",
+      "content_origin": "adapted_source",
+      "validation_status": "needs_subject_validation"
+    },
+    {
+      "id": "POSE-SL-03",
+      "name": "Stool side turn",
+      "base_pose_family": "stool",
+      "intended_photographic_effect": "Shape and directional variety without moving the seat.",
+      "subject_considerations": "Adapt torso rotation to comfort; do not force a twist.",
+      "body_positioning": "Turn seated body about a quarter turn, keeping both feet secure.",
+      "hand_positioning": "Hands rest on thigh or seat edge, not gripping.",
+      "chin_and_head_positioning": "Head returns toward camera in a comfortable range.",
+      "gaze": "Past key light, then camera.",
+      "expression": "Neutral to soft smile.",
+      "verbal_direction_phrases": [
+        "Keep the stool where it is.",
+        "Turn your shoulders a little farther away.",
+        "Now only your head and eyes come back toward me."
+      ],
+      "common_mistakes": [
+        "Overtwisted neck",
+        "gripped seat",
+        "lost posture"
+      ],
+      "corrective_direction": [
+        "Reduce the body turn and let the shoulders drop."
+      ],
+      "next_pose_ids": [
+        "POSE-SL-01",
+        "POSE-CH-01",
+        "POSE-CU-03"
+      ],
+      "source_references": [
+        "SRC-M1",
+        "SRC-M2"
+      ],
+      "visual_reference_description": "Seated three-quarter frame showing changed body angle with same stool position.",
+      "content_origin": "adapted_source",
+      "validation_status": "needs_subject_validation"
+    },
+    {
+      "id": "POSE-CH-01",
+      "name": "Angled chair base",
+      "base_pose_family": "chair",
+      "intended_photographic_effect": "Supported, approachable portrait.",
+      "subject_considerations": "Useful when standing/stool is unsuitable; check chair support and subject preference.",
+      "body_positioning": "Place chair at an angle to camera; sit comfortably, feet supported, torso gently turned.",
+      "hand_positioning": "Hands rest on thighs or chair arms, fingers relaxed.",
+      "chin_and_head_positioning": "Head turns back toward lens without strain.",
+      "gaze": "Camera.",
+      "expression": "Open, calm.",
+      "verbal_direction_phrases": [
+        "Turn the chair a little, if that feels comfortable.",
+        "Settle back or forward as you prefer.",
+        "Bring your face toward me and leave the shoulders angled."
+      ],
+      "common_mistakes": [
+        "Chair square to lens by accident",
+        "hands gripping arms",
+        "unsupported feet"
+      ],
+      "corrective_direction": [
+        "Reposition chair or camera; relax hands and restore foot support."
+      ],
+      "next_pose_ids": [
+        "POSE-CH-02",
+        "POSE-SL-01",
+        "POSE-CU-01"
+      ],
+      "source_references": [
+        "SRC-M1"
+      ],
+      "visual_reference_description": "Seated mid-frame with angled chair, supported posture and relaxed hands.",
+      "content_origin": "adapted_source",
+      "validation_status": "needs_subject_validation"
+    },
+    {
+      "id": "POSE-CH-02",
+      "name": "Chair forward engagement",
+      "base_pose_family": "chair",
+      "intended_photographic_effect": "More direct, energetic variation of a supported pose.",
+      "subject_considerations": "Offer back support as needed; avoid a forced forward bend.",
+      "body_positioning": "From angled chair, lean forward only as comfortable, preserving neck length.",
+      "hand_positioning": "Hands rest lightly on thighs or chair arms.",
+      "chin_and_head_positioning": "Chin gently forward; eyes level.",
+      "gaze": "Camera or slightly past camera.",
+      "expression": "Interested, conversational.",
+      "verbal_direction_phrases": [
+        "Stay in that chair angle.",
+        "Come a little toward me only if comfortable.",
+        "Relax the hands and look here."
+      ],
+      "common_mistakes": [
+        "Shoulder hunch",
+        "heavy hand pressure",
+        "chin tucked"
+      ],
+      "corrective_direction": [
+        "Sit back slightly, lengthen the neck and release the fingers."
+      ],
+      "next_pose_ids": [
+        "POSE-CH-01",
+        "POSE-TB-01",
+        "POSE-CU-02"
+      ],
+      "source_references": [
+        "SRC-M1",
+        "SRC-M2"
+      ],
+      "visual_reference_description": "Chair portrait showing a subtle forward shift and open face.",
+      "content_origin": "adapted_source",
+      "validation_status": "needs_subject_validation"
+    },
+    {
+      "id": "POSE-WA-01",
+      "name": "Wall lean",
+      "base_pose_family": "wall",
+      "intended_photographic_effect": "Casual, grounded portrait with clear body line.",
+      "subject_considerations": "Check clean, safe wall and whether leaning is comfortable; skip for balance concerns.",
+      "body_positioning": "Stand roughly a foot length from wall, lean hips/upper back lightly as comfortable, bend one knee.",
+      "hand_positioning": "Hands relaxed at sides or one pocket; do not brace awkwardly.",
+      "chin_and_head_positioning": "Neck long; head may tilt naturally.",
+      "gaze": "Camera or across frame.",
+      "expression": "Easy, reflective.",
+      "verbal_direction_phrases": [
+        "Stand a comfortable step from the wall.",
+        "Let yourself rest lightly against it and soften one knee.",
+        "Turn just your eyes back here."
+      ],
+      "common_mistakes": [
+        "Flat body against wall",
+        "both legs locked",
+        "neck compressed"
+      ],
+      "corrective_direction": [
+        "Move feet slightly out and free one shoulder; stop if uncomfortable."
+      ],
+      "next_pose_ids": [
+        "POSE-WA-02",
+        "POSE-ST-03",
+        "POSE-CU-03"
+      ],
+      "source_references": [
+        "SRC-M1",
+        "SRC-M2R"
+      ],
+      "visual_reference_description": "Three-quarter wall frame showing bent knee and relaxed shoulder line.",
+      "content_origin": "adapted_source",
+      "validation_status": "needs_subject_validation"
+    },
+    {
+      "id": "POSE-WA-02",
+      "name": "Wall shoulder turn",
+      "base_pose_family": "wall",
+      "intended_photographic_effect": "A more introspective profile or over-shoulder image.",
+      "subject_considerations": "Only use head turn in comfortable range; allow body reposition instead.",
+      "body_positioning": "Keep light wall contact while rotating torso enough to reveal a side line.",
+      "hand_positioning": "One hand can touch wall lightly, fingers relaxed.",
+      "chin_and_head_positioning": "Head follows a comfortable line, chin slightly forward.",
+      "gaze": "Look along wall, then toward camera.",
+      "expression": "Quiet, attentive.",
+      "verbal_direction_phrases": [
+        "Stay near the wall.",
+        "Turn your shoulders a little away.",
+        "Look along the wall; now let your eyes come back."
+      ],
+      "common_mistakes": [
+        "Forced neck twist",
+        "flat hand dominating frame",
+        "lost balance"
+      ],
+      "corrective_direction": [
+        "Turn the whole body less and lower the hand."
+      ],
+      "next_pose_ids": [
+        "POSE-WA-01",
+        "POSE-CU-03",
+        "POSE-ST-01"
+      ],
+      "source_references": [
+        "SRC-M2R",
+        "SRC-M2S"
+      ],
+      "visual_reference_description": "Profile and over-shoulder pair made at the same wall.",
+      "content_origin": "adapted_source",
+      "validation_status": "needs_subject_validation"
+    },
+    {
+      "id": "POSE-TB-01",
+      "name": "Table hands",
+      "base_pose_family": "table",
+      "intended_photographic_effect": "Grounded conversational portrait.",
+      "subject_considerations": "Check table height and seated/standing comfort; no need to use if space lacks a table.",
+      "body_positioning": "Face camera at a slight body angle behind table, leaning only a little.",
+      "hand_positioning": "Rest hands on plane with relaxed fingers and visible separation.",
+      "chin_and_head_positioning": "Keep neck long and chin clear of shoulder.",
+      "gaze": "Camera.",
+      "expression": "Welcoming or thoughtful.",
+      "verbal_direction_phrases": [
+        "Rest your hands lightly on the table.",
+        "Turn your body a little while keeping the hands comfortable.",
+        "Bring your eyes to me."
+      ],
+      "common_mistakes": [
+        "Hands flattened nearest lens",
+        "elbows trapped",
+        "table blocking face"
+      ],
+      "corrective_direction": [
+        "Turn a hand to show its edge and change camera height or distance."
+      ],
+      "next_pose_ids": [
+        "POSE-TB-02",
+        "POSE-CH-02",
+        "POSE-CU-02"
+      ],
+      "source_references": [
+        "SRC-M1"
+      ],
+      "visual_reference_description": "Mid portrait with both hands readable on table and face unobstructed.",
+      "content_origin": "adapted_source",
+      "validation_status": "needs_subject_validation"
+    },
+    {
+      "id": "POSE-TB-02",
+      "name": "Table thoughtful lean",
+      "base_pose_family": "table",
+      "intended_photographic_effect": "Reflective close image with a supporting plane.",
+      "subject_considerations": "Avoid forcing wrist pressure or a chin-resting posture.",
+      "body_positioning": "Lean slightly toward table while preserving comfortable back and neck.",
+      "hand_positioning": "One hand can move near face, other remains on table; keep fingers relaxed.",
+      "chin_and_head_positioning": "Chin forward, not buried in hand.",
+      "gaze": "Downward, then camera.",
+      "expression": "Reflective to engaged.",
+      "verbal_direction_phrases": [
+        "Keep one hand resting there.",
+        "Let the other hand come near your face without leaning on it.",
+        "Look down; take a breath and look back here."
+      ],
+      "common_mistakes": [
+        "Compressed face",
+        "hand covering expression",
+        "rounded shoulders"
+      ],
+      "corrective_direction": [
+        "Move the hand away a little and lengthen your neck."
+      ],
+      "next_pose_ids": [
+        "POSE-TB-01",
+        "POSE-CU-04",
+        "POSE-CU-02"
+      ],
+      "source_references": [
+        "SRC-M1",
+        "SRC-M2S"
+      ],
+      "visual_reference_description": "Pair of table portraits showing gaze-down then eyes-to-camera transition.",
+      "content_origin": "adapted_source",
+      "validation_status": "needs_subject_validation"
+    },
+    {
+      "id": "POSE-CU-01",
+      "name": "Angled close portrait",
+      "base_pose_family": "close_up",
+      "intended_photographic_effect": "Direct connection with dimensional face shape.",
+      "subject_considerations": "Ask preferred side only as an invitation; do not claim a universal flattering angle.",
+      "body_positioning": "Shoulders remain angled; crop near clavicle according to intent.",
+      "hand_positioning": "Hands can remain out of frame or enter lightly.",
+      "chin_and_head_positioning": "Chin and face turn in small comfortable increments.",
+      "gaze": "Near eye toward camera.",
+      "expression": "Engaged, relaxed.",
+      "verbal_direction_phrases": [
+        "Keep your shoulders there.",
+        "Turn your face a little toward me.",
+        "Let just your eyes meet the camera."
+      ],
+      "common_mistakes": [
+        "Near eye soft",
+        "too much eye white",
+        "neck compressed"
+      ],
+      "corrective_direction": [
+        "Reduce the gaze angle, extend neck gently and refocus on near eye."
+      ],
+      "next_pose_ids": [
+        "POSE-CU-02",
+        "POSE-CU-03",
+        "POSE-ST-01"
+      ],
+      "source_references": [
+        "SRC-M1",
+        "SRC-M2",
+        "SRC-KB"
+      ],
+      "visual_reference_description": "Close head-and-shoulders image showing crop, catchlight and near-eye focus.",
+      "content_origin": "adapted_source",
+      "validation_status": "needs_subject_validation"
+    },
+    {
+      "id": "POSE-CU-02",
+      "name": "Lean-in close portrait",
+      "base_pose_family": "close_up",
+      "intended_photographic_effect": "Intimacy and attention without exaggerated pose.",
+      "subject_considerations": "Respect personal space; adjust camera instead of requesting an uncomfortable lean.",
+      "body_positioning": "Small forward move from seated or standing base.",
+      "hand_positioning": "Hands out of frame or lightly supporting posture.",
+      "chin_and_head_positioning": "Chin forward slightly, head naturally tilted.",
+      "gaze": "Camera.",
+      "expression": "Warm or attentive.",
+      "verbal_direction_phrases": [
+        "Stay in that position.",
+        "Come only a little toward me if comfortable.",
+        "Take a breath and let your eyes settle here."
+      ],
+      "common_mistakes": [
+        "Face too close for chosen lens",
+        "tucked chin",
+        "tense expression"
+      ],
+      "corrective_direction": [
+        "Increase camera distance or ease the lean; pause and reset expression."
+      ],
+      "next_pose_ids": [
+        "POSE-CU-01",
+        "POSE-CU-04",
+        "POSE-SL-01"
+      ],
+      "source_references": [
+        "SRC-M2",
+        "SRC-M2G"
+      ],
+      "visual_reference_description": "Close portrait with subtle forward energy and natural facial proportions.",
+      "content_origin": "adapted_source",
+      "validation_status": "needs_subject_validation"
+    },
+    {
+      "id": "POSE-CU-03",
+      "name": "Over-shoulder return",
+      "base_pose_family": "close_up",
+      "intended_photographic_effect": "Movement, shape and a revealing glance.",
+      "subject_considerations": "Do not ask for a painful neck rotation; rotate body or camera instead.",
+      "body_positioning": "Body angled away, then turn back only enough for face visibility.",
+      "hand_positioning": "Hands rest naturally out of frame or at shoulder without gripping.",
+      "chin_and_head_positioning": "Head returns within easy range; neck stays long.",
+      "gaze": "Past camera, then lens.",
+      "expression": "Quiet or playful depending on subject.",
+      "verbal_direction_phrases": [
+        "Turn your body away a little.",
+        "Bring your face back only as far as comfortable.",
+        "Now let your eyes find me."
+      ],
+      "common_mistakes": [
+        "Twisted neck",
+        "hidden near eye",
+        "shoulder covering jaw"
+      ],
+      "corrective_direction": [
+        "Turn the whole body back a little and lower shoulder."
+      ],
+      "next_pose_ids": [
+        "POSE-CU-01",
+        "POSE-CU-04",
+        "POSE-WA-02"
+      ],
+      "source_references": [
+        "SRC-M2",
+        "SRC-M2S"
+      ],
+      "visual_reference_description": "Pair of images from side angle to comfortable over-shoulder eye contact.",
+      "content_origin": "adapted_source",
+      "validation_status": "needs_subject_validation"
+    },
+    {
+      "id": "POSE-CU-04",
+      "name": "Look-down reveal",
+      "base_pose_family": "close_up",
+      "intended_photographic_effect": "Authentic expression at a transition moment.",
+      "subject_considerations": "Allow subject to choose whether looking down and smiling feels natural.",
+      "body_positioning": "Retain a stable base; do not add body changes during the cue.",
+      "hand_positioning": "Hands remain in existing comfortable placement.",
+      "chin_and_head_positioning": "Head lowers gently, then returns.",
+      "gaze": "Eyes down, then lift toward camera on a count.",
+      "expression": "Neutral through soft response; no forced smile.",
+      "verbal_direction_phrases": [
+        "Look down for a breath.",
+        "On three, bring just your eyes back to me.",
+        "One, two, three."
+      ],
+      "common_mistakes": [
+        "Mechanical repeated count",
+        "eyes without facial engagement",
+        "mid-blink selection"
+      ],
+      "corrective_direction": [
+        "Pause for conversation, then try a different prompt or stop."
+      ],
+      "next_pose_ids": [
+        "POSE-CU-01",
+        "POSE-CU-02",
+        "POSE-TB-02"
+      ],
+      "source_references": [
+        "SRC-M2",
+        "SRC-M2R",
+        "SRC-KB"
+      ],
+      "visual_reference_description": "Short contact sequence showing down gaze, transition and engaged return.",
+      "content_origin": "adapted_source",
+      "validation_status": "needs_subject_validation"
+    },
+    {
+      "id": "POSE-CU-05",
+      "name": "Quiet profile",
+      "base_pose_family": "close_up",
+      "intended_photographic_effect": "Contemplative portrait emphasising facial line.",
+      "subject_considerations": "Respect preferred profile and mobility; profile is one option, not a standard.",
+      "body_positioning": "Shoulders turned about a quarter to half turn.",
+      "hand_positioning": "One hand may touch neck lightly or stay out of frame.",
+      "chin_and_head_positioning": "Chin subtly down or forward without compressing neck.",
+      "gaze": "Look past the light rather than into camera.",
+      "expression": "Relaxed mouth, thoughtful.",
+      "verbal_direction_phrases": [
+        "Turn your shoulders toward the side.",
+        "Let your eyes rest just past the light.",
+        "Relax your mouth and keep the neck easy."
+      ],
+      "common_mistakes": [
+        "Lost face detail",
+        "hand gripping neck",
+        "nose crossing far cheek awkwardly"
+      ],
+      "corrective_direction": [
+        "Shift camera or body a few degrees and soften the hand."
+      ],
+      "next_pose_ids": [
+        "POSE-CU-03",
+        "POSE-CU-04",
+        "POSE-ST-01"
+      ],
+      "source_references": [
+        "SRC-M2S"
+      ],
+      "visual_reference_description": "Clavicle-to-head profile showing neck line and gentle side light.",
+      "content_origin": "adapted_source",
+      "validation_status": "needs_subject_validation"
+    }
+  ]
+}

@@ -1,0 +1,357 @@
+{
+  "background_states": {
+    "black": {
+      "schemaVersion": 1,
+      "lightingStyle": "frontal",
+      "light": {
+        "position": [
+          0.1485429715815422,
+          1.6511140851596346,
+          1.1769381624642836
+        ],
+        "orientation": [
+          -172,
+          -14.000000000000007
+        ],
+        "eyeLevel": 1.395,
+        "eyeRelativeHeight": 0.25611408515963463,
+        "distance": 1.1,
+        "modifier": {
+          "width": 0.75,
+          "height": 0.9
+        }
+      },
+      "inputs": {
+        "power": "0.9",
+        "auto-aim": true,
+        "target": "face",
+        "target-x": "0",
+        "target-y": "1.39",
+        "feather-x": "0",
+        "feather-y": "0",
+        "head-turn": "0",
+        "head-chin": "0",
+        "head-tilt": "0",
+        "camera-x": "0",
+        "camera-y": "1.39",
+        "camera-distance": "1.06",
+        "camera-fov": "19",
+        "exposure": "1",
+        "ambient": "0.035",
+        "quality": "4",
+        "adaptive": false,
+        "background-color": "#080808",
+        "background-distance": "1.2"
+      }
+    },
+    "grey": {
+      "schemaVersion": 1,
+      "lightingStyle": "frontal",
+      "light": {
+        "position": [
+          0.1485429715815422,
+          1.6511140851596346,
+          1.1769381624642836
+        ],
+        "orientation": [
+          -172,
+          -14.000000000000007
+        ],
+        "eyeLevel": 1.395,
+        "eyeRelativeHeight": 0.25611408515963463,
+        "distance": 1.1,
+        "modifier": {
+          "width": 0.75,
+          "height": 0.9
+        }
+      },
+      "inputs": {
+        "power": "0.9",
+        "auto-aim": true,
+        "target": "face",
+        "target-x": "0",
+        "target-y": "1.39",
+        "feather-x": "0",
+        "feather-y": "0",
+        "head-turn": "0",
+        "head-chin": "0",
+        "head-tilt": "0",
+        "camera-x": "0",
+        "camera-y": "1.39",
+        "camera-distance": "1.06",
+        "camera-fov": "19",
+        "exposure": "1",
+        "ambient": "0.035",
+        "quality": "4",
+        "adaptive": false,
+        "background-color": "#696969",
+        "background-distance": "1.2"
+      }
+    },
+    "white": {
+      "schemaVersion": 1,
+      "lightingStyle": "frontal",
+      "light": {
+        "position": [
+          0.1485429715815422,
+          1.6511140851596346,
+          1.1769381624642836
+        ],
+        "orientation": [
+          -172,
+          -14.000000000000007
+        ],
+        "eyeLevel": 1.395,
+        "eyeRelativeHeight": 0.25611408515963463,
+        "distance": 1.1,
+        "modifier": {
+          "width": 0.75,
+          "height": 0.9
+        }
+      },
+      "inputs": {
+        "power": "0.9",
+        "auto-aim": true,
+        "target": "face",
+        "target-x": "0",
+        "target-y": "1.39",
+        "feather-x": "0",
+        "feather-y": "0",
+        "head-turn": "0",
+        "head-chin": "0",
+        "head-tilt": "0",
+        "camera-x": "0",
+        "camera-y": "1.39",
+        "camera-distance": "1.06",
+        "camera-fov": "19",
+        "exposure": "1",
+        "ambient": "0.035",
+        "quality": "4",
+        "adaptive": false,
+        "background-color": "#ffffff",
+        "background-distance": "1.2"
+      }
+    },
+    "background-0.4": {
+      "schemaVersion": 1,
+      "lightingStyle": "frontal",
+      "light": {
+        "position": [
+          0.1485429715815422,
+          1.6511140851596346,
+          1.1769381624642836
+        ],
+        "orientation": [
+          -172,
+          -14.000000000000007
+        ],
+        "eyeLevel": 1.395,
+        "eyeRelativeHeight": 0.25611408515963463,
+        "distance": 1.1,
+        "modifier": {
+          "width": 0.75,
+          "height": 0.9
+        }
+      },
+      "inputs": {
+        "power": "0.9",
+        "auto-aim": true,
+        "target": "face",
+        "target-x": "0",
+        "target-y": "1.39",
+        "feather-x": "0",
+        "feather-y": "0",
+        "head-turn": "0",
+        "head-chin": "0",
+        "head-tilt": "0",
+        "camera-x": "0",
+        "camera-y": "1.39",
+        "camera-distance": "1.06",
+        "camera-fov": "19",
+        "exposure": "1",
+        "ambient": "0.035",
+        "quality": "4",
+        "adaptive": false,
+        "background-color": "#ffffff",
+        "background-distance": "0.4"
+      }
+    },
+    "background-2": {
+      "schemaVersion": 1,
+      "lightingStyle": "frontal",
+      "light": {
+        "position": [
+          0.1485429715815422,
+          1.6511140851596346,
+          1.1769381624642836
+        ],
+        "orientation": [
+          -172,
+          -14.000000000000007
+        ],
+        "eyeLevel": 1.395,
+        "eyeRelativeHeight": 0.25611408515963463,
+        "distance": 1.1,
+        "modifier": {
+          "width": 0.75,
+          "height": 0.9
+        }
+      },
+      "inputs": {
+        "power": "0.9",
+        "auto-aim": true,
+        "target": "face",
+        "target-x": "0",
+        "target-y": "1.39",
+        "feather-x": "0",
+        "feather-y": "0",
+        "head-turn": "0",
+        "head-chin": "0",
+        "head-tilt": "0",
+        "camera-x": "0",
+        "camera-y": "1.39",
+        "camera-distance": "1.06",
+        "camera-fov": "19",
+        "exposure": "1",
+        "ambient": "0.035",
+        "quality": "4",
+        "adaptive": false,
+        "background-color": "#ffffff",
+        "background-distance": "2"
+      }
+    },
+    "before-save": {
+      "schemaVersion": 1,
+      "lightingStyle": "frontal",
+      "light": {
+        "position": [
+          -0.713823994725419,
+          1.852111775463208,
+          1.0336530489074365
+        ],
+        "orientation": [
+          148.73686637716554,
+          -20.686757367812195
+        ],
+        "eyeLevel": 1.3948698058016846,
+        "eyeRelativeHeight": 0.4572419696615233,
+        "distance": 1.25,
+        "modifier": {
+          "width": 0.52,
+          "height": 0.72
+        }
+      },
+      "inputs": {
+        "power": "0.8",
+        "auto-aim": true,
+        "target": "manual",
+        "target-x": "0.06",
+        "target-y": "1.4",
+        "feather-x": "9",
+        "feather-y": "0",
+        "head-turn": "-12",
+        "head-chin": "0",
+        "head-tilt": "3",
+        "camera-x": "0",
+        "camera-y": "1.39",
+        "camera-distance": "1.2",
+        "camera-fov": "21",
+        "exposure": "0.9",
+        "ambient": "0.025",
+        "quality": "4",
+        "adaptive": false,
+        "background-color": "#ffffff",
+        "background-distance": "2"
+      }
+    },
+    "after-recall": {
+      "schemaVersion": 1,
+      "lightingStyle": "frontal",
+      "light": {
+        "position": [
+          -0.713823994725419,
+          1.852111775463208,
+          1.0336530489074365
+        ],
+        "orientation": [
+          148.73686637716554,
+          -20.686757367812195
+        ],
+        "eyeLevel": 1.3948698058016846,
+        "eyeRelativeHeight": 0.4572419696615233,
+        "distance": 1.25,
+        "modifier": {
+          "width": 0.52,
+          "height": 0.72
+        }
+      },
+      "inputs": {
+        "power": "0.8",
+        "auto-aim": true,
+        "target": "manual",
+        "target-x": "0.06",
+        "target-y": "1.4",
+        "feather-x": "9",
+        "feather-y": "0",
+        "head-turn": "-12",
+        "head-chin": "0",
+        "head-tilt": "3",
+        "camera-x": "0",
+        "camera-y": "1.39",
+        "camera-distance": "1.2",
+        "camera-fov": "21",
+        "exposure": "0.9",
+        "ambient": "0.025",
+        "quality": "4",
+        "adaptive": false,
+        "background-color": "#ffffff",
+        "background-distance": "2"
+      }
+    }
+  },
+  "saved_configuration": {
+    "schemaVersion": 1,
+    "lightingStyle": "frontal",
+    "light": {
+      "position": [
+        -0.713823994725419,
+        1.852111775463208,
+        1.0336530489074365
+      ],
+      "orientation": [
+        148.73686637716554,
+        -20.686757367812195
+      ],
+      "eyeLevel": 1.3948698058016846,
+      "eyeRelativeHeight": 0.4572419696615233,
+      "distance": 1.25,
+      "modifier": {
+        "width": 0.52,
+        "height": 0.72
+      }
+    },
+    "inputs": {
+      "power": "0.8",
+      "auto-aim": true,
+      "target": "manual",
+      "target-x": "0.06",
+      "target-y": "1.4",
+      "feather-x": "9",
+      "feather-y": "0",
+      "head-turn": "-12",
+      "head-chin": "0",
+      "head-tilt": "3",
+      "camera-x": "0",
+      "camera-y": "1.39",
+      "camera-distance": "1.2",
+      "camera-fov": "21",
+      "exposure": "0.9",
+      "ambient": "0.025",
+      "quality": "4",
+      "adaptive": false,
+      "background-color": "#ffffff",
+      "background-distance": "2"
+    }
+  },
+  "checks": "actual two-build same-origin update preserved exact recipe/photo records; modes, full recall, unchanged temporary state, rendered thumbnail, rename, duplicate, update, independent physical status, local photo, shortlist, skip/copy import, explicit delete, persistence and offline passed"
+}

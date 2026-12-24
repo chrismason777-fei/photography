@@ -1,0 +1,23 @@
+WebGL 2 · DPR 1 · 812 × 569 CSS px
+ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+37,160 bust triangles · 1 × 512² shadow maps
+portrait view · fixed exposure 1 · relative source output
+Movement: 4.6 fps · 14 frames
+
+WebGL 2 · DPR 1 · 812 × 569 CSS px
+ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+37,160 bust triangles · 4 × 512² shadow maps
+portrait view · fixed exposure 1 · relative source output
+Movement: 2.0 fps · 6 frames
+
+WebGL 2 · DPR 1 · 812 × 569 CSS px
+ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+37,160 bust triangles · 9 × 512² shadow maps
+portrait view · fixed exposure 1 · relative source output
+Movement: 0.8 fps · 3 frames
+
+WebGL 2 · DPR 1 · 812 × 569 CSS px
+ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+37,160 bust triangles · 4 × 512² shadow maps
+both view · fixed exposure 1 · relative source output
+Movement: 1.7 fps · 6 frames

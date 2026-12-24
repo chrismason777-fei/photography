@@ -1,0 +1,647 @@
+{
+  "states": {
+    "frontal": {
+      "position": [
+        0.1485429715815422,
+        1.6511140851596346,
+        1.1769381624642836
+      ],
+      "face": [
+        0,
+        1.385,
+        0.12
+      ],
+      "polar": [
+        7.999999999999998,
+        14.000000000000007,
+        1.1
+      ],
+      "aim": [
+        -172,
+        -14.000000000000007
+      ],
+      "feather": {
+        "x": 0,
+        "y": 0
+      },
+      "automatic": true,
+      "camera": [
+        0,
+        1.39,
+        1.06
+      ],
+      "fov": 19,
+      "head": [
+        0,
+        0,
+        0
+      ],
+      "exposure": 1,
+      "power": 0.9,
+      "samples": 4,
+      "dimensions": {
+        "width": 0.75,
+        "height": 0.9,
+        "yaw": -172,
+        "pitch": -14.000000000000007
+      },
+      "triangles": 37160,
+      "material": "physical skin with procedural roughness and micro bump",
+      "vertexY": [
+        1.1900001764297485,
+        1.4926716089248657
+      ]
+    },
+    "rembrandt": {
+      "position": [
+        0.6840405555343049,
+        1.9249999999999998,
+        0.7578781375657263
+      ],
+      "face": [
+        0,
+        1.385,
+        0.12
+      ],
+      "polar": [
+        47,
+        29.999999999999993,
+        1.0799999999999998
+      ],
+      "aim": [
+        -133,
+        -29.999999999999993
+      ],
+      "feather": {
+        "x": 0,
+        "y": 0
+      },
+      "automatic": true,
+      "camera": [
+        0,
+        1.39,
+        1.06
+      ],
+      "fov": 19,
+      "head": [
+        0,
+        0,
+        0
+      ],
+      "exposure": 1,
+      "power": 0.9,
+      "samples": 4,
+      "dimensions": {
+        "width": 0.46,
+        "height": 0.58,
+        "yaw": -133,
+        "pitch": -29.999999999999993
+      },
+      "triangles": 37160,
+      "material": "physical skin with procedural roughness and micro bump",
+      "vertexY": [
+        1.1900001764297485,
+        1.4926716089248657
+      ]
+    },
+    "split": {
+      "position": [
+        1.1055370676498324,
+        1.5602066008450586,
+        0.15860620510398263
+      ],
+      "face": [
+        0,
+        1.385,
+        0.12
+      ],
+      "polar": [
+        88,
+        8.999999999999996,
+        1.1200000000000003
+      ],
+      "aim": [
+        -92.00000000000001,
+        -8.999999999999996
+      ],
+      "feather": {
+        "x": 0,
+        "y": 0
+      },
+      "automatic": true,
+      "camera": [
+        0,
+        1.39,
+        1.06
+      ],
+      "fov": 19,
+      "head": [
+        0,
+        0,
+        0
+      ],
+      "exposure": 1,
+      "power": 0.9,
+      "samples": 4,
+      "dimensions": {
+        "width": 0.34,
+        "height": 0.64,
+        "yaw": -92.00000000000001,
+        "pitch": -8.999999999999996
+      },
+      "triangles": 37160,
+      "material": "physical skin with procedural roughness and micro bump",
+      "vertexY": [
+        1.1900001764297485,
+        1.4926716089248657
+      ]
+    },
+    "short": {
+      "position": [
+        -0.7309093268275422,
+        1.7612221576582356,
+        0.8509093268275423
+      ],
+      "face": [
+        0,
+        1.385,
+        0.12
+      ],
+      "polar": [
+        -45,
+        20.000000000000004,
+        1.1
+      ],
+      "aim": [
+        135,
+        -20.000000000000004
+      ],
+      "feather": {
+        "x": 0,
+        "y": 0
+      },
+      "automatic": true,
+      "camera": [
+        0,
+        1.39,
+        1.06
+      ],
+      "fov": 19,
+      "head": [
+        0,
+        -0.3490658503988659,
+        0
+      ],
+      "exposure": 1,
+      "power": 0.9,
+      "samples": 4,
+      "dimensions": {
+        "width": 0.46,
+        "height": 0.6,
+        "yaw": 135,
+        "pitch": -20.000000000000004
+      },
+      "triangles": 37160,
+      "material": "physical skin with procedural roughness and micro bump",
+      "vertexY": [
+        1.1900001764297485,
+        1.4926716089248657
+      ]
+    },
+    "broad": {
+      "position": [
+        0.664425050910559,
+        1.7612221576582356,
+        0.9118309414322497
+      ],
+      "face": [
+        0,
+        1.385,
+        0.12
+      ],
+      "polar": [
+        39.99999999999999,
+        20,
+        1.1
+      ],
+      "aim": [
+        -140.00000000000003,
+        -20
+      ],
+      "feather": {
+        "x": 0,
+        "y": 0
+      },
+      "automatic": true,
+      "camera": [
+        0,
+        1.39,
+        1.06
+      ],
+      "fov": 19,
+      "head": [
+        0,
+        -0.3490658503988659,
+        0
+      ],
+      "exposure": 1,
+      "power": 0.9,
+      "samples": 4,
+      "dimensions": {
+        "width": 0.46,
+        "height": 0.6,
+        "yaw": -140.00000000000003,
+        "pitch": -20
+      },
+      "triangles": 37160,
+      "material": "physical skin with procedural roughness and micro bump",
+      "vertexY": [
+        1.1900001764297485,
+        1.4926716089248657
+      ]
+    },
+    "distance-0.75": {
+      "position": [
+        0.4750281635654895,
+        1.7599999999999998,
+        0.5629709288650877
+      ],
+      "face": [
+        0,
+        1.385,
+        0.12
+      ],
+      "polar": [
+        47,
+        29.999999999999986,
+        0.7499999999999999
+      ],
+      "aim": [
+        -133,
+        -29.999999999999986
+      ],
+      "feather": {
+        "x": 0,
+        "y": 0
+      },
+      "automatic": true,
+      "camera": [
+        0,
+        1.39,
+        1.06
+      ],
+      "fov": 19,
+      "head": [
+        0,
+        0,
+        0
+      ],
+      "exposure": 1,
+      "power": 0.9,
+      "samples": 4,
+      "dimensions": {
+        "width": 0.15,
+        "height": 0.2,
+        "yaw": -133,
+        "pitch": -29.999999999999986
+      },
+      "triangles": 37160,
+      "material": "physical skin with procedural roughness and micro bump",
+      "vertexY": [
+        1.1900001764297485,
+        1.4926716089248657
+      ]
+    },
+    "distance-1.5": {
+      "position": [
+        0.9500563271309791,
+        2.135,
+        1.0059418577301753
+      ],
+      "face": [
+        0,
+        1.385,
+        0.12
+      ],
+      "polar": [
+        47.00000000000001,
+        29.999999999999993,
+        1.5
+      ],
+      "aim": [
+        -133,
+        -29.999999999999993
+      ],
+      "feather": {
+        "x": 0,
+        "y": 0
+      },
+      "automatic": true,
+      "camera": [
+        0,
+        1.39,
+        1.06
+      ],
+      "fov": 19,
+      "head": [
+        0,
+        0,
+        0
+      ],
+      "exposure": 1,
+      "power": 0.9,
+      "samples": 4,
+      "dimensions": {
+        "width": 0.15,
+        "height": 0.2,
+        "yaw": -133,
+        "pitch": -29.999999999999993
+      },
+      "triangles": 37160,
+      "material": "physical skin with procedural roughness and micro bump",
+      "vertexY": [
+        1.1900001764297485,
+        1.4926716089248657
+      ]
+    },
+    "size-0.18": {
+      "position": [
+        0.6967079732293847,
+        1.9349999999999998,
+        0.7696906956687952
+      ],
+      "face": [
+        0,
+        1.385,
+        0.12
+      ],
+      "polar": [
+        47.00000000000001,
+        29.999999999999993,
+        1.1
+      ],
+      "aim": [
+        -133,
+        -29.999999999999993
+      ],
+      "feather": {
+        "x": 0,
+        "y": 0
+      },
+      "automatic": true,
+      "camera": [
+        0,
+        1.39,
+        1.06
+      ],
+      "fov": 19,
+      "head": [
+        0,
+        0,
+        0
+      ],
+      "exposure": 1,
+      "power": 0.9,
+      "samples": 4,
+      "dimensions": {
+        "width": 0.18,
+        "height": 0.2,
+        "yaw": -133,
+        "pitch": -29.999999999999993
+      },
+      "triangles": 37160,
+      "material": "physical skin with procedural roughness and micro bump",
+      "vertexY": [
+        1.1900001764297485,
+        1.4926716089248657
+      ]
+    },
+    "size-0.55": {
+      "position": [
+        0.6967079732293847,
+        1.9349999999999998,
+        0.7696906956687952
+      ],
+      "face": [
+        0,
+        1.385,
+        0.12
+      ],
+      "polar": [
+        47.00000000000001,
+        29.999999999999993,
+        1.1
+      ],
+      "aim": [
+        -133,
+        -29.999999999999993
+      ],
+      "feather": {
+        "x": 0,
+        "y": 0
+      },
+      "automatic": true,
+      "camera": [
+        0,
+        1.39,
+        1.06
+      ],
+      "fov": 19,
+      "head": [
+        0,
+        0,
+        0
+      ],
+      "exposure": 1,
+      "power": 0.9,
+      "samples": 4,
+      "dimensions": {
+        "width": 0.55,
+        "height": 0.61,
+        "yaw": -133,
+        "pitch": -29.999999999999993
+      },
+      "triangles": 37160,
+      "material": "physical skin with procedural roughness and micro bump",
+      "vertexY": [
+        1.1900001764297485,
+        1.4926716089248657
+      ]
+    },
+    "size-1.1": {
+      "position": [
+        0.6967079732293847,
+        1.9349999999999998,
+        0.7696906956687952
+      ],
+      "face": [
+        0,
+        1.385,
+        0.12
+      ],
+      "polar": [
+        47.00000000000001,
+        29.999999999999993,
+        1.1
+      ],
+      "aim": [
+        -133,
+        -29.999999999999993
+      ],
+      "feather": {
+        "x": 0,
+        "y": 0
+      },
+      "automatic": true,
+      "camera": [
+        0,
+        1.39,
+        1.06
+      ],
+      "fov": 19,
+      "head": [
+        0,
+        0,
+        0
+      ],
+      "exposure": 1,
+      "power": 0.9,
+      "samples": 4,
+      "dimensions": {
+        "width": 1.1,
+        "height": 1.21,
+        "yaw": -133,
+        "pitch": -29.999999999999993
+      },
+      "triangles": 37160,
+      "material": "physical skin with procedural roughness and micro bump",
+      "vertexY": [
+        1.1900001764297485,
+        1.4926716089248657
+      ]
+    },
+    "matched-0.55": {
+      "position": [
+        0.6967079732293847,
+        1.9349999999999998,
+        0.7696906956687952
+      ],
+      "face": [
+        0,
+        1.385,
+        0.12
+      ],
+      "polar": [
+        47.00000000000001,
+        29.999999999999993,
+        1.1
+      ],
+      "aim": [
+        -133,
+        -29.999999999999993
+      ],
+      "feather": {
+        "x": 0,
+        "y": 0
+      },
+      "automatic": true,
+      "camera": [
+        0,
+        1.39,
+        1.06
+      ],
+      "fov": 19,
+      "head": [
+        0,
+        0,
+        0
+      ],
+      "exposure": 1,
+      "power": 0.96,
+      "samples": 4,
+      "dimensions": {
+        "width": 0.55,
+        "height": 0.61,
+        "yaw": -133,
+        "pitch": -29.999999999999993
+      },
+      "triangles": 37160,
+      "material": "physical skin with procedural roughness and micro bump",
+      "vertexY": [
+        1.1900001764297485,
+        1.4926716089248657
+      ]
+    },
+    "matched-1.1": {
+      "position": [
+        0.6967079732293847,
+        1.9349999999999998,
+        0.7696906956687952
+      ],
+      "face": [
+        0,
+        1.385,
+        0.12
+      ],
+      "polar": [
+        47.00000000000001,
+        29.999999999999993,
+        1.1
+      ],
+      "aim": [
+        -133,
+        -29.999999999999993
+      ],
+      "feather": {
+        "x": 0,
+        "y": 0
+      },
+      "automatic": true,
+      "camera": [
+        0,
+        1.39,
+        1.06
+      ],
+      "fov": 19,
+      "head": [
+        0,
+        0,
+        0
+      ],
+      "exposure": 1,
+      "power": 0.96,
+      "samples": 4,
+      "dimensions": {
+        "width": 1.1,
+        "height": 1.21,
+        "yaw": -133,
+        "pitch": -29.999999999999993
+      },
+      "triangles": 37160,
+      "material": "physical skin with procedural roughness and micro bump",
+      "vertexY": [
+        1.1900001764297485,
+        1.4926716089248657
+      ]
+    }
+  },
+  "mean_face_luminance": {
+    "broad": 129.09698473984187,
+    "power-0.3": 63.43721885150456,
+    "distance-0.75": 139.64741067598212,
+    "short": 110.9202365630937,
+    "split": 61.27859287859288,
+    "size-0.55": 113.64886927744071,
+    "matched-0.55": 116.82672672672673,
+    "rembrandt": 115.28453759882332,
+    "distance-1.5": 88.25045045045044,
+    "size-1.1": 108.54803579089294,
+    "power-1.2": 128.30177728749157,
+    "visibility-before": 184.93337024732375,
+    "size-0.18": 114.57943862229577,
+    "interface": 29.213455007636043,
+    "frontal": 138.4249862107005,
+    "matched-1.1": 111.91728871728871
+  },
+  "checks": "auto aim and feathering, manual aim, pad, independent cameras, pixel-identical equipment modes/viewpoints, physical camera distance, offline nested path passed"
+}

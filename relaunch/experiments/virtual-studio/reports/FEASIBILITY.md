@@ -1,0 +1,80 @@
+# Virtual Portrait Studio — Phase 0 feasibility
+
+**Conditional go for an asset and iPad validation pass.** Three.js can implement the interaction and generate meaningful facial shadows. The present bust and shadow approximation fall short of close-up photographic credibility. The target of roughly 30 fps on the iPad Air fifth generation remains unmeasured. Production integration should wait for both gates.
+
+## What was rendered and observed
+
+Chromium rendered the same 37,160-triangle MakeHuman bust for all presets. Each preset changes the position, aim and size of the same virtual source. During ordinary position edits the aim stays fixed. The render uses fixed exposure, neutral lighting, linear lighting calculations, sRGB display output and ACES filmic tone mapping. An invariant, low-level ambient term leaves most directional shadows visible. Intensity is relative. There is no calibration to flash power, aperture, ISO, shutter speed or white-balance temperature.
+
+| Preset | Visible result | Assessment |
+|---|---|---|
+| Soft frontal | Face receives relatively even light. Nose and chin cast shallow shadows, with restrained cheek contrast. | Geometry supports the general teaching point. The backdrop has an offset cast shadow from the low ambient studio and the particular key placement. |
+| Rembrandt target | The nose casts into the shadow-side cheek, and jaw/neck shading becomes directional. A lifted patch is visible around the upper cheek and eye. | The shadow-side triangle is insufficiently clean to teach the pattern as a validated example. Matching the curriculum requires tuning the light and reviewing the result on a finished model. |
+| Split target | Face divides strongly into bright and shadow sides. The nose, eye sockets and chin strongly occlude the light. | Clear directional demonstration. Fine features are lost in the dark half. Highlights on the eye inserts cannot be treated as reliable softbox catchlights. |
+
+The PNGs in `reports/` are screen captures from the running WebGL experiment. Loop and butterfly are logical next placements to validate. Short and broad require examining the camera-visible cheek after turning the head. Low-key concerns the overall tonal balance, so future validation should include backdrop spill and exposure. Those five styles were not validated in Phase 0.
+
+The model has real nose, cheek, eyelid, socket, lip, ear, neck and shoulder surfaces. It exhibits flat skin colour, insufficient lip and brow definition, bare scalp, simplified eye inserts and an open cut at the bottom of the bust. The synthetic mouth and edges are obvious at portrait distance. There are zero skin textures, roughness or normal maps, and no subsurface scattering. It is suitable for testing occlusion and light placement. It is insufficient as the finished subject.
+
+## Rendering choices
+
+| Approach | What it offers | Phase 0 decision |
+|---|---|---|
+| Three.js WebGLRenderer and glTF | PBR materials, established controls and broad browser coverage. Its WebGL rectangular area light uses LTC shading. The renderer source has no corresponding shadow uniforms for that light. | Used for the experiment. Continue with WebGL 2 as the baseline for the next gate. |
+| Babylon.js WebGL 2 / WebGPU | PBR, glTF, native gizmos and shadow generator with contact-hardening filtering. Its public source includes area light classes. PCSS approximates penumbra from blocker depth around a centre projection. It still needs validation for a rectangular emitter and nearby facial occluders. | Credible alternative. No runtime comparison was run. Its shadow path is worth a focused comparison only if the measured Three.js path fails on-device. |
+| Three.js WebGPU | Possible compute and modern pipeline options. Browser, OS and driver support need local feature detection. The WebKit source exposes WebGPU as a preference. Safari 26 is the initial Apple platform version to investigate for shipped support. | Defer as optional path. Check `navigator.gpu` and successful adapter/device creation on the specific iPad in Safari and Home Screen mode before assuming availability. |
+| Browser path tracing or Blender Cycles | Finite emitting surface, bounce, more representative soft shadow integration and possible SSS. The inspected open-source three-gpu-pathtracer README describes BVH-accelerated WebGPU compute and warns about stability. Progressive accumulation needs to restart on movement. | Use a separate offline Cycles comparison with matched geometry if accuracy needs calibration. Keep real-time interaction on rasterization unless measurements justify another approach. |
+
+Three.js supports a single point light or spot, but filtering one shadow map primarily smooths texels. It provides no physically meaningful emitter extent. Here a rectangular grid of 1, 4 or 9 spots approximates samples over a panel. Each has its own shadow map and equal share of total output. The spots share the panel's orientation, have soft cone edges and use inverse-square distance decay. The real source would emit over a hemisphere with its own diffusion and spill. This is a geometric approximation, with visible steps possible at low sample counts. The experiment does not simulate bounce, cloth diffusion, a calibrated beam profile, spectral colour or flash timing.
+
+At fixed geometry and output, widening the box spreads visibility samples and changes the rendered nose and backdrop shadow transitions. The two modifier captures record a **0.18 m vs 1.12 m width** change at the same distance, height and aim. They show a visibly different, sampled transition, not a smoothly integrated penumbra. At one sample, width and height influence the visible panel only. At four or nine samples, both influence emitter placement. Moving the light also changes apparent angular size and irradiance. With panel dimension \(w\) and distance \(d\), normal-incidence angular span is approximately \(2\arctan(w/2d)\). Feathering and occluder distance alter the result. A larger or closer panel generally yields a broader penumbra when placement and exposure are well controlled. The distance coordinate and resulting pixel changes were exercised, but no calibrated distance-to-penumbra curve was measured.
+
+For the next phase, compare the sampled shadows with a matched Cycles render across two distances and two sizes, including shadow-edge widths at cheek and backdrop. Try one or four shadow passes during motion and a denser sample pattern after settling. The experiment provides manual sample selection and redraws only when controls change or the benchmark runs. Automatic quality switching remains a proposed optimization. Minimize grazing-angle bias and evaluation artefacts before tuning tone mapping.
+
+For skin, start with colour-managed albedo, subtle normal and roughness maps and a dielectric material. Avoid baked directional shading in albedo. Add a low-cost diffuse wrap or thickness-dependent transmission term only after comparison to the reference, particularly at ears and nose. A transparent glTF transmission material alone is not a skin scattering model. For eyes, use separate fitted sclera, iris and cornea geometry with dielectric reflection and correct lids. Several discrete point highlights should not be taught as a rectangular catchlight. Consider an analytic rectangular reflection or clipped area-light specular contribution in a later measured pass. Avoid double-counting energy if combining LTC shading and sampled visibility.
+
+[Three.js rectangular area light source](https://github.com/mrdoob/three.js/blob/r183/src/lights/RectAreaLight.js) · [Three.js WebGL lights](https://github.com/mrdoob/three.js/blob/r183/src/renderers/webgl/WebGLLights.js) · [Babylon.js area light source](https://github.com/BabylonJS/Babylon.js/blob/master/packages/dev/core/src/Lights/areaLight.pure.ts) · [Babylon.js shadow generator](https://github.com/BabylonJS/Babylon.js/blob/master/packages/dev/core/src/Lights/Shadows/shadowGenerator.ts) · [WebKit preferences](https://github.com/WebKit/WebKit/blob/main/Source/WTF/Scripts/Preferences/UnifiedWebPreferences.yaml) · [three-gpu-pathtracer](https://github.com/gkjohnson/three-gpu-pathtracer)
+
+## Simulator and asset investigation
+
+Use set.a.light 3D as the benchmark for a rendered human, movable fixtures and modifiers, and a studio view paired with a camera view. Use Zvork Virtual Lighting Studio as a browser interaction benchmark. The vendor endpoints for both returned **proxy CONNECT HTTP 403**. Their model quality, eyelid and catchlight fidelity, shadow implementation, frame rates and public technical architecture could not be independently inspected. No reusable asset or implementation was identified from those products. Review a vendor demo directly on an authorized device before relying on its appearance or parity as evidence. [set.a.light 3D](https://www.elixxier.com/en/set-a-light-3d/) · [Zvork Virtual Lighting Studio](https://www.zvork.fr/vls/)
+
+The exact MakeHuman core OBJ, morph and CC0 declaration were acquired from a pinned GitHub revision and converted with Blender. The experiment uses glTF 2.0 binary, one bust primitive, roughly 656 KiB, and no texture allocations for skin. The asset rights were verified for these exact inputs. The official MakeHuman website returned proxy CONNECT 403, while the repository licence and raw assets were accessible. No account, private model or licence workaround was needed. [Asset register](../ASSET-LICENCES.md)
+
+The best practical next candidate is the same MakeHuman adult mesh through **MPFB 2 in Blender 4.2+**, fitted with separately documented PBR skin, eyebrows, eyeballs and simple hair. The project README was accessible. Its add-on and per-asset licences are distinct. Acquire a finished GLB directly from a creator if that reaches the visual target sooner. Require a neutral head and shoulders, metre scale, unbaked albedo, normal and roughness maps, fitted sclera/iris/cornea, and explicit permission covering redistribution of the downloadable GLB and every texture on public Pages. Request the editable source if a conversion is needed. A commercial Daz Genesis 9 Starter Essentials candidate was considered only as a visual benchmark. Its official product endpoint returned proxy CONNECT 403. The exact model and rights were not verified, so it is ineligible for this build. No close-up-ready redistribution-cleared textured character was acquired. [MPFB](https://github.com/makehumancommunity/mpfb2) · [Daz candidate](https://www.daz3d.com/genesis-9-starter-essentials)
+
+## Controls and performance
+
+X is horizontal, +Y up, +Z toward the photographic camera. Coordinates are metres on a floor at Y=0. Azimuth is relative to +Z around the face centre at (0, 1.385, 0.12); elevation is relative to that centre's horizontal plane. Cartesian and polar values round only for display. Explicit aim yaw and pitch are separate from azimuth and elevation. The studio inspection camera uses orbit, pan and zoom controls. The portrait uses a separate fixed-composition perspective camera. Both modes use one renderer with separate viewports and reuse the shadow maps in the same frame. The automated test confirms pixel-identical portrait output after orbiting the studio camera with both views shown.
+
+| Configuration | Chromium frame throughput |
+|---|---:|
+| Portrait, 1 shadow sample | 4.6 fps |
+| Portrait, 4 shadow samples | 2.0 fps |
+| Portrait, 9 shadow samples | 0.8 fps |
+| Both views, 4 shadow samples | 1.7 fps |
+
+These are short three-second animation runs in **Linux headless Chromium on CPU SwiftShader**, 1180 × 820 browser viewport, DPR 1 and 812 × 569 CSS px for the view container. The nine-sample measurement represents only three frames. These values show comparative workload. They are neither sustained GPU timings nor a prediction for the iPad Air 5. The test did not cover thermal throttling or measured download latency. The GLB and code loaded locally and the app reopened offline at a nested Pages-style URL. Combined static files are about 3 MB uncompressed (ZIP about 0.99 MB). [Raw measurements](measurements.txt)
+
+There are 1, 4 or 9 shadow projections at 512², plus one or two colour views. At four bytes per texel, 4 maps account for roughly 4 MiB for one buffer per map; depth and colour attachments, driver overhead, geometry and multisampling add to that. This is a budgeting estimate. Three 2K RGBA textures with mipmaps would add about 64 MiB if uploaded as uncompressed textures. Use KTX2 where supported and measure the actual texture footprint. Use a single portrait view by default, cap viewport pixel ratio during movement, and reserve higher quality for idle inspection.
+
+**Target compatibility.** iPad Air fifth generation uses Apple M1. Use WebGL 2 as the initial feature requirement and show a readable error if context creation fails. Physical Safari and Home Screen PWA checks were unavailable. Authoritative Apple specification and Safari feature endpoints returned proxy CONNECT 403 from the environment. Device checks still need the exact installed iPadOS version, WebGL 2 context creation, touch gizmo, offline reload, context recovery after backgrounding, and repeated 60-second runs. Test portrait-only at four samples and dual view as a separate optional mode. [iPad Air specifications](https://support.apple.com/en-us/111887) · [Safari 26 WebKit feature notes](https://webkit.org/blog/17333/webkit-features-in-safari-26-0/)
+
+## Acceptance
+
+| Criterion | Status | Evidence and remaining gap |
+|---|---|---|
+| A. Human model quality | Partially demonstrated | Adult bust and facial occluders render. Finished skin, eyes and hair are missing. |
+| B. Lighting credibility | Partially demonstrated | Soft frontal and split read clearly. Rembrandt needs tuning and comparable real or offline reference images. |
+| C. Modifier behaviour | Partially demonstrated | Multiple samples change visibility and falloff when size or distance changes. Discrete penumbra and exposure effects remain coupled. |
+| D. Interactivity | Partially demonstrated | Numeric edits, sweep, rendering and gizmo are implemented. Software Chromium produced visible changes and the continuous benchmark ran. Target-device responsiveness is unknown. |
+| E. Camera independence | Demonstrated | Same scene and lights. Studio orbit left the portrait screenshot unchanged. |
+| F. Deployability | Demonstrated | Static nested-path browser launch and offline reload verified. GitHub Pages deployment remains subject to approval. |
+| G. Asset rights | Demonstrated | MIT and CC0 verified for the experiment payload. Production-quality assets require a separate check. |
+| H. Target iPad performance | Not demonstrated | No physical iPad or accelerated Safari measurements. |
+
+## Next decision and integration path
+
+Approve a separate Pages publication only if the Product Owner wants to run the device test. Approve sourcing or commissioning a finished redistribution-cleared GLB, then review the three patterns against matched references. Continue only if the face looks credible and one-view operation sustains approximately 30 fps on the actual iPad at a visually acceptable shadow setting. If a credible subject or acceptable frame rate cannot be achieved, keep the experiment isolated and revisit the renderer or instructional scope.
+
+If both gates pass, a future Lighting Lab adapter should store a virtual recipe alongside the existing recorded lighting observations. Map world azimuth, elevation, distance, modifier dimensions and relative source intensity to the virtual-specific fields while preserving equipment and observed exposure values in the physical record. Add explicit coordinate origin, aim, render exposure, model version, quality and schema version. Later, extend to head rotation, the remaining curriculum styles, home/studio recipes, additional sources, reflectors, negative fill, background lights and camera focal length. Link posing references and physical practice photographs as separate evidence. Photographic exposure and GPU intensity must remain separately represented.

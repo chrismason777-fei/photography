@@ -1,0 +1,12 @@
+{
+  "release": {
+    "version": "0.2.0",
+    "build": "e0c18fb2e237",
+    "entry": "launch-0.2.0-e0c18fb2e237.html"
+  },
+  "zip_bytes": 1620153,
+  "zip_sha256": "8f579e34df6004816a7c4edb3899fca80520f12f58d75ff44987803dde0027f2",
+  "file_count": 23,
+  "uncompressed_bytes": 3711700,
+  "validation": "ZIP integrity, exact dist contents, local assets precached, licence register included, test/user records absent"
+}

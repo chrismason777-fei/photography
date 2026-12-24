@@ -1,0 +1,11 @@
+{
+  "name": "virtual-studio",
+  "version": "0.2.0",
+  "dependencies": {
+    "three": "0.183.2"
+  },
+  "private": true,
+  "scripts": {
+    "build": "python3 build.py"
+  }
+}

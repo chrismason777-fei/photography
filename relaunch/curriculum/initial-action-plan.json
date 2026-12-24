@@ -1,0 +1,231 @@
+{
+  "schema_version": "1.0",
+  "title": "Initial flexible portrait relaunch action plan",
+  "planning_start_date": "2027-01-04",
+  "planning_rules": [
+    "This is a menu of independently schedulable sessions, not a fixed course or weekly hours commitment.",
+    "Suggested windows indicate earliest useful context, not deadlines. Activities may be repeated and attempts retained.",
+    "Commercial discovery runs alongside photographic practice.",
+    "An experienced skill may be assessed directly using evidence.",
+    "No date or activity count implies readiness for a first paying client."
+  ],
+  "travel_preparation": {
+    "window": "Before 2027-01-04; optional while travelling with iPad",
+    "activity_ids": [
+      "P01-A01",
+      "P01-A02",
+      "P04-A01",
+      "P06-A01",
+      "P06-A02",
+      "P06-A03",
+      "P06-A04",
+      "P06-A05",
+      "P03-A06"
+    ],
+    "note": "Study and prepare only. Do not assume camera, RAW photographs, rented studio or another person while travelling."
+  },
+  "planning_groups": [
+    {
+      "id": "PLAN-01",
+      "title": "January opening: direction and dependable controls",
+      "suggested_from": "2027-01-04",
+      "priority": "highest",
+      "environment": "home without subject, with a parallel commercial research lane",
+      "activity_ids": [
+        "P02-A01",
+        "P02-A02",
+        "P02-A03",
+        "P02-A04",
+        "P01-A01",
+        "P01-A02",
+        "P06-A01",
+        "P06-A02"
+      ],
+      "decision_point": "Choose the next practical session from observed camera friction and posing hesitation."
+    },
+    {
+      "id": "PLAN-02",
+      "title": "Home light and Lightroom refresh",
+      "suggested_from": "2027-01-04",
+      "priority": "high",
+      "environment": "home without subject; editing only when existing permitted RAW access is available",
+      "activity_ids": [
+        "P03-A01",
+        "P03-A02",
+        "P03-A03",
+        "P02-A05",
+        "P05-A02",
+        "P05-A03",
+        "P05-A04",
+        "P05-A01"
+      ],
+      "decision_point": "Repeat any setup that cannot be rebuilt reliably; record equipment compatibility gaps."
+    },
+    {
+      "id": "PLAN-03",
+      "title": "Familiar-person portraits and critique",
+      "suggested_from": "After basic camera/light checks, at the subject’s convenience",
+      "priority": "high",
+      "environment": "home with a consenting subject or suitable location",
+      "activity_ids": [
+        "P01-A03",
+        "P01-A04",
+        "P04-A03",
+        "P04-A05",
+        "P03-A04"
+      ],
+      "decision_point": "Judge subject comfort and portrait outcomes separately; move on when evidence supports it, not after a prescribed shoot count."
+    },
+    {
+      "id": "PLAN-04",
+      "title": "Commercial discovery in parallel",
+      "suggested_from": "2027-01-04 or earlier while travelling",
+      "priority": "high",
+      "environment": "iPad or desktop; current external sources required",
+      "activity_ids": [
+        "P06-A03",
+        "P06-A04",
+        "P06-A05",
+        "P06-A06"
+      ],
+      "decision_point": "Decide which customer and offer assumptions need direct validation."
+    },
+    {
+      "id": "PLAN-05",
+      "title": "New people and location adaptability",
+      "suggested_from": "When the photographer and a consenting subject are comfortable",
+      "priority": "high",
+      "environment": "home or location",
+      "activity_ids": [
+        "P01-A05",
+        "P01-A06",
+        "P03-A05",
+        "P04-A04",
+        "P01-A07"
+      ],
+      "decision_point": "Use feedback and actual frames to determine further practice; the mutual-introduction step may be skipped if evidence supports a direct volunteer session."
+    },
+    {
+      "id": "PLAN-06",
+      "title": "Rented studio and complete output review",
+      "suggested_from": "After studio terms and equipment have been researched",
+      "priority": "medium",
+      "environment": "rented studio for technical rehearsal; editing environment for review",
+      "activity_ids": [
+        "P03-A06",
+        "P03-A07",
+        "P05-A05",
+        "P05-A06",
+        "P05-A07",
+        "P05-A08",
+        "P06-A07"
+      ],
+      "decision_point": "Make portfolio and commercial readiness manual decisions with cited evidence; neither is tied to a first-client deadline."
+    }
+  ],
+  "environment_index": {
+    "travel_preparation": [
+      "P01-A01",
+      "P01-A02",
+      "P01-A07",
+      "P03-A06",
+      "P04-A01",
+      "P04-A05",
+      "P05-A08",
+      "P06-A01",
+      "P06-A02",
+      "P06-A03",
+      "P06-A04",
+      "P06-A05",
+      "P06-A06",
+      "P06-A07"
+    ],
+    "home_without_subject": [
+      "P01-A01",
+      "P01-A02",
+      "P01-A07",
+      "P02-A01",
+      "P02-A02",
+      "P02-A03",
+      "P02-A04",
+      "P02-A05",
+      "P03-A01",
+      "P03-A02",
+      "P03-A03",
+      "P03-A04",
+      "P04-A01",
+      "P04-A02",
+      "P04-A05"
+    ],
+    "home_with_subject": [
+      "P01-A03",
+      "P01-A04",
+      "P01-A05",
+      "P01-A06",
+      "P03-A04",
+      "P04-A03",
+      "P04-A04"
+    ],
+    "location": [
+      "P01-A04",
+      "P01-A05",
+      "P01-A06",
+      "P02-A03",
+      "P03-A05",
+      "P04-A02",
+      "P04-A03",
+      "P04-A04",
+      "P06-A06"
+    ],
+    "editing_practice": [
+      "P04-A05",
+      "P05-A01",
+      "P05-A02",
+      "P05-A03",
+      "P05-A04",
+      "P05-A05",
+      "P05-A06",
+      "P05-A07",
+      "P05-A08"
+    ],
+    "rented_studio": [
+      "P03-A07"
+    ],
+    "commercial_preparation": [
+      "P03-A06",
+      "P04-A04",
+      "P06-A01",
+      "P06-A02",
+      "P06-A03",
+      "P06-A04",
+      "P06-A05",
+      "P06-A06",
+      "P06-A07"
+    ]
+  },
+  "lighting_masterclass_suggestions": {
+    "policy": "Suggestions only; never reschedule existing user activities.",
+    "activity_ids": [
+      "P03-MC-REMBRANDT",
+      "P03-MC-LOOP",
+      "P03-MC-BUTTERFLY",
+      "P03-MC-SPLIT",
+      "P03-MC-SHORT",
+      "P03-MC-BROAD",
+      "P03-MC-SOFT-FRONTAL",
+      "P03-MC-LOW-KEY",
+      "P03-MC-TRANSFER"
+    ],
+    "progression": [
+      "Understand style",
+      "Recreate home geometry",
+      "Record successful configuration",
+      "Demonstrate repeatability",
+      "Study paired studio equivalent",
+      "Assemble rehearsal reference",
+      "Recalibrate and recreate with studio strobe",
+      "Use known setup for portrait direction"
+    ],
+    "priority": "Home recreation and repeatability high; order flexible."
+  }
+}
