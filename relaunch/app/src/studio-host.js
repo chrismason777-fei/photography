@@ -27,7 +27,7 @@ export function createStudioHost({getState,commit,notice,navigate,openActivity})
  }
  async function show(view,options={}){
   desiredView=view;
-  const visible=['Virtual Studio','My Lighting Recipes','Shoot'].includes(view);
+  const visible=['Virtual Studio','Shoot'].includes(view);
   panel.hidden=!visible;document.body.classList.toggle('studio-page',visible);document.body.classList.remove('studio-nav-open');
   if(!visible){frame?.contentWindow.studioIntegration?.suspend();lastView='';return;}
   initialize();await ready;if(desiredView!==view)return;
@@ -36,11 +36,11 @@ export function createStudioHost({getState,commit,notice,navigate,openActivity})
   api.resume();
   if(options.style||options.activity)context={...options};
   window.portraitStudioContext=context;
-  if(lastView!==view||view==='My Lighting Recipes'||Object.keys(options).length){await api.open({...options,mode:options.mode||modeFor(view),library:view==='My Lighting Recipes',session:getState().studio});lastView=view;}
+  if(lastView!==view||view==='My Lighting Recipes'||Object.keys(options).length){await api.open({...options,mode:options.mode||modeFor(view),library:options.library??false,session:getState().studio});lastView=view;}
  }
  return {
   show:(...args)=>show(...args).catch(e=>notice('Studio unavailable: '+e.message)),
-  open:options=>{context={...options};window.portraitStudioContext=context;navigate('Virtual Studio');return show('Virtual Studio',options);},
+  open:options=>{context={...options};window.portraitStudioContext=context;const destination=options.mode==='shoot'?'Shoot':'Virtual Studio';navigate(destination);return show(destination,options);},
   hasUnsaved:()=>Boolean(frame?.contentWindow.studioIntegration?.hasUnsaved()),
   async flush(){await frame?.contentWindow.studioIntegration?.flush();await sessionPending;},
   async refresh(){await frame?.contentWindow.studioIntegration?.refresh(getState().studio);},

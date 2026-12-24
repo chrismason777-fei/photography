@@ -1,0 +1,19 @@
+# Batch 5 — Practical and commercial workspaces
+
+Baseline 9d7f0df0e340bbaa6d772446ad4a5371ecdb1cfa; application remains 1.5.0. No deployment, network synchronisation or data schema changes.
+
+Practice now uses a compact journal list, date/programme/activity filters and selected detail. Existing evidence, outcome, observations, reflection, difficulties, next steps and independent competence/confidence are retained. The existing editor and related learning actions are reused. Filters represent actual stored dates and links; no results are invented.
+
+Portfolio now offers candidate selection, local photograph review with preserved aspect ratio, permission/quality/gap notes and an explicit manual global readiness review. References without a locally attached photograph have an honest empty image state. No stock or sample photographs are seeded. Existing local-image upload and enlarged viewing remain available.
+
+My Lighting Recipes now has a main-app visual library using actual saved thumbnails and stored geometry, simulated power, modifier, background, face orientation and manual home/studio status. Recall enters Shoot; management delegates to the existing Studio recipe library for rename, duplicate, confirmed delete, photo/notes, favourites and shortlist. Update/reset/save-as remain existing explicit studio actions. One shared store remains authoritative. Opening the main library no longer requires starting the renderer.
+
+Shoot continues to enter the existing studio Shoot mode. Consulting Posing via its toolbar now opens Quick Reference and offers Return to activity, restoring the originating Shoot/Virtual Studio view and retained configuration. No scene mathematics or internal studio layout was redesigned. The existing selector/shortlist and physical reference remain the Shoot entry experience.
+
+Business groups actual records by existing categories, expands supporting/contradicting evidence and next actions, provides links to all seven commercial learning activities, and labels economics inputs clearly. Commercial and portfolio readiness remain separate manual decisions. Gaps: no structured booking dates, dedicated client-experience records, automated follow-ups or CRM pipeline exist; these were not invented. Existing free-text next steps and enquiry research remain available.
+
+Validation uses isolated synthetic browser records. Practice/portfolio/business empty and populated states, record editing/filtering, local candidate photo decoding, manual readiness, backup/restore with photograph, reload, portrait overflow and offline journal passed. Studio integration covers modes/layouts, recipes/photos, shortlist/favourites, backups, offline and upgrade; additional recipe duplicate/delete/rename assertions preserve existing coverage. Learning regression retains 48 activities across six programmes. Screenshots are actual Chromium captures at 1180×820 and 820×1180, not physical iPad Safari tests.
+
+Decisions: no new shoot engine or persistent presentation schema; selected journal/candidate/filter state is transient. Recipe management remains the existing tool rather than duplicate logic. Date filtering is exact-date because stored practice has a date field; programme filtering follows existing activity links. Private synthetic data is confined to disposable browser sessions/evidence, not deployment assets.
+
+Follow-up fixes from rendered validation: recipe measurements now use persisted light.position, eyeRelativeHeight and distance rather than transient sliders that are not saved; recipe Recall in Shoot now selects the main Shoot navigation identity as well as the internal mode. Tests wait for asynchronous Posing navigation and explicitly target mode buttons rather than the body data-mode attribute; assertions remain intact. Returning from Quick Reference preserves configuration and active Shoot navigation.
