@@ -1,6 +1,6 @@
 # Current approved visual redesign
 
-The current local implementation follows the approved v2 visual package: six main workspaces, consolidated Studio, manual Image Review under Practice, and read-only legacy Portfolio preservation. See [APPROVED-REDESIGN.md](APPROVED-REDESIGN.md) for the current navigation, data safeguards, test entry points, visual adaptations and acceptance limitations. Older release notes below describe historical checkpoints. This redesign has not been deployed.
+The current local implementation follows the approved v2 visual package: six main workspaces, consolidated Studio, manual Image Review under Practice, and read-only legacy Portfolio preservation. See [APPROVED-REDESIGN.md](APPROVED-REDESIGN.md) for the current navigation, data safeguards, test entry points, visual adaptations and acceptance limitations. Older release notes below describe historical checkpoints. The versioned production release is documented in RELEASE-1.6.0.md.
 
 # Current release: 1.4.0 — integrated Virtual Portrait Studio
 
