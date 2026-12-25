@@ -2,7 +2,7 @@
 export function createStudioHost({getState,commit,notice,navigate,openActivity}){
  const panel=document.createElement('section');panel.id='studio-host';panel.hidden=true;document.body.append(panel);
  let frame,ready,resolveReady,lastView='',desiredView='',context={},sessionPending=Promise.resolve();
- const modeFor=view=>view==='Shoot'?'shoot':view==='My Lighting Recipes'?'experiment':null;
+ const modeFor=view=>view==='Shoot'?'shoot':['Virtual Studio','My Lighting Recipes'].includes(view)?'experiment':null;
  window.portraitStudioContext={};
  window.portraitStudioStore={
   all:async()=>structuredClone(getState().studio.recipes),
@@ -40,7 +40,7 @@ export function createStudioHost({getState,commit,notice,navigate,openActivity})
  }
  return {
   show:(...args)=>show(...args).catch(e=>notice('Studio unavailable: '+e.message)),
-  open:options=>{context={...options};window.portraitStudioContext=context;const destination=options.mode==='shoot'?'Shoot':'Virtual Studio';navigate(destination);return show(destination,options);},
+  open:options=>{options={...options,mode:options.mode==='learn'?'experiment':options.mode};context={...options};window.portraitStudioContext=context;const destination=options.mode==='shoot'?'Shoot':'Virtual Studio';navigate(destination);return show(destination,options);},
   hasUnsaved:()=>Boolean(frame?.contentWindow.studioIntegration?.hasUnsaved()),
   async flush(){await frame?.contentWindow.studioIntegration?.flush();await sessionPending;},
   async refresh(){await frame?.contentWindow.studioIntegration?.refresh(getState().studio);},

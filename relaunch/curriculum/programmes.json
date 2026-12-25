@@ -2255,7 +2255,7 @@
         "Weak or repetitive images are identified.",
         "Readiness is not derived from activity counts.",
         "Publication permission is checked per image.",
-        "Make the portfolio readiness decision manually in Portfolio with rationale/date; an activity completion does not set readiness."
+        "Make the portfolio readiness decision manually in Business with rationale/date; an activity completion does not set readiness."
       ],
       "suggested_evidence": [
         "private selection list",

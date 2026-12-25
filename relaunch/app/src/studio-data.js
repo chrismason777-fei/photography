@@ -1,6 +1,7 @@
 import {validateBackup,validateConfiguration} from './virtual-studio/recipe-validation.js';
 export function extendState(state){
  if(![1,2].includes(state.schema_version))throw Error('Unsupported data schema.');
+ state.image_reviews ||= [];
  state.studio ||= {schema_version:1,recipes:[],last_configuration:null,mode:'learn',active_recipe_id:'',origin_activity:''};
  state.schema_version=2;
  return state;

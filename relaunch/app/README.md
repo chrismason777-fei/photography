@@ -1,3 +1,7 @@
+# Current approved visual redesign
+
+The current local implementation follows the approved v2 visual package: six main workspaces, consolidated Studio, manual Image Review under Practice, and read-only legacy Portfolio preservation. See [APPROVED-REDESIGN.md](APPROVED-REDESIGN.md) for the current navigation, data safeguards, test entry points, visual adaptations and acceptance limitations. Older release notes below describe historical checkpoints. This redesign has not been deployed.
+
 # Current release: 1.4.0 — integrated Virtual Portrait Studio
 
 See [Integration review](INTEGRATION-REVIEW.md) for functionality, data safety, asset/rendering limitations and the iPad acceptance procedure. [Deployment instructions](DEPLOYMENT.md) use the existing Pages branch and URL. The complete main-app package is `portrait-relaunch-static.zip`; output is `dist/`. No public deployment was performed.
